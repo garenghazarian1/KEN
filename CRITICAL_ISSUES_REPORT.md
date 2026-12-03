@@ -1,6 +1,10 @@
-Last verified against code: 3 Nov 2026 (working tree)
+Last updated: 3 December 2026
 
 # Critical Issues Report
+
+This is an old check from 3 November 2026. It is not a current audit. Page paths have moved under `src/app/[locale]/`. Do not use the paths below as the live site.
+
+Last verified against code: 3 Nov 2026 (working tree)
 
 **Date**: 1 Nov 2026
 **Status**: 0 critical

@@ -1,4 +1,4 @@
-Last updated: 2 December 2026
+Last updated: 3 December 2026
 
 # Component Development Patterns Guide
 
@@ -25,8 +25,8 @@ This document outlines the patterns, libraries, and conventions used in the Ken 
 
 ### Core Framework
 
-- **Next.js 14.2.35** - React framework with App Router (`eslint-config-next` is 14.2.13)
-- **React 18** - UI library
+- **Next.js 16.4.6** - React framework with App Router (`eslint-config-next` is 16.4.6)
+- **React 19.3.1** - UI library
 - **Plain JavaScript** - `jsconfig.json` maps `@/*` to `./src/*`
 
 ### Key Libraries
@@ -731,7 +731,7 @@ import Image from "next/image";
 
 ### Page Files
 
-- **App Router**: `page.jsx` (Next.js 14 App Router)
+- **App Router**: `page.jsx` (Next.js 16 App Router)
 - **Layout Files**: `layout.jsx`
 
 ### Constants/Config

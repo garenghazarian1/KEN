@@ -1,16 +1,16 @@
 # Graph Report - ken  (2026-12-03)
 
 ## Corpus Check
-- 315 files · ~996,432 words
+- 312 files · ~1,261,424 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3661 nodes · 4152 edges · 335 communities (303 shown, 32 thin omitted)
+- 3661 nodes · 4152 edges · 335 communities (302 shown, 33 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 314 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3f64a23b`
+- Built from commit: `0126e664`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -351,7 +351,7 @@
 - `Gallery()` --calls--> `t`  [INFERRED]
   src/app/[locale]/(site)/(navPages)/gallery/Gallery.jsx → src/lib/business/careers.test.js
 
-## Communities (335 total, 32 thin omitted)
+## Communities (335 total, 33 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.20
@@ -434,8 +434,8 @@ Cohesion: 0.12
 Nodes (16): 1. Replace the master image, 2. Regenerate all icon sizes, 3. Bump cache-bust revisions, 3. Bump cache-bust revisions (and rename if Google is stale), 4. Deploy, 5. Update graphify, 6. Verify, Brand logo & favicon maintenance (+8 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.06
-Nodes (14): PageTwo(), tocItems, sections, PageNine(), PageEleven(), PageTwelve(), paragraphs, PageSixteen() (+6 more)
+Cohesion: 0.04
+Nodes (25): PageOne(), PageFour(), sections, PageSeven(), HeroFrame(), Image, PageNine(), PageEleven() (+17 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.22
@@ -511,7 +511,7 @@ Nodes (4): tCampaign(), CampaignPoster(), linesOf(), OffersContent()
 
 ### Community 42 - "Community 42"
 Cohesion: 0.07
-Nodes (16): t, CareersBoard(), CareersHeader(), useReveal(), PageThree(), AppStoreBadges(), FooterModern(), HeroModern() (+8 more)
+Nodes (16): PageTwo(), tocItems, t, CareersBoard(), CareersHeader(), useReveal(), PageThree(), DrinksMenu() (+8 more)
 
 ### Community 43 - "Community 43"
 Cohesion: 0.11
@@ -967,7 +967,7 @@ Nodes (11): text, title, text, title, text, education, events, intro (+3 more)
 
 ### Community 197 - "Community 197"
 Cohesion: 0.18
-Nodes (10): body, title, body, PrivacyPage, children, heading, intro, jsonLdName (+2 more)
+Nodes (10): body, PrivacyPage, heading, intro, jsonLdName, lastUpdated, security, body (+2 more)
 
 ### Community 198 - "Community 198"
 Cohesion: 0.18
@@ -1072,10 +1072,6 @@ Nodes (7): AboutPage, heading, meta, description, ogDescription, title, twitterD
 ### Community 223 - "Community 223"
 Cohesion: 0.25
 Nodes (8): closed, empty, loadError, subtitle, titleLine1, titleLine2, viewRole, board
-
-### Community 224 - "Community 224"
-Cohesion: 0.07
-Nodes (12): PageOne(), PageFour(), DrinksMenu(), sections, PageSeven(), HeroFrame(), Image, PageThirteen() (+4 more)
 
 ### Community 225 - "Community 225"
 Cohesion: 0.29
@@ -1395,7 +1391,7 @@ Nodes (3): Site, description, title
 
 ### Community 307 - "Community 307"
 Cohesion: 0.67
-Nodes (3): text, title, beardTrim
+Nodes (3): text, title, maniPedi
 
 ### Community 308 - "Community 308"
 Cohesion: 0.67
@@ -1419,7 +1415,7 @@ Nodes (3): text, title, makeup
 
 ### Community 314 - "Community 314"
 Cohesion: 0.67
-Nodes (3): text, title, beardTrim
+Nodes (3): body, title, children
 
 ### Community 315 - "Community 315"
 Cohesion: 0.67
@@ -1435,7 +1431,7 @@ Nodes (3): solarium, text, title
 
 ### Community 319 - "Community 319"
 Cohesion: 0.67
-Nodes (3): security, body, title
+Nodes (3): text, title, maniPedi
 
 ### Community 321 - "Community 321"
 Cohesion: 0.67
@@ -1472,14 +1468,14 @@ Nodes (3): solarium, text, title
 ## Knowledge Gaps
 - **2229 isolated node(s):** `eslintConfig`, `@/*`, `enable`, `disableFilenameBasedTypeAcquisition`, `exclude` (+2224 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `t` connect `Community 42` to `Community 20`, `Community 277`, `Community 22`, `Community 152`, `Community 25`, `Community 27`, `Community 29`, `Community 31`, `Community 36`, `Community 41`, `Community 170`, `Community 43`, `Community 52`, `Community 53`, `Community 56`, `Community 316`, `Community 64`, `Community 69`, `Community 199`, `Community 206`, `Community 80`, `Community 81`, `Community 87`, `Community 88`, `Community 224`, `Community 225`, `Community 246`?**
+- **Why does `t` connect `Community 42` to `Community 20`, `Community 277`, `Community 22`, `Community 152`, `Community 25`, `Community 27`, `Community 29`, `Community 31`, `Community 36`, `Community 41`, `Community 170`, `Community 43`, `Community 52`, `Community 53`, `Community 56`, `Community 316`, `Community 64`, `Community 69`, `Community 199`, `Community 206`, `Community 80`, `Community 81`, `Community 87`, `Community 88`, `Community 225`, `Community 246`?**
   _High betweenness centrality (0.030) - this node is a cross-community bridge._
-- **Why does `Image` connect `Community 224` to `Community 33`, `Community 36`, `Community 4`, `Community 72`, `Community 41`, `Community 42`, `Community 43`, `Community 20`, `Community 53`, `Community 277`, `Community 23`, `Community 152`, `Community 25`, `Community 246`, `Community 87`, `Community 124`, `Community 31`?**
+- **Why does `Image` connect `Community 20` to `Community 224`, `Community 33`, `Community 36`, `Community 4`, `Community 72`, `Community 41`, `Community 42`, `Community 43`, `Community 53`, `Community 277`, `Community 23`, `Community 152`, `Community 25`, `Community 246`, `Community 87`, `Community 124`, `Community 31`?**
   _High betweenness centrality (0.016) - this node is a cross-community bridge._
 - **Why does `ServicesPage()` connect `Community 206` to `Community 42`, `Community 69`, `Community 87`, `Community 39`?**
   _High betweenness centrality (0.014) - this node is a cross-community bridge._

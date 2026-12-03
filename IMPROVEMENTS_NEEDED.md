@@ -1,8 +1,10 @@
-Last verified against code: 3 Nov 2026 (working tree)
+Last updated: 3 December 2026
 
 # App Improvements Needed
 
-This document outlines all areas where the application can be improved, organized by priority and category.
+This is an old list from 3 November 2026. It is not a current plan. Page paths have moved under `src/app/[locale]/`. Do not use the paths below as the live site.
+
+Last verified against code: 3 Nov 2026 (working tree)
 
 ---
 

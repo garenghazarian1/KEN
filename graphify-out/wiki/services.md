@@ -1,12 +1,12 @@
 # Services Page Architecture
 
-Last updated: 29 September 2026
+Last updated: 3 December 2026
 
 ## Route
-- `src/app/(navPages)/services/page.jsx` — server page, `force-dynamic`, wraps `ServiceMenu` in `Suspense`
+- `src/app/[locale]/(site)/(navPages)/services/page.jsx` — server page. It wraps `ServiceMenu` in `Suspense`. The catalog is cached for up to 1 hour (`getServiceSectionsCached`).
 
 ## Data pipeline
-1. `getServiceCatalog(locale)` — admin public API, `cache: "no-store"`
+1. `getServiceSectionsCached(locale)` — calls `getServiceCatalog(locale)` (admin public API, `cache: "no-store"`), then trims the tree. `"use cache"` + `cacheLife("hours")`, tag `service-catalog`.
 2. `buildServiceSections(services)` — category → subcategory → item tree
 3. `ServiceMenu` — client UI (browse, search, layout modes)
 
@@ -19,7 +19,8 @@ Last updated: 29 September 2026
 - `src/utils/serviceCategoryUrl.js`
 - `?category=<categoryId>` — open category focus view
 - `?sub=<subId1,subId2>` — open subcategory accordions (validated against active category)
-- `syncServiceMenuToUrl()` uses `history.pushState` / `replaceState` (not `router.replace`) to avoid refetching `force-dynamic` page
+- `?service=<serviceId>` — open one service inside the active category
+- `syncServiceMenuToUrl()` uses `history.pushState` / `replaceState` (not `router.replace`)
 - Invalid/stale ids fall back to all-categories grid
 
 ## UI components (`ServiceMenu.jsx`)
@@ -31,5 +32,5 @@ Last updated: 29 September 2026
 - Chosen services live in `localStorage` (`ken-booking-services`) and in `BookingDock`, mounted from the root layout. Add slides the sheet up. Continue adding leaves a count bar on every page. Back does not clear the list.
 
 ## Graph edges (key)
-- `ServicesPage()` → `getServiceCatalog()`, `buildServiceSections()`, `ServiceMenu`
+- `ServicesPage()` → `getServiceSectionsCached()`, `ServiceMenu`
 - `ServiceMenu()` → `serviceSearch`, `serviceCategoryUrl`, `serviceImages`, `cloudinary`
