@@ -1,6 +1,6 @@
 ---
 description: How this consumer app reads data from the Garen admin system (public read-only API + Cloudinary media). Apply when touching the service catalog, careers, jobs, or any data that originates in the admin system.
-globs: src/lib/business/**,src/components/serviceMenu/**,src/app/[locale]/(site)/(navPages)/services/**,src/lib/assistant/catalogContext.js,src/utils/cloudinary.js
+globs: src/lib/business/**,src/lib/blog/**,src/components/blog/**,src/components/serviceMenu/**,src/app/[locale]/(site)/(navPages)/services/**,src/lib/assistant/catalogContext.js,src/utils/cloudinary.js
 alwaysApply: false
 ---
 
@@ -23,6 +23,7 @@ read-only public HTTP API.
 | GET | `/api/public/careers/company/{businessSlug}` | Careers board (published jobs) |
 | GET | `/api/public/jobs/{slug}` | Job detail + apply form config. Unknown slugs are HTTP 404 via `src/proxy.js` and `notFound()`. |
 | POST | `/api/public/jobs/{slug}/apply` | Submit application (multipart) |
+| GET | `/api/public/businesses/{slug}/blog`, `/blog/{postSlug}`, `/blog-sitemap` | Blog guides. Raw reads in `src/lib/blog/blogApi.js` (proxy), cached in `blogCache.js` (tag `blog`, cleared by `POST /api/revalidate`). See the Blog section of `docs/PUBLIC_API_INTEGRATION.md`. |
 
 ## Service catalog rules
 

@@ -20,6 +20,7 @@ import {
   CreditCard,
   Briefcase,
   Scissors,
+  BookOpen,
 } from "lucide-react";
 import { Facebook, Instagram, Youtube } from "@/components/icons/BrandIcons";
 import {
@@ -103,6 +104,7 @@ export default function FooterModern({ year }) {
     { title: t("links.drinks"), path: "/drinks", icon: Coffee },
     { title: t("links.card"), path: CARD_URL, icon: CreditCard, external: true },
     { title: t("links.careers"), path: CAREERS_PATH, icon: Briefcase },
+    { title: t("links.blog"), path: "/blog", icon: BookOpen },
   ];
 
   const legalLinks = [

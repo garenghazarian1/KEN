@@ -1,0 +1,38 @@
+{
+  "Blog": {
+    "list": {
+      "titleLine1": "أدلة",
+      "titleLine2": "نصائح من الصالون",
+      "subtitle": "أدلة قصيرة عن الحجز وبطاقة Ken وخدماتنا.",
+      "empty": "لا توجد أدلة بعد. عُد قريباً.",
+      "loadError": "تعذّر تحميل الأدلة. حاول مرة أخرى لاحقاً.",
+      "pager": "الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "pageOf": "الصفحة {page} من {pages}"
+    },
+    "post": {
+      "allPosts": "كل الأدلة",
+      "readingTime": "{minutes, plural, one {قراءة دقيقة واحدة} two {قراءة دقيقتين} few {قراءة # دقائق} many {قراءة # دقيقة} other {قراءة # دقيقة}}",
+      "by": "بقلم {name}",
+      "loadError": "تعذّر تحميل هذا الدليل. حاول مرة أخرى لاحقاً.",
+      "tip": "نصيحة",
+      "note": "ملاحظة",
+      "home": "الرئيسية"
+    },
+    "notFound": {
+      "title": "هذا الدليل غير موجود",
+      "description": "ربما تمت إزالته، أو لم يُكتب بهذه اللغة بعد.",
+      "back": "عرض كل الأدلة"
+    },
+    "whatsappMessage": "مرحباً KEN Beauty Center ({branch})، أرغب في حجز خدمة."
+  },
+  "BlogPage": {
+    "meta": {
+      "title": "أدلة",
+      "description": "أدلة قصيرة من {brand}: طريقة الحجز، بطاقة Ken، وخدماتنا في أبوظبي.",
+      "ogTitle": "أدلة | {brand}",
+      "ogDescription": "أدلة قصيرة من {brand} في أبوظبي."
+    }
+  }
+}

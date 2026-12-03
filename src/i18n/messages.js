@@ -43,6 +43,8 @@ import assistantAr from "@/components/AssistantWidget/messages/ar.json";
 import bookingDockEn from "@/components/bookingDock/messages/en.json";
 import bookingDockAr from "@/components/bookingDock/messages/ar.json";
 import campaignEn from "@/components/campaign/messages/en.json";
+import blogEn from "@/components/blog/messages/en.json";
+import blogAr from "@/components/blog/messages/ar.json";
 import careersEn from "@/components/careers/messages/en.json";
 import careersAr from "@/components/careers/messages/ar.json";
 import campaignAr from "@/components/campaign/messages/ar.json";
@@ -90,6 +92,7 @@ export const MESSAGE_PAIRS = [
   { file: "src/components/AssistantWidget/messages", en: assistantEn, ar: assistantAr },
   { file: "src/components/bookingDock/messages", en: bookingDockEn, ar: bookingDockAr },
   { file: "src/components/campaign/messages", en: campaignEn, ar: campaignAr },
+  { file: "src/components/blog/messages", en: blogEn, ar: blogAr },
   { file: "src/components/careers/messages", en: careersEn, ar: careersAr },
   { file: "src/components/contact/messages", en: contactEn, ar: contactAr },
   { file: "src/components/drinksMenu/messages", en: drinksMenuEn, ar: drinksMenuAr },

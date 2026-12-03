@@ -32,6 +32,9 @@ All in `src/config/constants.js`:
 | GET    | `/api/public/careers/company/{businessSlug}`    | Careers board (published jobs) | `getCareersBoard()` in `src/lib/business/careers.js`, rendered by `src/app/[locale]/(site)/(navPages)/careers/page.jsx`. |
 | GET    | `/api/public/jobs/{slug}`                       | Job detail + apply form config | `getPublicJob()` for `src/app/[locale]/(site)/(navPages)/careers/[slug]/page.jsx`. |
 | POST   | `/api/public/jobs/{slug}/apply`                 | Submit application (multipart) | Browser posts to `POST /api/careers/[slug]/apply`, which forwards the form. These job routes do not send CORS headers, so the browser does not call the admin host directly. |
+| GET    | `/api/public/businesses/{slug}/blog?locale=&page=&limit=` | Blog list (one language) | `fetchBlogList()` in `src/lib/blog/blogApi.js`, cached in `blogCache.js`, for `/[locale]/blog`. |
+| GET    | `/api/public/businesses/{slug}/blog/{postSlug}?locale=` | One blog post (one language) | `fetchBlogPost()`: the proxy (real 404 / 301) and `/[locale]/blog/[slug]`. |
+| GET    | `/api/public/businesses/{slug}/blog-sitemap` | All public post slugs + languages | `fetchBlogSitemap()` for `src/app/sitemap.js`. |
 
 Planned/admin-side-only (do not call until published): branches, branch hours,
 closures, contact.
@@ -124,6 +127,21 @@ and currency always remain on the same line while the surrounding price note can
 
 Admin-only fields are never returned: `internalCost`, `defaultCommission`, `commissionEligible`.
 
+## Blog (guides)
+
+Contract: the admin's `md/BLOG_WEBSITE_HANDOFF.md`. The admin writes posts (Draft / Live, English and Arabic); this site only reads them.
+
+- **Reads:** `src/lib/blog/blogApi.js` (raw, `no-store`; the proxy imports it, so no `next/cache` there) and `src/lib/blog/blogCache.js` (`"use cache"`, `cacheLife("minutes")`, tag `blog`). Errors throw, so they are never cached.
+- **Pages:** `/[locale]/blog` (12 per page, `?page=`), `/[locale]/blog/[slug]`. Components in `src/components/blog/`. Body blocks are rendered as text, never HTML; unknown block types are skipped (`blogBlocks()` in `src/lib/blog/blogContent.js`).
+- **Status codes:** `src/proxy.js` calls the post API first. Missing post or language → HTTP 404 (rewrite to `/{locale}/blog-not-found`, which renders the blog 404 without throwing, so dev and build get a static shell). `POST_MOVED` → real 301 to the new slug. A wrong list page (`?page=abc` or past the last page) is 200 + `noindex`.
+- **SEO:** canonical, hreflang only for languages the post has, Open Graph `article`, `BlogPosting` + `BreadcrumbList` JSON-LD. Sitemap lists each post per language with `updatedAt`.
+- **Links in posts:** `https://` opens in a new tab; a site path like `/booking` gets `/en` or `/ar` from the i18n `Link`. Other schemes, `//` and paths with a backslash are dropped. Images must be `https://res.cloudinary.com` (the only next/image remote host); other image blocks are skipped. List metadata does not read `?page=` (that blocks the static shell); the post page has a `ConnectionMarker`, same as careers.
+- **Buttons (`cta`):** `booking` → `BOOKING_URL` (Zenoti, same as the footer "Book"); `whatsapp` → Rixos WhatsApp, same as the floating button, counted with `recordOutbound` (placement `blog`); `{ serviceId }` → adds that service to the booking panel and opens it (name read from the cached service catalog); if the service is gone → `/services`.
+- **Video:** Cloudinary URL rewritten to `q_auto,vc_auto,w_1280` MP4 + `so_0` poster; `preload="none"`.
+- **Language button:** on a post without the other language (no hreflang link for it) it opens that language's `/blog` list (`src/lib/blog/blogSwitch.js`).
+- **Admin ping:** `POST /api/revalidate`, header `x-revalidate-secret` = env `BLOG_REVALIDATE_SECRET` (Vercel, 16+ characters; the same value goes into the admin Blog → Website card with URL `https://www.kenbeautysalon.com/api/revalidate`). It expires tag `blog` at once. Without the env var the route answers 503 and changes show within about a minute.
+- **Known limit:** the Zenoti "Book" button is not counted in lead tracking (`classifyHref` records WhatsApp, phone, email and maps only; same as the footer "Book").
+
 ## Cloudinary media
 
 Every node (`category` / `subcategory` / `item`) can carry:
@@ -143,6 +161,9 @@ Every node (`category` / `subcategory` / `item`) can carry:
 - The URL contains a Cloudinary version segment (`/v123/`), so cache aggressively; combine with row `updatedAt`.
 
 ## History
+
+- **3 December 2026** — Blog fixes: dev "did not produce a static shell" on `/blog` and missing posts; backslash links, non-Cloudinary images and followed 301s blocked.
+- **3 December 2026** — Blog (guides) from the admin blog API: list and post pages, real 404/301 in the proxy, sitemap entries, `/api/revalidate`, footer "Guides" link.
 
 - **2 December 2026** — English and Arabic. Catalog and careers text follow the page language (`/en`, `/ar`). Careers labels come from `components/careers/messages`; the apply form sends `applicationLocale` = page language.
 - **17 November 2026** — An unknown `/careers/[slug]` returns HTTP 404 before the page streams (`src/proxy.js` checks the public job API, then `notFound()`). A real job stays 200 and its `<meta name="description">` is a short summary from the job.

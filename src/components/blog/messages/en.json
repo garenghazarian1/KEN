@@ -1,0 +1,38 @@
+{
+  "Blog": {
+    "list": {
+      "titleLine1": "Guides",
+      "titleLine2": "Tips from the salon",
+      "subtitle": "Short guides on booking, the Ken Card and our services.",
+      "empty": "No posts yet. Check back soon.",
+      "loadError": "Could not load the guides. Try again later.",
+      "pager": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {pages}"
+    },
+    "post": {
+      "allPosts": "All guides",
+      "readingTime": "{minutes, plural, one {# min read} other {# min read}}",
+      "by": "By {name}",
+      "loadError": "Could not load this guide. Try again later.",
+      "tip": "Tip",
+      "note": "Note",
+      "home": "Home"
+    },
+    "notFound": {
+      "title": "This guide is not here",
+      "description": "It may have been removed, or it is not written in this language yet.",
+      "back": "See all guides"
+    },
+    "whatsappMessage": "Hello KEN Beauty Center ({branch}), I would like to book a service."
+  },
+  "BlogPage": {
+    "meta": {
+      "title": "Guides",
+      "description": "Short guides from {brand}: how to book, the Ken Card, and our services in Abu Dhabi.",
+      "ogTitle": "Guides | {brand}",
+      "ogDescription": "Short guides from {brand} in Abu Dhabi."
+    }
+  }
+}

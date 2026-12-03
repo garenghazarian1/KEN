@@ -1,16 +1,16 @@
-# Graph Report - ken  (2026-12-03)
+# Graph Report - ken  (2026-12-04)
 
 ## Corpus Check
-- 312 files · ~1,261,424 words
+- 332 files · ~1,268,448 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 3661 nodes · 4152 edges · 335 communities (302 shown, 33 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 314 edges (avg confidence: 0.8)
+- 3839 nodes · 4444 edges · 344 communities (316 shown, 28 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 375 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `0126e664`
+- Built from commit: `125df82f`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -325,11 +325,18 @@
 - [[_COMMUNITY_Community 326|Community 326]]
 - [[_COMMUNITY_Community 327|Community 327]]
 - [[_COMMUNITY_Community 328|Community 328]]
+- [[_COMMUNITY_Community 329|Community 329]]
 - [[_COMMUNITY_Community 330|Community 330]]
+- [[_COMMUNITY_Community 331|Community 331]]
+- [[_COMMUNITY_Community 337|Community 337]]
+- [[_COMMUNITY_Community 338|Community 338]]
+- [[_COMMUNITY_Community 341|Community 341]]
+- [[_COMMUNITY_Community 342|Community 342]]
+- [[_COMMUNITY_Community 343|Community 343]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `t` - 90 edges
-2. `Image` - 41 edges
+1. `t` - 102 edges
+2. `Image` - 43 edges
 3. `AssistantWidget` - 36 edges
 4. `AssistantWidget` - 36 edges
 5. `ContactContent` - 27 edges
@@ -340,18 +347,18 @@
 10. `Footer` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `GlobalNotFound()` --calls--> `localizedPath()`  [INFERRED]
-  src/app/global-not-found.jsx → src/i18n/metadata.js
-- `sitemap()` --calls--> `getPrerenderClock()`  [INFERRED]
-  src/app/sitemap.js → src/lib/business/prerenderClock.js
 - `Home()` --calls--> `getCampaignCached()`  [INFERRED]
   src/app/[locale]/(site)/page.jsx → src/lib/business/campaignCache.js
 - `Home()` --calls--> `t`  [INFERRED]
   src/app/[locale]/(site)/(navPages)/about/page.jsx → src/lib/business/careers.test.js
 - `Gallery()` --calls--> `t`  [INFERRED]
   src/app/[locale]/(site)/(navPages)/gallery/Gallery.jsx → src/lib/business/careers.test.js
+- `ServiceMenuFallback()` --calls--> `t`  [INFERRED]
+  src/app/[locale]/(site)/(navPages)/services/page.jsx → src/lib/business/careers.test.js
+- `CookieNotice()` --calls--> `t`  [INFERRED]
+  src/app/[locale]/(site)/cookie-notice/page.jsx → src/lib/business/careers.test.js
 
-## Communities (335 total, 33 thin omitted)
+## Communities (344 total, 28 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.20
@@ -434,8 +441,8 @@ Cohesion: 0.12
 Nodes (16): 1. Replace the master image, 2. Regenerate all icon sizes, 3. Bump cache-bust revisions, 3. Bump cache-bust revisions (and rename if Google is stale), 4. Deploy, 5. Update graphify, 6. Verify, Brand logo & favicon maintenance (+8 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.04
-Nodes (25): PageOne(), PageFour(), sections, PageSeven(), HeroFrame(), Image, PageNine(), PageEleven() (+17 more)
+Cohesion: 0.05
+Nodes (19): PageTwo(), tocItems, PageThree(), PageFour(), sections, PageEleven(), PageTwelve(), paragraphs (+11 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.22
@@ -446,8 +453,8 @@ Cohesion: 0.20
 Nodes (9): abril, bad, gv, inter, lora, loraItalic, notoNaskhArabic, pt (+1 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.50
-Nodes (3): categories, Gallery(), galleryImages
+Cohesion: 0.29
+Nodes (4): categories, Gallery(), galleryImages, generateMetadata()
 
 ### Community 27 - "Community 27"
 Cohesion: 0.17
@@ -458,20 +465,20 @@ Cohesion: 0.50
 Nodes (3): description, name, version
 
 ### Community 29 - "Community 29"
-Cohesion: 0.11
-Nodes (9): CookieNotice(), generateMetadata(), MANAGING_ITEMS, TYPE_ITEMS, generateMetadata(), generateMetadata(), generateMetadata(), readMeta() (+1 more)
+Cohesion: 0.13
+Nodes (8): contactJsonLd, generateMetadata(), generateMetadata(), generateMetadata(), readMeta(), generateMetadata(), Home(), localBusinessJsonLd
 
 ### Community 30 - "Community 30"
 Cohesion: 0.04
-Nodes (45): Footer, appDescription, appStore, appStoreAlt, callLandline, callMobile, copyright, description (+37 more)
+Nodes (46): Footer, appDescription, appStore, appStoreAlt, callLandline, callMobile, copyright, description (+38 more)
 
 ### Community 31 - "Community 31"
-Cohesion: 0.06
-Nodes (38): AssistantContext, AssistantNavButton(), AssistantPanel, AssistantProvider(), AssistantWidget(), PanelLoading(), useAssistant(), getSpecialPeriodLogo() (+30 more)
+Cohesion: 0.14
+Nodes (15): ServiceCta(), WhatsAppCta(), floatingWhatsAppBaseHref(), classNames(), LanguageSwitch(), MobileNavBottom(), mobileNavLinks, ServicesSlot() (+7 more)
 
 ### Community 32 - "Community 32"
 Cohesion: 0.04
-Nodes (45): Footer, appDescription, appStore, appStoreAlt, callLandline, callMobile, copyright, description (+37 more)
+Nodes (46): Footer, appDescription, appStore, appStoreAlt, callLandline, callMobile, copyright, description (+38 more)
 
 ### Community 33 - "Community 33"
 Cohesion: 0.11
@@ -498,20 +505,20 @@ Cohesion: 0.15
 Nodes (12): background_color, description, display, icons, id, lang, name, orientation (+4 more)
 
 ### Community 39 - "Community 39"
-Cohesion: 0.16
-Nodes (12): buildServiceSections(), BusinessSchema, BusinessServiceCategorySchema, BusinessServiceItemCategoryLinkSchema, BusinessServiceItemSchema, firstImageOnly(), getModel(), getServiceCatalog() (+4 more)
+Cohesion: 0.18
+Nodes (8): BusinessSchema, BusinessServiceCategorySchema, BusinessServiceItemCategoryLinkSchema, BusinessServiceItemSchema, firstImageOnly(), trimmed, trimItem(), trimServiceSections()
 
 ### Community 40 - "Community 40"
 Cohesion: 0.16
 Nodes (11): COMPILED_INTENTS, matchFaqEntries(), resolveLocationRequest(), about, booking, campaign, drinks, entries (+3 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.47
-Nodes (4): tCampaign(), CampaignPoster(), linesOf(), OffersContent()
+Cohesion: 0.05
+Nodes (16): PageOne(), ContactContent(), fadeUp, DrinksMenu(), sections, HeroFrame(), Image, PageNine() (+8 more)
 
 ### Community 42 - "Community 42"
 Cohesion: 0.07
-Nodes (16): PageTwo(), tocItems, t, CareersBoard(), CareersHeader(), useReveal(), PageThree(), DrinksMenu() (+8 more)
+Nodes (21): BlogHeader(), BlogList(), pageHref(), Pager(), BlogNotFound(), BlogPost(), Callout(), friendlyFieldError() (+13 more)
 
 ### Community 43 - "Community 43"
 Cohesion: 0.11
@@ -519,7 +526,7 @@ Nodes (24): accordionGroups(), CatalogAccordion(), CatalogSkeleton(), CatalogSta
 
 ### Community 44 - "Community 44"
 Cohesion: 0.06
-Nodes (53): productionClickId(), FLOATING_WHATSAPP, FLOATING_WHATSAPP, floatingWhatsAppBaseHref(), floatingWhatsAppHref(), trackFloatingWhatsApp(), branchFromDigits(), branchKey() (+45 more)
+Nodes (52): productionClickId(), FLOATING_WHATSAPP, FLOATING_WHATSAPP, floatingWhatsAppHref(), trackFloatingWhatsApp(), branchFromDigits(), branchKey(), canonicalBranch() (+44 more)
 
 ### Community 45 - "Community 45"
 Cohesion: 0.17
@@ -537,6 +544,10 @@ Nodes (43): BookingGuide, and, back, lead, messageHead, othersNote, roundButtonN
 Cohesion: 0.05
 Nodes (43): BookingGuide, and, back, lead, messageHead, othersNote, roundButtonNote, sampleService (+35 more)
 
+### Community 53 - "Community 53"
+Cohesion: 0.11
+Nodes (35): block(), blogBlocks(), blogCover(), blogLink(), blogLocales(), blogPostAlternates(), blogPostJsonLd(), blogPostPath() (+27 more)
+
 ### Community 54 - "Community 54"
 Cohesion: 0.19
 Nodes (14): ADDRESS_ENTRIES, collectMatches(), digitsOnly(), KNOWN_EMAILS, KNOWN_PATHS, KNOWN_PHONE_DIGITS, linkifyToNodes(), phoneHref() (+6 more)
@@ -546,8 +557,8 @@ Cohesion: 0.05
 Nodes (42): subtitle, title, subtitle, title, subtitle, title, subtitle, Hero (+34 more)
 
 ### Community 56 - "Community 56"
-Cohesion: 0.05
-Nodes (65): POST(), absoluteAdminUrl(), ADDRESS_KEYS, ADDRESS_SET, applyFields(), CAREER_DETAIL_RE, careerDetailSlug(), countryLabel() (+57 more)
+Cohesion: 0.10
+Nodes (37): POST(), absoluteAdminUrl(), ADDRESS_KEYS, ADDRESS_SET, applyFields(), CAREER_DETAIL_RE, countryLabel(), EMPLOYMENT_LABELS (+29 more)
 
 ### Community 59 - "Community 59"
 Cohesion: 0.19
@@ -578,8 +589,8 @@ Cohesion: 0.20
 Nodes (9): Basic Component Template, code:jsx ("use client"; // Interactive or animated components only. Pa), Component Development Patterns Guide, Component Structure, Component Structure Checklist, Quick Reference Checklist, Resources, Table of Contents (+1 more)
 
 ### Community 69 - "Community 69"
-Cohesion: 0.48
-Nodes (5): getCampaignCached(), getActiveCampaign(), generateMetadata(), offerItems(), OffersPage()
+Cohesion: 0.12
+Nodes (15): beginPress(), isPlainClick(), paintThen(), planPress(), resetIfVisible(), arm, button, CallButton() (+7 more)
 
 ### Community 70 - "Community 70"
 Cohesion: 0.13
@@ -606,8 +617,8 @@ Cohesion: 0.43
 Nodes (4): drainReader(), playFromBlob(), playMpegResponse(), playWithMediaSource()
 
 ### Community 77 - "Community 77"
-Cohesion: 0.39
-Nodes (6): formatCampaignPrice(), getZonedDateKey(), isCampaignActive(), campaign, key, now
+Cohesion: 0.17
+Nodes (15): getCampaignCached(), formatCampaignPrice(), getActiveCampaign(), getZonedDateKey(), isCampaignActive(), tCampaign(), campaign, key (+7 more)
 
 ### Community 78 - "Community 78"
 Cohesion: 0.05
@@ -622,8 +633,8 @@ Cohesion: 0.17
 Nodes (9): AssistantPanel(), ASSISTANT_LAUNCHER_TIPS, ASSISTANT_QUICK_CHIPS, ASSISTANT_WELCOME, BASE_LAUNCHER_TIPS, BASE_QUICK_CHIPS, getAssistantOfferTheme(), getAssistantQuickChips() (+1 more)
 
 ### Community 81 - "Community 81"
-Cohesion: 0.40
-Nodes (4): ABOUT_NAMESPACES, aboutJsonLd, generateMetadata(), Home()
+Cohesion: 0.06
+Nodes (32): Blog, list, notFound, post, whatsappMessage, BlogPage, meta, notFoundTitle (+24 more)
 
 ### Community 82 - "Community 82"
 Cohesion: 0.05
@@ -634,8 +645,8 @@ Cohesion: 0.25
 Nodes (7): cSpell.ignorePaths, cSpell.words, files.watcherExclude, **/graphify-out/cache/**, search.exclude, **/graphify-out/cache/**, **/graphify-out/graph.html
 
 ### Community 87 - "Community 87"
-Cohesion: 0.05
-Nodes (51): getCategoryImage(), isMenSection(), SERVICE_CATEGORY_IMAGES, BookingGuide(), BookingHint(), bookingMessage(), branchChoice(), BookAdd() (+43 more)
+Cohesion: 0.08
+Nodes (22): BookingGuide(), BookingHint(), bookingMessage(), branchChoice(), BookAdd(), BookingSheet(), CATEGORY_ICONS, categoryRestDelta() (+14 more)
 
 ### Community 88 - "Community 88"
 Cohesion: 0.13
@@ -646,8 +657,8 @@ Cohesion: 0.40
 Nodes (4): accept, duplicate, pageErrors, search
 
 ### Community 90 - "Community 90"
-Cohesion: 0.17
-Nodes (11): Cloudinary media, Configuration, Endpoints, History, Navbar contact sheet, Navbar services viewer (drill-down drawer), Navbar services viewer (nested accordion), Pricing (render order) (+3 more)
+Cohesion: 0.15
+Nodes (12): Blog (guides), Cloudinary media, Configuration, Endpoints, History, Navbar contact sheet, Navbar services viewer (drill-down drawer), Navbar services viewer (nested accordion) (+4 more)
 
 ### Community 91 - "Community 91"
 Cohesion: 0.32
@@ -758,8 +769,8 @@ Cohesion: 0.25
 Nodes (7): css, cssFiles, fams, html, name, scripts, text
 
 ### Community 134 - "Community 134"
-Cohesion: 0.25
-Nodes (6): routes, sitemap(), about, entries, EXPECTED_URLS, PATHS
+Cohesion: 0.20
+Nodes (7): getPrerenderClock(), generateMetadata(), Imprint(), generateMetadata(), LICENSE_ITEMS, RESPONSIBILITY_ITEMS, TermsOfUse()
 
 ### Community 135 - "Community 135"
 Cohesion: 0.67
@@ -789,6 +800,10 @@ Nodes (32): phone, title, businessName, countryCode, location, title, email, mob
 Cohesion: 0.50
 Nodes (3): arm(), waiters, whenThirdParties()
 
+### Community 147 - "Community 147"
+Cohesion: 0.06
+Nodes (32): Blog, list, notFound, post, whatsappMessage, BlogPage, meta, notFoundTitle (+24 more)
+
 ### Community 148 - "Community 148"
 Cohesion: 0.06
 Nodes (32): addons, cold, hot, American Coffee, American Coffee with Milk, Black Tea, Blue-spark, Butter Cookies (+24 more)
@@ -810,8 +825,8 @@ Cohesion: 0.29
 Nodes (6): CampaignFilm(), pictureTap(), shouldLoadFilm(), shouldPlayFilm(), shouldRevealFilm(), soundButtonLabel()
 
 ### Community 153 - "Community 153"
-Cohesion: 0.50
-Nodes (3): generateMetadata(), Home(), localBusinessJsonLd
+Cohesion: 0.08
+Nodes (34): blogEntries(), routes, sitemap(), about, blogPosts, entries, EXPECTED_URLS, guides (+26 more)
 
 ### Community 154 - "Community 154"
 Cohesion: 0.07
@@ -854,12 +869,12 @@ Cohesion: 0.09
 Nodes (23): text, title, text, title, text, title, text, title (+15 more)
 
 ### Community 169 - "Community 169"
-Cohesion: 0.13
-Nodes (15): ClientMessages(), BY_LOCALE, MESSAGE_PAIRS, messagesFor(), pickMessages(), SHELL_NAMESPACES, ar, arText (+7 more)
+Cohesion: 0.14
+Nodes (14): ClientMessages(), BY_LOCALE, MESSAGE_PAIRS, messagesFor(), pickMessages(), SHELL_NAMESPACES, ar, arText (+6 more)
 
 ### Community 170 - "Community 170"
-Cohesion: 0.24
-Nodes (11): localeAlternates(), localizedPath(), pageMetadata(), { Link, redirect, usePathname, useRouter, getPathname }, isLocale(), localeDir(), OG_LOCALE, routing (+3 more)
+Cohesion: 0.23
+Nodes (8): generateMetadata(), { Link, redirect, usePathname, useRouter, getPathname }, resolved, isLocale(), localeDir(), routing, toLocale(), LocaleLayout()
 
 ### Community 171 - "Community 171"
 Cohesion: 0.12
@@ -930,16 +945,16 @@ Cohesion: 0.24
 Nodes (8): buildServiceSearchCatalog(), searchServices(), appearances, catalog, hits, sections, services, SHARED_ITEM
 
 ### Community 188 - "Community 188"
-Cohesion: 0.67
-Nodes (3): body, title, children
+Cohesion: 0.10
+Nodes (20): arDate, arFacts, contentFn, contentStart, description, fallback, fields, hidden (+12 more)
 
 ### Community 189 - "Community 189"
 Cohesion: 0.18
 Nodes (11): alt, alt, alt, PageTen, community, follow, followAria, profiles (+3 more)
 
 ### Community 190 - "Community 190"
-Cohesion: 0.18
-Nodes (11): Careers, facts, workModel, appliesUntil, closedOn, employment, salary, work (+3 more)
+Cohesion: 0.33
+Nodes (6): facts, appliesUntil, closedOn, employment, salary, work
 
 ### Community 191 - "Community 191"
 Cohesion: 0.18
@@ -958,8 +973,8 @@ Cohesion: 0.18
 Nodes (11): alt, alt, alt, PageTen, community, follow, followAria, profiles (+3 more)
 
 ### Community 195 - "Community 195"
-Cohesion: 0.18
-Nodes (11): Careers, facts, workModel, appliesUntil, closedOn, employment, salary, work (+3 more)
+Cohesion: 0.33
+Nodes (6): facts, appliesUntil, closedOn, employment, salary, work
 
 ### Community 196 - "Community 196"
 Cohesion: 0.18
@@ -974,8 +989,8 @@ Cohesion: 0.18
 Nodes (11): appointments, assistant, communicate, improve, legal, measure, promo, use (+3 more)
 
 ### Community 199 - "Community 199"
-Cohesion: 0.20
-Nodes (7): getPrerenderClock(), generateMetadata(), Imprint(), generateMetadata(), LICENSE_ITEMS, RESPONSIBILITY_ITEMS, TermsOfUse()
+Cohesion: 0.27
+Nodes (11): getCategoryImage(), isMenSection(), SERVICE_CATEGORY_IMAGES, CategoryAccordion(), CategoryBanner(), CategoryFocusView(), CategoryTile(), getCategoryIcon() (+3 more)
 
 ### Community 200 - "Community 200"
 Cohesion: 0.20
@@ -1002,16 +1017,16 @@ Cohesion: 0.27
 Nodes (9): HowToBookPage, meta, ServicesPage, heading, meta, description, ogDescription, title (+1 more)
 
 ### Community 206 - "Community 206"
-Cohesion: 0.60
-Nodes (4): queryValue(), ServiceMenuData(), ServiceMenuFallback(), ServicesPage()
+Cohesion: 0.29
+Nodes (9): buildServiceSections(), getModel(), getServiceCatalog(), getServiceSectionsCached(), generateMetadata(), queryValue(), ServiceMenuData(), ServiceMenuFallback() (+1 more)
 
 ### Community 207 - "Community 207"
 Cohesion: 0.22
 Nodes (9): errors, contactSalon, generic, genericRetry, saveName, saveNameRetry, startChat, startChatRetry (+1 more)
 
 ### Community 208 - "Community 208"
-Cohesion: 0.22
-Nodes (8): CareersPage, jobOgTitle, jobTitle, meta, ogTitle, description, ogDescription, title
+Cohesion: 0.20
+Nodes (9): CareersPage, jobOgTitle, jobTitle, meta, ogTitle, description, ogDescription, ogTitle (+1 more)
 
 ### Community 209 - "Community 209"
 Cohesion: 0.22
@@ -1030,8 +1045,8 @@ Cohesion: 0.22
 Nodes (9): errors, contactSalon, generic, genericRetry, saveName, saveNameRetry, startChat, startChatRetry (+1 more)
 
 ### Community 213 - "Community 213"
-Cohesion: 0.22
-Nodes (8): CareersPage, jobOgTitle, jobTitle, meta, ogTitle, description, ogDescription, title
+Cohesion: 0.20
+Nodes (9): CareersPage, jobOgTitle, jobTitle, meta, ogTitle, description, ogDescription, ogTitle (+1 more)
 
 ### Community 214 - "Community 214"
 Cohesion: 0.22
@@ -1072,6 +1087,10 @@ Nodes (7): AboutPage, heading, meta, description, ogDescription, title, twitterD
 ### Community 223 - "Community 223"
 Cohesion: 0.25
 Nodes (8): closed, empty, loadError, subtitle, titleLine1, titleLine2, viewRole, board
+
+### Community 224 - "Community 224"
+Cohesion: 0.27
+Nodes (8): AssistantContext, AssistantNavButton(), AssistantPanel, AssistantProvider(), AssistantWidget(), PanelLoading(), useAssistant(), getAssistantLauncherTips()
 
 ### Community 225 - "Community 225"
 Cohesion: 0.29
@@ -1157,21 +1176,25 @@ Nodes (7): PageTwelve, nameFirst, nameLast, p1, p2, p3, p4
 Cohesion: 0.29
 Nodes (5): ani, bottom, press, services, top
 
+### Community 246 - "Community 246"
+Cohesion: 0.31
+Nodes (6): isBlogPing(), isRevalidateSecret(), languageSwitchPath(), answer(), NO_STORE, POST()
+
 ### Community 247 - "Community 247"
-Cohesion: 0.40
-Nodes (4): getCareersBoard(), CareersData(), CareersPage(), generateMetadata()
+Cohesion: 0.25
+Nodes (7): GlobalNotFound(), metadata, localeAlternates(), localizedPath(), pageMetadata(), OG_LOCALE, generateMetadata()
 
 ### Community 248 - "Community 248"
-Cohesion: 0.33
-Nodes (6): sections, about, benefits, requirements, responsibilities, schedule
+Cohesion: 0.18
+Nodes (11): Careers, sections, workModel, about, benefits, requirements, responsibilities, schedule (+3 more)
 
 ### Community 249 - "Community 249"
 Cohesion: 0.33
 Nodes (5): HomePage, meta, description, ogDescription, title
 
 ### Community 250 - "Community 250"
-Cohesion: 0.33
-Nodes (5): NotFound, description, home, metaTitle, title
+Cohesion: 0.25
+Nodes (7): NotFound, description, home, metaTitle, title, description, title
 
 ### Community 251 - "Community 251"
 Cohesion: 0.33
@@ -1182,16 +1205,16 @@ Cohesion: 0.33
 Nodes (5): TestLoadingPage, button, heading, lead, loading
 
 ### Community 253 - "Community 253"
-Cohesion: 0.33
-Nodes (6): sections, about, benefits, requirements, responsibilities, schedule
+Cohesion: 0.18
+Nodes (11): Careers, sections, workModel, about, benefits, requirements, responsibilities, schedule (+3 more)
 
 ### Community 254 - "Community 254"
 Cohesion: 0.33
 Nodes (5): HomePage, meta, description, ogDescription, title
 
 ### Community 255 - "Community 255"
-Cohesion: 0.33
-Nodes (5): NotFound, description, home, metaTitle, title
+Cohesion: 0.25
+Nodes (7): NotFound, description, home, metaTitle, title, description, title
 
 ### Community 256 - "Community 256"
 Cohesion: 0.33
@@ -1318,12 +1341,12 @@ Cohesion: 0.50
 Nodes (4): PageTwentyOne, titleAccent, titleStart, viewService
 
 ### Community 288 - "Community 288"
-Cohesion: 0.50
-Nodes (4): PageTwentySix, logoAlt, titleBottom, titleTop
+Cohesion: 0.32
+Nodes (7): columnPreview(), resolvePreview(), resolveThumb(), RowThumb(), servicePreview(), cldResponsiveFit(), cldTransform()
 
 ### Community 289 - "Community 289"
-Cohesion: 0.50
-Nodes (4): PageTwentyTwo, logoAlt, titleBottom, titleTop
+Cohesion: 0.29
+Nodes (4): CookieNotice(), generateMetadata(), MANAGING_ITEMS, TYPE_ITEMS
 
 ### Community 290 - "Community 290"
 Cohesion: 0.50
@@ -1389,6 +1412,10 @@ Nodes (4): retention, clicks, title, transcripts
 Cohesion: 0.50
 Nodes (3): Site, description, title
 
+### Community 306 - "Community 306"
+Cohesion: 0.53
+Nodes (6): formatDuration(), formatPrice(), keepAmountWithCurrency(), PriceLabel(), SearchResultRow(), ServiceCard()
+
 ### Community 307 - "Community 307"
 Cohesion: 0.67
 Nodes (3): text, title, maniPedi
@@ -1420,6 +1447,10 @@ Nodes (3): body, title, children
 ### Community 315 - "Community 315"
 Cohesion: 0.67
 Nodes (3): text, title, nails
+
+### Community 316 - "Community 316"
+Cohesion: 0.40
+Nodes (4): getCareersBoard(), CareersData(), CareersPage(), generateMetadata()
 
 ### Community 317 - "Community 317"
 Cohesion: 0.67
@@ -1461,28 +1492,52 @@ Nodes (3): text, title, makeup
 Cohesion: 0.67
 Nodes (3): text, title, nails
 
+### Community 329 - "Community 329"
+Cohesion: 0.50
+Nodes (5): CategoryBoard(), categoryPreviewSrc(), columnPreviewSrc(), remotePreview(), servicePreviewSrc()
+
 ### Community 330 - "Community 330"
 Cohesion: 0.67
 Nodes (3): solarium, text, title
 
+### Community 331 - "Community 331"
+Cohesion: 0.40
+Nodes (4): ABOUT_NAMESPACES, aboutJsonLd, generateMetadata(), Home()
+
+### Community 338 - "Community 338"
+Cohesion: 0.50
+Nodes (3): getSpecialPeriodLogo(), MobileNavTop(), imagePriorityProps()
+
+### Community 341 - "Community 341"
+Cohesion: 0.50
+Nodes (4): PageTwentySix, logoAlt, titleBottom, titleTop
+
+### Community 342 - "Community 342"
+Cohesion: 0.50
+Nodes (4): PageTwentyTwo, logoAlt, titleBottom, titleTop
+
+### Community 343 - "Community 343"
+Cohesion: 0.67
+Nodes (3): body, title, children
+
 ## Knowledge Gaps
-- **2229 isolated node(s):** `eslintConfig`, `@/*`, `enable`, `disableFilenameBasedTypeAcquisition`, `exclude` (+2224 more)
+- **2304 isolated node(s):** `eslintConfig`, `@/*`, `enable`, `disableFilenameBasedTypeAcquisition`, `exclude` (+2299 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **33 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `t` connect `Community 42` to `Community 20`, `Community 277`, `Community 22`, `Community 152`, `Community 25`, `Community 27`, `Community 29`, `Community 31`, `Community 36`, `Community 41`, `Community 170`, `Community 43`, `Community 52`, `Community 53`, `Community 56`, `Community 316`, `Community 64`, `Community 69`, `Community 199`, `Community 206`, `Community 80`, `Community 81`, `Community 87`, `Community 88`, `Community 225`, `Community 246`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
-- **Why does `Image` connect `Community 20` to `Community 224`, `Community 33`, `Community 36`, `Community 4`, `Community 72`, `Community 41`, `Community 42`, `Community 43`, `Community 53`, `Community 277`, `Community 23`, `Community 152`, `Community 25`, `Community 246`, `Community 87`, `Community 124`, `Community 31`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
-- **Why does `ServicesPage()` connect `Community 206` to `Community 42`, `Community 69`, `Community 87`, `Community 39`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Are the 89 inferred relationships involving `t` (e.g. with `Home()` and `PageOne()`) actually correct?**
-  _`t` has 89 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `t` connect `Community 42` to `Community 134`, `Community 20`, `Community 277`, `Community 22`, `Community 152`, `Community 153`, `Community 25`, `Community 27`, `Community 31`, `Community 289`, `Community 36`, `Community 41`, `Community 170`, `Community 43`, `Community 52`, `Community 53`, `Community 56`, `Community 188`, `Community 64`, `Community 329`, `Community 331`, `Community 77`, `Community 206`, `Community 80`, `Community 337`, `Community 338`, `Community 87`, `Community 88`, `Community 224`, `Community 225`, `Community 247`?**
+  _High betweenness centrality (0.029) - this node is a cross-community bridge._
+- **Why does `WhatsAppCta()` connect `Community 31` to `Community 42`?**
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **Why does `floatingWhatsAppBaseHref()` connect `Community 31` to `Community 44`?**
+  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Are the 101 inferred relationships involving `t` (e.g. with `Home()` and `PageOne()`) actually correct?**
+  _`t` has 101 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `eslintConfig`, `@/*`, `enable` to the rest of the system?**
-  _2230 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2305 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**

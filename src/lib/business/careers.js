@@ -93,7 +93,7 @@ export function localeText(translations, fallback, locale = "en") {
 }
 
 /** Dates and names in the page language, with Latin digits. */
-function intlLocale(locale) {
+export function intlLocale(locale) {
   return locale === "ar" ? "ar-u-nu-latn" : "en";
 }
 

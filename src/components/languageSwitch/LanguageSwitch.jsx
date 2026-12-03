@@ -6,6 +6,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import pressStyles from "@/components/mobileNav/pressFeedback.module.css";
 import { useOpeningName } from "@/components/mobileNav/PressLink";
 import { usePressFeedback } from "@/components/mobileNav/usePressFeedback";
+import { languageSwitchPath } from "@/lib/blog/blogSwitch";
 
 function classNames(...parts) {
   return parts.filter(Boolean).join(" ");
@@ -14,6 +15,7 @@ function classNames(...parts) {
 /**
  * Shows the same page in the other language. The pressed state paints first,
  * then the router swaps /en and /ar and keeps the path, query, and hash.
+ * On a guide not written in the other language it opens that language's guide list.
  * Styling comes from the bar that hosts it, so it matches its neighbours.
  * While busy it keeps its icon and label (like Services): the slot is too narrow for "Opening…".
  */
@@ -29,7 +31,12 @@ export default function LanguageSwitch({ className, iconClassName, labelClassNam
   const onClick = (event) => {
     press(event, () => {
       const { search, hash } = window.location;
-      router.replace(`${pathname}${search}${hash}`, { locale: target, scroll: false });
+      const hasTarget = Boolean(
+        document.querySelector(`link[rel="alternate"][hreflang="${target}"]`),
+      );
+      const nextPath = languageSwitchPath(pathname, hasTarget);
+      const href = nextPath === pathname ? `${pathname}${search}${hash}` : nextPath;
+      router.replace(href, { locale: target, scroll: false });
     });
   };
 
