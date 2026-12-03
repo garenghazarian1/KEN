@@ -1,25 +1,27 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
 import LazyVideo from "@/components/portfolio/LazyVideo.modern";
 import styles from "./PageNineteen.modern.module.css";
 
 const services = [
-  { num: "01", title: "Hair Styling", text: "Let our expert stylists craft timeless blowouts and intricate updos. Signature haircuts tailored to your unique style and personality." },
-  { num: "02", title: "Hair Coloring", text: "Masters in creating natural-looking highlights and breathtaking balayage. Bespoke color solutions that embrace your individuality." },
-  { num: "03", title: "Hair Treatments", text: "Indulgent treatments to replenish and rejuvenate your locks. Deep conditioning and keratin treatments for healthy hair growth." },
-  { num: "04", title: "Hair Extensions", text: "Premium extensions with seamless blend and natural finish. Length or volume to take your look to celebrity status." },
-  { num: "05", title: "Bridal Hairstyles", text: "Unforgettable bridal hairstyles that enhance your natural beauty. Sophisticated updos to romantic waves." },
-  { num: "06", title: "Hair Curling & Straightening", text: "Perfect balance of sleekness or bounce. Expert techniques guarantee lasting results." },
-  { num: "07", title: "Makeup Services", text: "Camera-ready looks with natural and glamorous styles. Flawless finish for any occasion." },
-  { num: "08", title: "Nail Care", text: "Luxurious nail care with impeccable finishes. Classic manicures to trendy nail art." },
-  { num: "09", title: "Solarium", text: "Sun-kissed glow without harmful UV exposure. Safe way to achieve a bronzed complexion." },
-  { num: "10", title: "Eyebrows Styling", text: "Perfectly groomed eyebrows tailored to your features. Natural shapes to bold arches." },
-  { num: "11", title: "Facials", text: "Customized facials for your skincare needs. Glowing, refreshed, and revitalized skin." },
-  { num: "12", title: "VIP Room", text: "Exclusive VIP room with personalized service. Luxury surroundings for a premium experience." },
+  { num: "01", id: "hairStyling" },
+  { num: "02", id: "hairColoring" },
+  { num: "03", id: "hairTreatments" },
+  { num: "04", id: "hairExtensions" },
+  { num: "05", id: "bridal" },
+  { num: "06", id: "curling" },
+  { num: "07", id: "makeup" },
+  { num: "08", id: "nails" },
+  { num: "09", id: "solarium" },
+  { num: "10", id: "eyebrows" },
+  { num: "11", id: "facials" },
+  { num: "12", id: "vipRoom" },
 ];
 
 export default function PageNineteen() {
+  const t = useTranslations("PageNineteen");
   const [currentAd, setCurrentAd] = useState(0);
 
   // Cycle through ads every 3 seconds
@@ -52,8 +54,8 @@ export default function PageNineteen() {
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
               <span className={styles.adNum}>{services[currentAd].num}</span>
-              <h3 className={styles.adTitle}>{services[currentAd].title}</h3>
-              <p className={styles.adText}>{services[currentAd].text}</p>
+              <h3 className={styles.adTitle}>{t(`services.${services[currentAd].id}.title`)}</h3>
+              <p className={styles.adText}>{t(`services.${services[currentAd].id}.text`)}</p>
             </motion.div>
           </AnimatePresence>
           
@@ -64,7 +66,7 @@ export default function PageNineteen() {
                 key={index}
                 className={`${styles.dot} ${index === currentAd ? styles.dotActive : ""}`}
                 onClick={() => setCurrentAd(index)}
-                aria-label={`View service ${index + 1}`}
+                aria-label={t("viewService", { n: String(index + 1) })}
               />
             ))}
           </div>
@@ -81,7 +83,8 @@ export default function PageNineteen() {
           transition={{ duration: 0.5 }}
         >
           <h2 className={styles.titleText}>
-            Our <span className={styles.titleAccent}>Services</span>
+            {t("titleStart")}{" "}
+            <span className={styles.titleAccent}>{t("titleAccent")}</span>
           </h2>
         </motion.div>
 
@@ -96,8 +99,8 @@ export default function PageNineteen() {
               transition={{ duration: 0.4, delay: index * 0.05 }}
             >
               <span className={styles.serviceNum}>{service.num}</span>
-              <h3 className={styles.serviceHeader}>{service.title}</h3>
-              <p className={styles.serviceText}>{service.text}</p>
+              <h3 className={styles.serviceHeader}>{t(`services.${service.id}.title`)}</h3>
+              <p className={styles.serviceText}>{t(`services.${service.id}.text`)}</p>
             </motion.article>
           ))}
         </div>

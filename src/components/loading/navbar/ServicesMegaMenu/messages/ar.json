@@ -1,0 +1,18 @@
+{
+  "ServicesMegaMenu": {
+    "chooseCategory": "اختر فئة",
+    "categories": "فئات الخدمات",
+    "allServices": "جميع الخدمات",
+    "subcategories": "الفئات الفرعية",
+    "emptyGroup": "لا توجد خدمات في هذه المجموعة.",
+    "loading": "جارٍ تحميل الخدمات",
+    "empty": "لا توجد خدمات متاحة.",
+    "loadError": "تعذّر تحميل الخدمات.",
+    "closeMenu": "إغلاق قائمة الخدمات",
+    "browse": "تصفّح الخدمات",
+    "services": "الخدمات",
+    "close": "إغلاق",
+    "viewServices": "عرض الخدمات",
+    "viewAll": "عرض الكل"
+  }
+}

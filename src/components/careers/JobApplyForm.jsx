@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import {
   MAX_APPLY_FILE_BYTES,
   MAX_APPLY_FILE_LABEL,
@@ -19,15 +20,15 @@ function isPdf(file) {
   return (file.type === "" || file.type === "application/octet-stream") && /\.pdf$/i.test(file.name);
 }
 
-function fileProblem(file, required) {
+function fileProblem(file, required, t) {
   if (!file || file.size === 0) {
-    return required ? "Resume (PDF) is required." : null;
+    return required ? t("errors.resumeRequired") : null;
   }
   if (file.size > MAX_APPLY_FILE_BYTES) {
-    return `File is too large. Maximum size is ${MAX_APPLY_FILE_LABEL}.`;
+    return t("errors.tooLarge", { size: MAX_APPLY_FILE_LABEL });
   }
   if (!isPdf(file)) {
-    return `Please choose a PDF file (max ${MAX_APPLY_FILE_LABEL}).`;
+    return t("errors.notPdf", { size: MAX_APPLY_FILE_LABEL });
   }
   return null;
 }
@@ -69,6 +70,8 @@ function TextControl({ field, error }) {
 }
 
 export default function JobApplyForm({ slug, apply }) {
+  const t = useTranslations("Careers");
+  const locale = useLocale();
   const [errors, setErrors] = useState(emptyErrors);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -94,19 +97,19 @@ export default function JobApplyForm({ slug, apply }) {
     const nextFields = {};
     const resume = data.get("resume");
     const extra = data.get("extraPdf");
-    const resumeError = fileProblem(resume, apply.requireResume);
+    const resumeError = fileProblem(resume, apply.requireResume, t);
     const extraError =
       apply.allowExtraPdf && extra instanceof File && extra.size > 0
-        ? fileProblem(extra, false)
+        ? fileProblem(extra, false, t)
         : null;
     if (resumeError) nextFields.resume = resumeError;
     if (extraError) nextFields.extraPdf = extraError;
     if (!data.get("consent")) {
-      nextFields.consent = "You must confirm the consent statement before submitting.";
+      nextFields.consent = t("errors.consent");
     }
 
     if (Object.keys(nextFields).length > 0) {
-      setErrors({ summary: "Check the form and try again.", fields: nextFields });
+      setErrors({ summary: t("errors.checkForm"), fields: nextFields });
       return;
     }
 
@@ -119,20 +122,20 @@ export default function JobApplyForm({ slug, apply }) {
       });
       if (res.status === 413) {
         setErrors({
-          summary: `File is too large. Maximum size is ${MAX_APPLY_FILE_LABEL}.`,
+          summary: t("errors.tooLarge", { size: MAX_APPLY_FILE_LABEL }),
           fields: {},
         });
         return;
       }
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setErrors(mapApplyErrors(body, apply.screeningQuestions));
+        setErrors(mapApplyErrors(body, apply.screeningQuestions, t));
         return;
       }
       setDone(true);
     } catch {
       setErrors({
-        summary: "Could not submit your application. Check the form and try again.",
+        summary: t("errors.submitFailed"),
         fields: {},
       });
     } finally {
@@ -143,8 +146,8 @@ export default function JobApplyForm({ slug, apply }) {
   if (done) {
     return (
       <aside className={styles.panel} aria-live="polite">
-        <h2>Thank you — we received your application.</h2>
-        <p>We will contact you if your profile matches the role.</p>
+        <h2>{t("form.thanksTitle")}</h2>
+        <p>{t("form.thanksText")}</p>
       </aside>
     );
   }
@@ -152,7 +155,7 @@ export default function JobApplyForm({ slug, apply }) {
   return (
     <aside className={styles.panel}>
       <form className={styles.form} noValidate encType="multipart/form-data" onSubmit={onSubmit} onChange={(event) => clearField(event.target?.name)}>
-        <h2 id="apply-heading">Apply</h2>
+        <h2 id="apply-heading">{t("form.apply")}</h2>
 
         {apply.fields.map((field) => {
           if (field.kind === "address") {
@@ -181,11 +184,11 @@ export default function JobApplyForm({ slug, apply }) {
                 <div className={styles.radios}>
                   <label>
                     <input type="radio" name={field.key} value="yes" required={field.required} />
-                    Yes
+                    {t("form.yes")}
                   </label>
                   <label>
                     <input type="radio" name={field.key} value="no" />
-                    No
+                    {t("form.no")}
                   </label>
                 </div>
                 <FieldError message={error} />
@@ -222,10 +225,10 @@ export default function JobApplyForm({ slug, apply }) {
 
         <div className={styles.field}>
           <label className={styles.label} htmlFor="resume">
-            Resume (PDF)
-            {apply.requireResume ? " *" : " (optional)"}
+            {t("form.resume")}
+            {apply.requireResume ? " *" : t("form.optional")}
           </label>
-          <p className={styles.hint}>PDF only, max {MAX_APPLY_FILE_LABEL} per file.</p>
+          <p className={styles.hint}>{t("form.pdfHint", { size: MAX_APPLY_FILE_LABEL })}</p>
           <input
             id="resume"
             name="resume"
@@ -241,9 +244,9 @@ export default function JobApplyForm({ slug, apply }) {
         {apply.allowExtraPdf ? (
           <div className={styles.field}>
             <label className={styles.label} htmlFor="extraPdf">
-              Additional PDF (optional)
+              {t("form.extraPdf")}
             </label>
-            <p className={styles.hint}>PDF only, max {MAX_APPLY_FILE_LABEL} per file.</p>
+            <p className={styles.hint}>{t("form.pdfHint", { size: MAX_APPLY_FILE_LABEL })}</p>
             <input
               id="extraPdf"
               name="extraPdf"
@@ -266,10 +269,11 @@ export default function JobApplyForm({ slug, apply }) {
               aria-invalid={Boolean(errors.fields.consent) || undefined}
               aria-describedby={errors.fields.consent ? "consent-error" : undefined}
             />
-            <span>I confirm that the information I provide is accurate.</span>
+            <span>{t("form.confirm")}</span>
           </label>
           <p className={styles.hint}>
-            I have read the <Link href="/privacy">privacy notice</Link> for this application process.
+            {t("form.privacyBefore")} <Link href="/privacy">{t("form.privacyLink")}</Link>{" "}
+            {t("form.privacyAfter")}
           </p>
           {errors.fields.consent ? (
             <p id="consent-error" className={styles.fieldError}>
@@ -279,7 +283,7 @@ export default function JobApplyForm({ slug, apply }) {
         </div>
 
         <input type="hidden" name="source" value="public-careers" />
-        <input type="hidden" name="applicationLocale" value="en" />
+        <input type="hidden" name="applicationLocale" value={locale} />
 
         {errors.summary ? (
           <div className={styles.summary} role="alert">
@@ -288,7 +292,7 @@ export default function JobApplyForm({ slug, apply }) {
         ) : null}
 
         <button className={styles.submit} type="submit" disabled={submitting}>
-          {submitting ? "Submitting…" : "Submit application"}
+          {submitting ? t("form.submitting") : t("form.submit")}
         </button>
       </form>
     </aside>

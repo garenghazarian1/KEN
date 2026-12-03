@@ -49,6 +49,30 @@
   justify-content: center;
 }
 
+/* Phones: Jobs lives in the footer; the bar keeps room for the other labels. */
+.jobsItem {
+  display: none;
+}
+
+/* Language: a narrow slot sized to its short label, not an equal share. */
+.langItem {
+  flex: 0 0 auto;
+}
+
+.langItem .actionLink {
+  padding-inline: var(--spacing-1);
+}
+
+@media (min-width: 768px) {
+  .jobsItem {
+    display: flex;
+  }
+
+  .langItem {
+    flex: 1;
+  }
+}
+
 .logoLink {
   display: flex;
   flex-direction: column;
@@ -184,5 +208,12 @@
   .actionLink:hover {
     color: var(--color-text-primary);
     background-color: var(--overlay-black-12);
+  }
+}
+
+/* Smallest phones: thinner side padding so "Services" fits. */
+@media (max-width: 359px) {
+  .actionLink {
+    padding-inline: var(--spacing-1);
   }
 }

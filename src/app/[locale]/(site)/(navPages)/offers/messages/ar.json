@@ -1,0 +1,7 @@
+{
+  "OffersPage": {
+    "title": "{name} | {brand} أبوظبي",
+    "fallbackTitle": "العروض",
+    "fallbackDescription": "عروض خاصة في {brand}."
+  }
+}

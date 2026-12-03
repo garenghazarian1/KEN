@@ -1,0 +1,28 @@
+{
+  "PressLink": {
+    "opening": "جارٍ الفتح…"
+  },
+  "MobileNavTop": {
+    "primaryActions": "الإجراءات الرئيسية",
+    "home": "الصفحة الرئيسية لصالون كين للتجميل",
+    "services": "الخدمات",
+    "drinks": "مشروبات",
+    "drinksMenu": "قائمة المشروبات",
+    "jobs": "الوظائف",
+    "book": "احجز"
+  },
+  "MobileNavBottom": {
+    "mainNavigation": "التنقل الرئيسي",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "gallery": "المعرض",
+    "card": "البطاقة",
+    "callUs": "اتصل بنا",
+    "lead": "اختر الفرع. الأرقام تفتح الهاتف، وواتساب يفتح محادثة.",
+    "landline": "هاتف أرضي",
+    "mobile": "جوال",
+    "whatsappBranch": "واتساب {branch}",
+    "whatsappMessage": "مرحباً KEN Beauty Center ({branch})، أرغب في حجز خدمة.",
+    "visitContact": "زيارة صفحة التواصل"
+  }
+}

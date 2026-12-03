@@ -1,17 +1,20 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageSeven.modern.module.css";
 
 export default function PageSeven() {
+  const t = useTranslations("PageSeven");
   return (
     <section className={styles.container}>
       <div className={styles.logoPane}>
         <Image
           src="/logo03.png"
-          alt="Ken Salon"
-          width={200}
-          height={200}
+          alt={t("logoAlt")}
+          width={702}
+          height={799}
+          sizes="200px"
           className={styles.logo}
         />
       </div>
@@ -24,8 +27,8 @@ export default function PageSeven() {
         transition={{ duration: 0.5 }}
       >
         <span className={styles.number}>02</span>
-        <span className={styles.titleTop}>Our</span>
-        <span className={styles.titleBottom}>Locations</span>
+        <span className={styles.titleTop}>{t("titleTop")}</span>
+        <span className={styles.titleBottom}>{t("titleBottom")}</span>
       </motion.div>
     </section>
   );

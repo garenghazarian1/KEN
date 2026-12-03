@@ -1,0 +1,42 @@
+{
+  "ImprintPage": {
+    "meta": {
+      "title": "Imprint",
+      "description": "Legal information and imprint for {brand}"
+    },
+    "heading": "Imprint",
+    "subtitle": "Legal Information",
+    "company": {
+      "title": "Company Information",
+      "businessName": "Business Name:",
+      "location": "Location:",
+      "countryCode": "Country Code:"
+    },
+    "contact": {
+      "title": "Contact Information",
+      "phone": "Phone:",
+      "mobile": "Mobile:",
+      "email": "Email:",
+      "emailSubject": "Inquiry about {brand}",
+      "emailBody": "Hello, I would like to know more about your services."
+    },
+    "address": {
+      "title": "Registered Address",
+      "phone": "Phone:"
+    },
+    "legal": {
+      "title": "Legal Information",
+      "body": "This website is operated by {brand}. All content on this website, including but not limited to text, graphics, logos, images, and software, is the property of {brand} and is protected by copyright and other intellectual property laws.",
+      "copyright": "<strong>Copyright:</strong> © {year} {brand}. All rights reserved."
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "general": "The information on this website is provided for general information purposes only. We make no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, or availability of the website or the information contained on it.",
+      "reliance": "Any reliance you place on such information is strictly at your own risk. We will not be liable for any loss or damage arising from the use of this website."
+    },
+    "law": {
+      "title": "Governing Law",
+      "body": "This imprint and all matters relating to this website are governed by the laws of the United Arab Emirates. Any disputes arising from or in connection with this website shall be subject to the exclusive jurisdiction of the courts of the United Arab Emirates."
+    }
+  }
+}

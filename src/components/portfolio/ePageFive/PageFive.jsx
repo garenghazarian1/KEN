@@ -1,4 +1,5 @@
 "use client";
+import { useLocale, useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageFive.modern.module.css";
@@ -12,30 +13,32 @@ const sections = [
   {
     num: "01",
     images: ["/portfolio/portfolioA001.webp", "/portfolio/portfolioA002.webp", "/portfolio/portfolioA003.webp"],
-    text: "Nestled within the vibrant heart of the UAE, Ken Salon stands as an ethereal oasis where beauty is elevated to an art form.",
+    id: "oasis",
   },
   {
     num: "02",
     images: ["/portfolio/portfolioB001.webp", "/portfolio/portfolioB002.webp", "/portfolio/portfolioB003.webp"],
-    text: "As you step through the doors, a world of luxury and tranquility unfolds, enveloping you in an atmosphere that whispers of indulgence and rejuvenation.",
+    id: "luxury",
   },
   {
     num: "03",
     images: ["/portfolio/portfolioC001.webp", "/portfolio/portfolioC002.webp", "/portfolio/portfolioC003.webp", "/portfolio/portfolioC004.webp"],
-    text: "Founded by the visionary Vicken Ghazarian, whose passion for hair and beauty transcends mere expertise, this sanctuary beckons those who seek to embrace their inner radiance and outer allure.",
+    id: "founder",
   },
   {
     num: "04",
     images: ["/portfolio/portfolioD001.webp", "/portfolio/portfolioD002.webp"],
-    text: "With two premier locations in Abu Dhabi, Ken Salon offers an exclusive VIP experience where every moment is tailored to your unique desires.",
+    id: "locations",
   },
 ];
 
 export default function PageFive() {
+  const t = useTranslations("PageFive");
+  const locale = useLocale();
   return (
     <div className={styles.container}>
       {sections.map((section, index) => (
-        <section key={index} className={styles.section}>
+        <section key={section.id} className={styles.section}>
           <motion.div
             className={styles.imagePane}
             initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
@@ -45,6 +48,8 @@ export default function PageFive() {
           >
             <div className={styles.imageWrapper}>
               <Swiper
+                key={locale}
+                dir={locale === "ar" ? "rtl" : "ltr"}
                 effect="flip"
                 grabCursor={true}
                 flipEffect={{ slideShadows: true }}
@@ -56,7 +61,7 @@ export default function PageFive() {
                   <SwiperSlide key={imgIndex}>
                     <Image
                       src={src}
-                      alt={`Ken Salon showcase ${index + 1}`}
+                      alt={t("imageAlt", { n: String(index + 1) })}
                       width={400}
                       height={400}
                       className={styles.image}
@@ -76,7 +81,7 @@ export default function PageFive() {
           >
             <div className={styles.textCard}>
               <span className={styles.sectionNumber}>{section.num}</span>
-              <p className={styles.text}>{section.text}</p>
+              <p className={styles.text}>{t(`sections.${section.id}`)}</p>
             </div>
           </motion.div>
         </section>

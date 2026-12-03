@@ -1,11 +1,12 @@
 import { getImageProps } from "next/image";
+import { useTranslations } from "next-intl";
 import HeroPress from "@/components/hero/HeroPress";
 import HeroWhatsApp from "@/components/hero/HeroWhatsApp";
 import styles from "./Hero.modern.module.css";
 
-const HERO_ALT = "KEN Beauty Salon artist giving a facial treatment in Abu Dhabi";
-
 export default function HeroFrame() {
+  const t = useTranslations("Hero");
+  const heroAlt = t("imageAlt");
   const { props: desktop } = getImageProps({
     src: "/hero/hero-facial-desktop.webp",
     alt: "",
@@ -16,7 +17,7 @@ export default function HeroFrame() {
   });
   const { props: mobile } = getImageProps({
     src: "/hero/hero-facial-mobile.webp",
-    alt: HERO_ALT,
+    alt: heroAlt,
     width: 1080,
     height: 1920,
     sizes: "100vw",
@@ -43,7 +44,7 @@ export default function HeroFrame() {
       <HeroPress
         className={styles.media}
         href="/services"
-        label="View services"
+        label={t("viewServicesLabel")}
         tabIndex={-1}
         photo
       >
@@ -56,7 +57,7 @@ export default function HeroFrame() {
           <img
             {...mobile}
             className={styles.heroStill}
-            alt={HERO_ALT}
+            alt={heroAlt}
             loading="eager"
             decoding="sync"
             fetchPriority="high"
@@ -67,26 +68,22 @@ export default function HeroFrame() {
       <div className={styles.scrim} aria-hidden="true" />
       <div className={styles.copy}>
         <p className={styles.eyebrow}>
-          <span className={styles.eyebrowFull}>
-            Abu Dhabi · Galleria Al Maryah · Rixos Marina
-          </span>
-          <span className={styles.eyebrowShort}>Abu Dhabi · Galleria · Rixos</span>
+          <span className={styles.eyebrowFull}>{t("eyebrowFull")}</span>
+          <span className={styles.eyebrowShort}>{t("eyebrowShort")}</span>
         </p>
         <h1 className={styles.mainTitle}>
-          <span>Hair and skin,</span>
-          <span className={styles.titleLine2}>cared for</span>
+          <span>{t("titleLine1")}</span>
+          <span className={styles.titleLine2}>{t("titleLine2")}</span>
         </h1>
-        <p className={styles.subtitle}>
-          Luxury hair, beauty and facial care in the heart of the UAE.
-        </p>
+        <p className={styles.subtitle}>{t("subtitle")}</p>
         <div className={styles.ctaBar}>
           <HeroPress className={styles.bookNow} href="/services">
-            Book now
+            {t("bookNow")}
           </HeroPress>
           <HeroWhatsApp className={styles.whatsapp} />
         </div>
         <HeroPress className={styles.discoverLink} href="/services">
-          View services →
+          {t("viewServices")}
         </HeroPress>
       </div>
     </section>

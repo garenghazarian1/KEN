@@ -58,7 +58,9 @@ describe("campaigns helpers", () => {
   });
 
   it("formats prices", () => {
-    expect(formatCampaignPrice(600, "AED", "en")).toContain("600");
-    expect(formatCampaignPrice(600, "AED", "en")).toContain("AED");
+    expect(formatCampaignPrice(600, "AED")).toContain("600");
+    expect(formatCampaignPrice(600, "AED")).toContain("AED");
+    // Latin digits on every page, also Arabic (no ٦٠٠).
+    expect(formatCampaignPrice(1250, "AED")).toBe("1,250 AED");
   });
 });

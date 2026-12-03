@@ -1,0 +1,55 @@
+{
+  "CookieNoticePage": {
+    "meta": {
+      "title": "Cookie Notice | {brand}",
+      "description": "Cookie Notice for {brand}"
+    },
+    "heading": "Cookie Notice",
+    "lastUpdated": "Last Updated: 20 October 2026",
+    "what": {
+      "title": "What Are Cookies",
+      "body": "Cookies are small text files that are placed on your computer or mobile device when you visit a website. They are widely used to make websites work more efficiently and provide information to the website owners.",
+      "highlight": "Cookies help us provide you with a better experience by remembering your preferences and understanding how you use our website."
+    },
+    "how": {
+      "title": "How We Use Cookies",
+      "body": "{brand} uses cookies to enhance your browsing experience, analyze site traffic, and personalize content. We use both session cookies (which expire when you close your browser) and persistent cookies (which stay on your device until deleted)."
+    },
+    "types": {
+      "title": "Types of Cookies We Use",
+      "items": {
+        "essential": "<strong>Essential Cookies:</strong> Required for the website to function properly. These cannot be disabled as they are necessary for basic site functionality.",
+        "analytics": "<strong>Analytics Cookies:</strong> Help us understand how visitors interact with our website by collecting and reporting information anonymously.",
+        "functional": "<strong>Functional Cookies:</strong> Remember your preferences and settings to provide a more personalized experience.",
+        "marketing": "<strong>Marketing Cookies:</strong> Used to measure advertising visits and show relevant advertisements."
+      }
+    },
+    "assistant": {
+      "title": "Assistant Local Storage",
+      "body": "Ani (the Ken Beauty Assistant) uses browser local storage rather than cookies to remember an anonymous chat session identifier (<code>ken-assistant-session</code>) and whether you enabled spoken replies (<code>ken-assistant-speak</code>). You can remove these values by clearing this site's stored data in your browser. Clearing them starts a new assistant session and resets the voice preference."
+    },
+    "ads": {
+      "title": "Advertising Attribution",
+      "body": "When you arrive from an advertisement, we store the Google Ads click identifier in <code>ken_ads_attribution</code> local storage and the <code>ken_gclid</code> cookie for up to 90 days. These values help us attribute an outbound contact click to that advertising visit. Google Tag Manager loads on each page so ad conversions can be recorded."
+    },
+    "managing": {
+      "title": "Managing Cookies",
+      "lead": "You can control and manage cookies through your browser settings. Most browsers allow you to:",
+      "items": {
+        "view": "View and delete cookies",
+        "blockSites": "Block cookies from specific sites",
+        "blockAll": "Block all cookies",
+        "deleteOnClose": "Delete all cookies when you close your browser"
+      },
+      "note": "<strong>Note:</strong> Disabling cookies may affect the functionality of our website and limit your ability to use certain features."
+    },
+    "thirdParty": {
+      "title": "Third-Party Cookies",
+      "body": "Some cookies are placed by third-party services that appear on our pages. We use services like analytics tools and social media platforms that may set their own cookies. We do not control these cookies, so please refer to the third-party's privacy policy for more information."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "body": "If you have any questions about our use of cookies, please contact us through our contact page or by email at <mail>{email}</mail>."
+    }
+  }
+}

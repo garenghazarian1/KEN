@@ -21,18 +21,20 @@ function collectJsonPosts(page, matchPath) {
 }
 
 async function openAssistant(page) {
-  await page.goto("/");
+  await page.goto("/en");
   const launcher = page.getByRole("button", { name: /^Chat with Ani$/ });
+  const dialog = page.getByRole("dialog", { name: /Ani/i });
   await expect(launcher).toBeVisible();
-  // The tab is in the first HTML paint. A click before hydration is dropped.
+  // The tab is in the first HTML paint. A click before hydration is dropped, so
+  // click until the panel opens. Once open, the tab is renamed "Close Ani".
   await expect(async () => {
-    if ((await launcher.getAttribute("aria-expanded")) !== "true") {
-      await launcher.click();
-    }
-    await expect(page.getByRole("button", { name: "End chat" })).toBeVisible({
-      timeout: 4000,
-    });
+    if (!(await dialog.isVisible())) await launcher.click({ timeout: 2000 });
+    await expect(dialog).toBeVisible({ timeout: 2000 });
   }).toPass({ timeout: 20000 });
+  // End chat shows once the admin API has started the chat (slower on a cold server).
+  await expect(page.getByRole("button", { name: "End chat" })).toBeVisible({
+    timeout: 30000,
+  });
 }
 
 test.describe("Ani conversation close", () => {

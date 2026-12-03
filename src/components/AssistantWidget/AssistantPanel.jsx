@@ -13,10 +13,8 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
-import {
-  ASSISTANT_WELCOME,
-  getAssistantQuickChips,
-} from "@/data/assistantUi";
+import { useLocale, useTranslations } from "next-intl";
+import { getAssistantOfferTheme } from "@/data/assistantUi";
 import {
   ASSISTANT_AVATAR_SRC,
   isAndroidWebView,
@@ -30,11 +28,6 @@ import useAssistantRealtime, {
 } from "@/hooks/useAssistantRealtime";
 import { shouldAdoptAssistantSession } from "@/lib/assistant/shouldAdoptAssistantSession";
 import styles from "./AssistantPanel.module.css";
-
-const VOICE_UNSUPPORTED_IN_APP =
-  "Voice isn’t available in the app yet (microphone permission). You can keep typing your question here.";
-const VOICE_UNSUPPORTED_BROWSER =
-  "Voice isn’t supported in this browser. You can keep typing your question here.";
 
 const SESSION_KEY = "ken-assistant-session";
 const NAME_DISMISS_KEY = "ken-assistant-name-dismissed";
@@ -97,7 +90,7 @@ function actionIcon(type) {
 async function readAssistantSse(response, handlers) {
   const reader = response.body?.getReader();
   if (!reader) {
-    throw new Error("Streaming is not supported in this browser.");
+    throw new Error(handlers.errors.streaming);
   }
   const decoder = new TextDecoder();
   let buffer = "";
@@ -124,13 +117,15 @@ async function readAssistantSse(response, handlers) {
       else if (payload.type === "delta") handlers.onDelta?.(payload.content);
       else if (payload.type === "done") handlers.onDone?.(payload);
       else if (payload.type === "error") {
-        throw new Error(payload.message || "Something went wrong.");
+        throw new Error(payload.message || handlers.errors.generic);
       }
     }
   }
 }
 
 export default function AssistantPanel({ isOpen, onClose }) {
+  const t = useTranslations("AssistantWidget");
+  const locale = useLocale();
   const [nameInput, setNameInput] = useState("");
   const [showNamePrompt, setShowNamePrompt] = useState(false);
   const [conversationId, setConversationId] = useState(null);
@@ -340,16 +335,27 @@ export default function AssistantPanel({ isOpen, onClose }) {
     onError: (message) => setError(message),
   });
 
+  const offerTheme = getAssistantOfferTheme(locale);
+  const quickChips = [
+    ...(offerTheme === null
+      ? []
+      : [offerTheme ? t("offerChip", { offer: offerTheme }) : t("offerChipFallback")]),
+    t("chips.services"),
+    t("chips.drinks"),
+    t("chips.location"),
+    t("chips.book"),
+  ];
+
   const voiceActiveRef = useRef(false);
   voiceActiveRef.current = voice.active;
 
   const voiceStatusLabel =
     {
-      connecting: "Connecting…",
-      listening: voice.muted ? "Muted" : "Listening",
-      thinking: "Thinking…",
-      speaking: "Speaking",
-      ending: "Ending…",
+      connecting: t("voiceStatus.connecting"),
+      listening: voice.muted ? t("voiceStatus.muted") : t("voiceStatus.listening"),
+      thinking: t("voiceStatus.thinking"),
+      speaking: t("voiceStatus.speaking"),
+      ending: t("voiceStatus.ending"),
     }[voice.status] || "";
 
   const ensureSession = useCallback(async () => {
@@ -362,7 +368,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
     setError(null);
     setMessages((prev) =>
       prev.length === 0
-        ? [createClientMessage("assistant", ASSISTANT_WELCOME.greeting, { actions: [] })]
+        ? [createClientMessage("assistant", t("greeting"), { actions: [] })]
         : prev
     );
     try {
@@ -375,7 +381,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Could not start the chat.");
+      if (!res.ok) throw new Error(data.message || t("errors.startChat"));
 
       // Panel close can finish before this response. Adopting the id would
       // leave an `open` Mongo row with no UI owner (never posted /session/end).
@@ -404,12 +410,12 @@ export default function AssistantPanel({ isOpen, onClose }) {
       conversationIdRef.current = data.conversationId;
       setConversationId(data.conversationId);
     } catch (err) {
-      setError(err.message || "Could not start the chat. Please try again.");
+      setError(err.message || t("errors.startChatRetry"));
       setMessages([]);
     } finally {
       requestInFlightRef.current = false;
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!isOpen || conversationId) return;
@@ -440,7 +446,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Could not save your name.");
+      if (!res.ok) throw new Error(data.message || t("errors.saveName"));
 
       const saved = data.guestName || trimmed;
       setMessages((prev) => {
@@ -450,7 +456,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
         return [
           {
             ...first,
-            content: `Hi ${saved}! ${ASSISTANT_WELCOME.greeting}`,
+            content: t("greetingNamed", { name: saved, greeting: t("greeting") }),
           },
           ...rest,
         ];
@@ -458,7 +464,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
       setNameInput("");
       dismissNamePrompt();
     } catch (err) {
-      setError(err.message || "Could not save your name. Please try again.");
+      setError(err.message || t("errors.saveNameRetry"));
     }
   };
 
@@ -476,7 +482,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.message || "Could not contact the salon.");
+      if (!res.ok) throw new Error(data.message || t("errors.contactSalon"));
       setMessages((prev) => [
         ...prev,
         {
@@ -487,7 +493,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
         },
       ]);
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(err.message || t("errors.genericRetry"));
     } finally {
       requestInFlightRef.current = false;
       setSending(false);
@@ -510,7 +516,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
 
       if (!contentType.includes("text/event-stream")) {
         const data = await res.json();
-        if (!res.ok) throw new Error(data.message || "Something went wrong.");
+        if (!res.ok) throw new Error(data.message || t("errors.generic"));
         // Non-stream fallback (should be rare — errors are JSON).
         setMessages((prev) => {
           const next = [...prev];
@@ -548,13 +554,14 @@ export default function AssistantPanel({ isOpen, onClose }) {
 
       if (!res.ok) {
         // Some proxies may still send SSE on error; try parse once.
-        throw new Error("Something went wrong.");
+        throw new Error(t("errors.generic"));
       }
 
       let assistantMessageId = null;
       let actions = [];
 
       await readAssistantSse(res, {
+        errors: { generic: t("errors.generic"), streaming: t("errors.streaming") },
         onTranscript: (transcript) => {
           setMessages((prev) => {
             const next = [...prev];
@@ -608,13 +615,13 @@ export default function AssistantPanel({ isOpen, onClose }) {
       });
 
       if (!assistantMessageId) {
-        throw new Error("Something went wrong. Please try again.");
+        throw new Error(t("errors.genericRetry"));
       }
     } catch (err) {
       setMessages((prev) =>
         prev.filter((m) => !m.pending && m.id !== assistantLocalId)
       );
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(err.message || t("errors.genericRetry"));
     } finally {
       requestInFlightRef.current = false;
       setSending(false);
@@ -635,7 +642,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
     } else {
       voice.noteActivity();
     }
-    if (trimmed === "Talk to the salon") {
+    if (trimmed === "Talk to the salon" || trimmed === t("talkToSalon")) {
       setMessages((prev) => [
         ...prev,
         createClientMessage("user", trimmed),
@@ -664,8 +671,8 @@ export default function AssistantPanel({ isOpen, onClose }) {
     if (!detectVoiceSupport()) {
       setError(
         isIOSWebView() || isAndroidWebView()
-          ? VOICE_UNSUPPORTED_IN_APP
-          : VOICE_UNSUPPORTED_BROWSER
+          ? t("voiceUnsupportedApp")
+          : t("voiceUnsupportedBrowser")
       );
       return;
     }
@@ -714,7 +721,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
             className={styles.headerFace}
             {...imagePriorityProps(false)}
           />
-          <span className={styles.headerTitle}>{ASSISTANT_WELCOME.title}</span>
+          <span className={styles.headerTitle}>{t("title")}</span>
         </div>
         <div className={styles.headerButtons}>
           {conversationId && (
@@ -722,8 +729,8 @@ export default function AssistantPanel({ isOpen, onClose }) {
               type="button"
               className={styles.headerButton}
               onClick={endChat}
-              aria-label={ASSISTANT_WELCOME.endChatAriaLabel}
-              title={ASSISTANT_WELCOME.endChatLabel}
+              aria-label={t("endChat")}
+              title={t("endChat")}
             >
               <Square size={14} aria-hidden="true" fill="currentColor" />
             </button>
@@ -732,8 +739,8 @@ export default function AssistantPanel({ isOpen, onClose }) {
             type="button"
             className={styles.headerButton}
             onClick={closePanel}
-            aria-label="Close assistant"
-            title="Close"
+            aria-label={t("closeAssistant")}
+            title={t("close")}
           >
             <X size={16} aria-hidden="true" />
           </button>
@@ -743,7 +750,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
       {showNamePrompt && (
         <div className={styles.namePrompt}>
           <label className={styles.namePromptLabel} htmlFor="assistant-name">
-            {ASSISTANT_WELCOME.nameLabel}
+            {t("nameLabel")}
           </label>
           <div className={styles.namePromptRow}>
             <input
@@ -760,8 +767,8 @@ export default function AssistantPanel({ isOpen, onClose }) {
                   saveGuestName();
                 }
               }}
-              placeholder={ASSISTANT_WELCOME.namePrompt}
-              aria-label={ASSISTANT_WELCOME.nameLabel}
+              placeholder={t("namePrompt")}
+              aria-label={t("nameLabel")}
             />
             <button
               type="button"
@@ -769,14 +776,14 @@ export default function AssistantPanel({ isOpen, onClose }) {
               onClick={saveGuestName}
               disabled={!conversationId || !nameInput.trim()}
             >
-              {ASSISTANT_WELCOME.nameSaveLabel}
+              {t("nameSave")}
             </button>
             <button
               type="button"
               className={styles.namePromptDismiss}
               onClick={dismissNamePrompt}
-              aria-label={ASSISTANT_WELCOME.nameDismissLabel}
-              title={ASSISTANT_WELCOME.nameDismissLabel}
+              aria-label={t("nameDismiss")}
+              title={t("nameDismiss")}
             >
               <X size={14} aria-hidden="true" />
             </button>
@@ -834,7 +841,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
                     aria-label={
                       action.type === "call"
                         ? action.label
-                        : `${action.label} (opens in a new tab)`
+                        : t("opensNewTab", { label: action.label })
                     }
                     onClick={() =>
                       recordOutbound(action.url, {
@@ -871,7 +878,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
 
       {messages.length <= 1 && (
         <div className={styles.chips}>
-          {getAssistantQuickChips().map((chip) => (
+          {quickChips.map((chip) => (
             <button
               key={chip}
               type="button"
@@ -906,8 +913,8 @@ export default function AssistantPanel({ isOpen, onClose }) {
               className={styles.voiceMuteButton}
               onClick={voice.toggleMute}
               aria-pressed={voice.muted}
-              aria-label={voice.muted ? "Unmute microphone" : "Mute microphone"}
-              title={voice.muted ? "Unmute microphone" : "Mute microphone"}
+              aria-label={voice.muted ? t("unmute") : t("mute")}
+              title={voice.muted ? t("unmute") : t("mute")}
             >
               {voice.muted ? (
                 <MicOff size={14} aria-hidden="true" />
@@ -933,16 +940,8 @@ export default function AssistantPanel({ isOpen, onClose }) {
             onClick={voice.active ? endVoice : startVoice}
             disabled={voice.status === "connecting" || voice.status === "ending"}
             aria-pressed={voice.active}
-            aria-label={
-              voice.active
-                ? "End voice conversation"
-                : "Start voice conversation"
-            }
-            title={
-              voice.active
-                ? "End voice conversation"
-                : "Start voice conversation"
-            }
+            aria-label={voice.active ? t("endVoice") : t("startVoice")}
+            title={voice.active ? t("endVoice") : t("startVoice")}
           >
             <span className={styles.voiceAura} aria-hidden="true" />
             <span className={styles.voiceBlob} aria-hidden="true">
@@ -955,7 +954,7 @@ export default function AssistantPanel({ isOpen, onClose }) {
               />
             </span>
             <span className={styles.voiceLiveLabel} aria-hidden="true">
-              {voice.active ? "End" : "Talk"}
+              {voice.active ? t("end") : t("talk")}
             </span>
           </button>
           <input
@@ -970,19 +969,17 @@ export default function AssistantPanel({ isOpen, onClose }) {
               if (error) setError(null);
             }}
             placeholder={
-              voice.active
-                ? "Speak, or type here…"
-                : "Ask about services, drinks, locations…"
+              voice.active ? t("placeholderVoice") : t("placeholder")
             }
-            aria-label="Message"
+            aria-label={t("messageLabel")}
             disabled={sending}
           />
           <button
             type="submit"
             className={styles.iconButton}
             disabled={sending || !input.trim()}
-            aria-label="Send message"
-            title="Send"
+            aria-label={t("sendMessage")}
+            title={t("send")}
           >
             <Send size={18} aria-hidden="true" />
           </button>

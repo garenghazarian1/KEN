@@ -1,0 +1,37 @@
+{
+  "DrinksMenu": {
+    "titleLine1": "قائمة",
+    "titleLine2": "المشروبات",
+    "subtitle": "تشكيلة مختارة من المشروبات الفاخرة،",
+    "subtitleAccent": "مجاناً خلال زيارتك",
+    "footer": "جميع المشروبات مجانية ومتوفرة في جميع فروع صالون كين للتجميل.",
+    "categories": {
+      "hot": "مشروبات ساخنة",
+      "cold": "مشروبات باردة",
+      "addons": "إضافات"
+    },
+    "drinks": {
+      "American Coffee with Milk": "قهوة أمريكية بالحليب",
+      "American Coffee": "قهوة أمريكية",
+      "Black Tea": "شاي أسود",
+      "Butter Cookies": "بسكويت بالزبدة",
+      "Caffe Latte": "كافيه لاتيه",
+      "Cappuccino": "كابتشينو",
+      "Espresso": "إسبريسو",
+      "Green Tea": "شاي أخضر",
+      "Hot chocolate with Milk": "شوكولاتة ساخنة بالحليب",
+      "Hot chocolate": "شوكولاتة ساخنة",
+      "Karak Tea": "شاي كرك",
+      "Mocha": "موكا",
+      "Turkish coffee": "قهوة تركية",
+      "Mojito Mint": "موهيتو بالنعناع",
+      "Mojito Passion Fruits": "موهيتو بفاكهة الباشن فروت",
+      "Mojito strawberry": "موهيتو بالفراولة",
+      "Orange Juice": "عصير برتقال",
+      "Ice Coffee": "قهوة مثلجة",
+      "Water": "ماء",
+      "Blue-spark": "بلو سبارك",
+      "Marshmallow": "مارشميلو"
+    }
+  }
+}

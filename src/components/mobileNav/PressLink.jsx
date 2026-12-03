@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { usePressFeedback } from "./usePressFeedback";
 import pressStyles from "./pressFeedback.module.css";
 
-function samePlace(href) {
+/** `pathname` is the page path without the /en or /ar prefix. */
+function samePlace(href, pathname) {
   try {
-    const next = new URL(href, window.location.href);
-    const now = new URL(window.location.href);
-    return next.pathname === now.pathname && next.search === now.search;
+    const next = new URL(href, window.location.origin);
+    return next.pathname === pathname && next.search === window.location.search;
   } catch {
     return false;
   }
@@ -19,16 +19,19 @@ function classNames(...parts) {
   return parts.filter(Boolean).join(" ");
 }
 
-export function openingName(busy, name) {
-  return busy ? "Opening…" : name;
+/** Accessible name while a press is opening the next page or app. */
+export function useOpeningName() {
+  const t = useTranslations("PressLink");
+  return (busy, name) => (busy ? t("opening") : name);
 }
 
 export function OpeningMark({ show }) {
+  const t = useTranslations("PressLink");
   if (!show) return null;
   return (
     <span className={pressStyles.opening}>
       <span className={pressStyles.spinner} aria-hidden="true" />
-      Opening…
+      {t("opening")}
     </span>
   );
 }
@@ -47,6 +50,8 @@ export default function PressLink({
   ...rest
 }) {
   const router = useRouter();
+  const pathname = usePathname();
+  const openingName = useOpeningName();
   const { busy, press } = usePressFeedback();
 
   const onClick = (event) => {
@@ -62,7 +67,7 @@ export default function PressLink({
           window.location.assign(liveHref || href);
           return;
         }
-        if (samePlace(href)) return "stay";
+        if (samePlace(href, pathname)) return "stay";
         router.push(href);
       },
       { external },

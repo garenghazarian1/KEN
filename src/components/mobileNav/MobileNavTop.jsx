@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { imagePriorityProps } from "@/lib/ui/imagePriority";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 import { Briefcase, Calendar, Coffee, House, Scissors } from "lucide-react";
 import {
   BOOKING_URL,
@@ -12,10 +13,11 @@ import {
 } from "@/config/constants";
 import styles from "./MobileNavTop.module.css";
 import pressStyles from "./pressFeedback.module.css";
-import PressLink, { OpeningMark, openingName } from "./PressLink";
+import PressLink, { OpeningMark, useOpeningName } from "./PressLink";
 import { usePressFeedback } from "./usePressFeedback";
 import { useHideNavOnScroll } from "./useHideNavOnScroll";
 import { requestServicesOpen } from "@/components/loading/navbar/ServicesMegaMenu/servicesMenuOpen";
+import LanguageSwitch from "@/components/languageSwitch/LanguageSwitch";
 
 function inServicesSlot(event) {
   return Boolean(event?.target?.closest?.("[data-services-slot]"));
@@ -26,11 +28,23 @@ function loadServicesMenu() {
 }
 
 export function ServicesSlot({ servicesActive }) {
+  const t = useTranslations("MobileNavTop");
+  const openingName = useOpeningName();
   const [Menu, setMenu] = useState(null);
   const { busy, press, showPressed } = usePressFeedback();
   const loaded = useRef(null);
   const alive = useRef(true);
   const touching = useRef(false);
+  // The placeholder is swapped for the real menu; keep keyboard focus in the slot.
+  const focusSlot = useRef(null);
+
+  useEffect(() => {
+    const slot = focusSlot.current;
+    if (!Menu || !slot) return;
+    focusSlot.current = null;
+    if (document.activeElement && document.activeElement !== document.body) return;
+    slot.querySelector("button")?.focus({ preventScroll: true });
+  }, [Menu]);
 
   const showLoaded = useCallback((mod) => {
     if (!alive.current) return;
@@ -79,7 +93,7 @@ export function ServicesSlot({ servicesActive }) {
       type="button"
       className={`${styles.actionLink} ${pressStyles.press} ${pressStyles.host} ${pressStyles.bar}`}
       data-services-slot=""
-      aria-label={openingName(busy, "Services")}
+      aria-label={openingName(busy, t("services"))}
       aria-current={servicesActive ? "page" : undefined}
       aria-busy={busy || undefined}
       onPointerDown={() => {
@@ -95,6 +109,7 @@ export function ServicesSlot({ servicesActive }) {
       }}
       onClick={(event) => {
         touching.current = false;
+        focusSlot.current = event.currentTarget.parentElement;
         press(event, () => {
           requestServicesOpen();
           if (loaded.current) showLoaded(loaded.current);
@@ -103,7 +118,7 @@ export function ServicesSlot({ servicesActive }) {
       }}
     >
       <Scissors size={22} strokeWidth={1} className={styles.icon} aria-hidden />
-      <span className={styles.label}>Services</span>
+      <span className={styles.label}>{t("services")}</span>
       <OpeningMark show={busy} />
     </button>
   );
@@ -113,6 +128,7 @@ const LOGO_HOLD_MS = 5000;
 const HOME_HOLD_MS = 2000;
 
 export default function MobileNavTop() {
+  const t = useTranslations("MobileNavTop");
   const pathname = usePathname();
   const hidden = useHideNavOnScroll();
   const [showHome, setShowHome] = useState(false);
@@ -162,14 +178,14 @@ export default function MobileNavTop() {
     >
       <nav
         className={styles.navList}
-        aria-label="Primary actions"
+        aria-label={t("primaryActions")}
       >
         <div className={styles.navItem}>
           <PressLink
             href="/"
             insetFocus
             className={styles.logoLink}
-            aria-label="Ken Beauty Salon home"
+            aria-label={t("home")}
             aria-current={homeActive ? "page" : undefined}
             onMouseEnter={() => setMarkPaused(true)}
             onMouseLeave={() => setMarkPaused(false)}
@@ -206,23 +222,23 @@ export default function MobileNavTop() {
             href="/drinks"
             insetFocus
             className={styles.actionLink}
-            aria-label="Drinks menu"
+            aria-label={t("drinksMenu")}
             aria-current={drinksActive ? "page" : undefined}
           >
             <Coffee size={22} strokeWidth={1} className={styles.icon} aria-hidden />
-            <span className={styles.label}>Drinks</span>
+            <span className={styles.label}>{t("drinks")}</span>
           </PressLink>
         </div>
-        <div className={styles.navItem}>
+        <div className={`${styles.navItem} ${styles.jobsItem}`}>
           <PressLink
             href={CAREERS_PATH}
             insetFocus
             className={styles.actionLink}
-            aria-label="Jobs"
+            aria-label={t("jobs")}
             aria-current={careersActive ? "page" : undefined}
           >
             <Briefcase size={22} strokeWidth={1} className={styles.icon} aria-hidden />
-            <span className={styles.label}>Jobs</span>
+            <span className={styles.label}>{t("jobs")}</span>
           </PressLink>
         </div>
         <div className={styles.navItem}>
@@ -232,11 +248,18 @@ export default function MobileNavTop() {
             showOpening
             insetFocus
             className={styles.actionLink}
-            aria-label="Book"
+            aria-label={t("book")}
           >
             <Calendar size={22} strokeWidth={1} className={styles.icon} aria-hidden />
-            <span className={styles.label}>Book</span>
+            <span className={styles.label}>{t("book")}</span>
           </PressLink>
+        </div>
+        <div className={`${styles.navItem} ${styles.langItem}`}>
+          <LanguageSwitch
+            className={styles.actionLink}
+            iconClassName={styles.icon}
+            labelClassName={styles.label}
+          />
         </div>
       </nav>
     </header>

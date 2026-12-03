@@ -1,4 +1,4 @@
-import { Inter, Lora } from "next/font/google";
+import { Inter, Lora, Noto_Naskh_Arabic } from "next/font/google";
 
 /** Buttons, eyebrow, and body. One variable file. */
 export const inter = Inter({
@@ -27,5 +27,17 @@ export const loraItalic = Lora({
   display: "swap",
   adjustFontFallback: true,
   variable: "--font-lora-italic",
+  preload: false,
+});
+
+/**
+ * Arabic pages only (the layout adds this variable when lang="ar").
+ * One variable face, not preloaded, so English pages never download it.
+ */
+export const notoNaskhArabic = Noto_Naskh_Arabic({
+  subsets: ["arabic"],
+  display: "swap",
+  adjustFontFallback: true,
+  variable: "--font-arabic",
   preload: false,
 });

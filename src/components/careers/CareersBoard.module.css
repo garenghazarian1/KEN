@@ -164,3 +164,8 @@
     flex-basis: 100%;
   }
 }
+
+/* Arrows point the reading way on Arabic pages. */
+[dir="rtl"] .chevron {
+  transform: scaleX(-1);
+}

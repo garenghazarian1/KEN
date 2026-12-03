@@ -1,0 +1,51 @@
+{
+  "Footer": {
+    "description": "Luxury beauty and barber services in Abu Dhabi including hair, nails, facials, and solarium treatments.",
+    "callLandline": "Call {branch} landline: {phone}",
+    "callMobile": "Call {branch} mobile: {phone}",
+    "landline": "Landline: {phone}",
+    "mobile": "Mobile: {phone}",
+    "whatsapp": "WhatsApp",
+    "whatsappBranch": "WhatsApp {branch}",
+    "whatsappMessage": "Hello {branch}, I would like to know more about your services.",
+    "emailSubject": "Inquiry about {brand}",
+    "emailBody": "Hello, I would like to know more about your services.",
+    "emailUs": "Email us at {email}",
+    "quickLinks": "Quick Links",
+    "links": {
+      "home": "Home",
+      "book": "Book Appointment",
+      "about": "About Us",
+      "contact": "Contact",
+      "gallery": "Gallery",
+      "services": "Services & Prices",
+      "drinks": "Drinks Menu",
+      "card": "Ken Card",
+      "careers": "Careers"
+    },
+    "legal": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Use",
+      "cookies": "Cookie Notice",
+      "imprint": "Imprint"
+    },
+    "followUs": "Follow Us",
+    "social": {
+      "instagramBeauty": "Follow us on Instagram - Beauty",
+      "instagramBarbershop": "Follow us on Instagram - Barbershop",
+      "tiktokBeauty": "Follow us on TikTok - Beauty",
+      "youtube": "Follow us on YouTube",
+      "facebookBeauty": "Follow us on Facebook - Beauty",
+      "facebookBarbershop": "Follow us on Facebook - Barbershop",
+      "beauty": "Beauty",
+      "barbershop": "Barbershop"
+    },
+    "getApp": "Get Our App",
+    "appDescription": "Download our mobile app for a better experience",
+    "googlePlay": "Download on Google Play",
+    "googlePlayAlt": "Get it on Google Play",
+    "appStore": "Download on the App Store",
+    "appStoreAlt": "Download on the App Store",
+    "copyright": "© {year} {brand}. All rights reserved."
+  }
+}

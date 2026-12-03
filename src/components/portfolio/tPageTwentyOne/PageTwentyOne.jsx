@@ -1,19 +1,21 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
 import LazyVideo from "@/components/portfolio/LazyVideo.modern";
 import styles from "./PageTwentyOne.modern.module.css";
 
 const services = [
-  { num: "01", title: "Regular Cut", text: "Fresh and polished look with expertly executed haircuts. Tailored to your style, leaving you sharp and confident." },
-  { num: "02", title: "Shaving", text: "Ultimate grooming with classic shaving. Precise techniques and high-quality products for smooth, refreshed skin." },
-  { num: "03", title: "Beard Trim Line-Up", text: "Professional beard trimming and lining. Sculpted to perfection, enhancing your facial features." },
-  { num: "04", title: "Beard Dyeing", text: "Enhanced color and definition for your beard. Natural-looking results that complement your style." },
-  { num: "05", title: "Manicure & Pedicure", text: "Pampering session designed for men. Groomed and buffed nails for hands and feet." },
-  { num: "06", title: "Facials", text: "Rejuvenating treatments for men's skincare. Refreshed, hydrated, and glowing skin." },
+  { num: "01", id: "regularCut" },
+  { num: "02", id: "shaving" },
+  { num: "03", id: "beardTrim" },
+  { num: "04", id: "beardDye" },
+  { num: "05", id: "maniPedi" },
+  { num: "06", id: "facials" },
 ];
 
 export default function PageTwentyOne() {
+  const t = useTranslations("PageTwentyOne");
   const [currentAd, setCurrentAd] = useState(0);
 
   useEffect(() => {
@@ -45,8 +47,8 @@ export default function PageTwentyOne() {
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
               <span className={styles.adNum}>{services[currentAd].num}</span>
-              <h3 className={styles.adTitle}>{services[currentAd].title}</h3>
-              <p className={styles.adText}>{services[currentAd].text}</p>
+              <h3 className={styles.adTitle}>{t(`services.${services[currentAd].id}.title`)}</h3>
+              <p className={styles.adText}>{t(`services.${services[currentAd].id}.text`)}</p>
             </motion.div>
           </AnimatePresence>
           
@@ -56,7 +58,7 @@ export default function PageTwentyOne() {
                 key={index}
                 className={`${styles.dot} ${index === currentAd ? styles.dotActive : ""}`}
                 onClick={() => setCurrentAd(index)}
-                aria-label={`View service ${index + 1}`}
+                aria-label={t("viewService", { n: String(index + 1) })}
               />
             ))}
           </div>
@@ -73,7 +75,8 @@ export default function PageTwentyOne() {
           transition={{ duration: 0.5 }}
         >
           <h2 className={styles.titleText}>
-            Men&apos;s <span className={styles.titleAccent}>Grooming</span>
+            {t("titleStart")}{" "}
+            <span className={styles.titleAccent}>{t("titleAccent")}</span>
           </h2>
         </motion.div>
 
@@ -88,8 +91,8 @@ export default function PageTwentyOne() {
               transition={{ duration: 0.4, delay: index * 0.08 }}
             >
               <span className={styles.serviceNum}>{service.num}</span>
-              <h3 className={styles.serviceHeader}>{service.title}</h3>
-              <p className={styles.serviceText}>{service.text}</p>
+              <h3 className={styles.serviceHeader}>{t(`services.${service.id}.title`)}</h3>
+              <p className={styles.serviceText}>{t(`services.${service.id}.text`)}</p>
             </motion.article>
           ))}
         </div>

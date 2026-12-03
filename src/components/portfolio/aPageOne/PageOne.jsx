@@ -1,9 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageOne.modern.module.css";
 
 export default function PageOne() {
+  const t = useTranslations("PageOne");
   return (
     <motion.section
       className={styles.container}
@@ -19,9 +21,9 @@ export default function PageOne() {
       >
         <Image
           src="/logo01.png"
-          alt="Ken Salon Logo"
+          alt={t("logoAlt")}
           width={300}
-          height={300}
+          height={341}
           className={styles.logo}
           priority
         />
@@ -31,7 +33,7 @@ export default function PageOne() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          Portfolio
+          {t("title")}
         </motion.h2>
       </motion.div>
 
@@ -43,7 +45,7 @@ export default function PageOne() {
       >
         <Image
           src="/ken.webp"
-          alt="Ken Ghazarian - Founder"
+          alt={t("founderAlt")}
           width={500}
           height={600}
           className={styles.mainImage}

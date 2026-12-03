@@ -8,24 +8,29 @@ vi.mock("next/cache", () => ({
 import sitemap from "./sitemap";
 import { BASE_URL } from "@/config/constants";
 
-const EXPECTED_URLS = [
-  BASE_URL,
-  `${BASE_URL}/services`,
-  `${BASE_URL}/services/how-to-book`,
-  `${BASE_URL}/offers`,
-  `${BASE_URL}/about`,
-  `${BASE_URL}/gallery`,
-  `${BASE_URL}/drinks`,
-  `${BASE_URL}/contact`,
-  `${BASE_URL}/careers`,
-  `${BASE_URL}/privacy`,
-  `${BASE_URL}/imprint`,
-  `${BASE_URL}/terms-of-use`,
-  `${BASE_URL}/cookie-notice`,
+const PATHS = [
+  "",
+  "/services",
+  "/services/how-to-book",
+  "/offers",
+  "/about",
+  "/gallery",
+  "/drinks",
+  "/contact",
+  "/careers",
+  "/privacy",
+  "/imprint",
+  "/terms-of-use",
+  "/cookie-notice",
 ];
 
+const EXPECTED_URLS = PATHS.flatMap((path) => [
+  `${BASE_URL}/en${path}`,
+  `${BASE_URL}/ar${path}`,
+]);
+
 describe("sitemap", () => {
-  it("lists exactly the 13 public pages", async () => {
+  it("lists the 13 public pages in English and Arabic", async () => {
     const entries = await sitemap();
 
     expect(entries.map((entry) => entry.url)).toEqual(EXPECTED_URLS);
@@ -36,5 +41,14 @@ describe("sitemap", () => {
       expect(entry.url).not.toMatch(/deleteAccount|test-/);
       expect(Number.isNaN(new Date(entry.lastModified).getTime())).toBe(false);
     }
+  });
+
+  it("links each page to both languages", async () => {
+    const entries = await sitemap();
+    const about = entries.find((entry) => entry.url === `${BASE_URL}/ar/about`);
+    expect(about.alternates.languages).toEqual({
+      en: `${BASE_URL}/en/about`,
+      ar: `${BASE_URL}/ar/about`,
+    });
   });
 });

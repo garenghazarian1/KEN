@@ -1,0 +1,82 @@
+{
+  "PrivacyPage": {
+    "meta": {
+      "title": "Privacy Policy | {brand}",
+      "description": "How {brand} handles your privacy and data.",
+      "ogDescription": "Learn how {brand} manages your data and privacy.",
+      "twitterDescription": "Learn how {brand} manages your data and privacy."
+    },
+    "jsonLdName": "{brand} Privacy Policy",
+    "heading": "Privacy Policy",
+    "lastUpdated": "Last Updated: 30 September 2026",
+    "intro": {
+      "title": "1. Introduction",
+      "body": "{brand} (\"we,\" \"our,\" or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <site>{url}</site>."
+    },
+    "collect": {
+      "title": "2. Information We Collect",
+      "lead": "We may collect information about you in a variety of ways:",
+      "items": {
+        "personal": "<strong>Personal Information:</strong> Name, email address, phone number, and other contact details you provide when booking appointments or contacting us.",
+        "booking": "<strong>Booking Information:</strong> Service preferences, appointment history, and special requests.",
+        "technical": "<strong>Technical Information:</strong> IP address, browser type, device information, and usage data collected through cookies and similar technologies.",
+        "outbound": "<strong>Outbound Contact Clicks:</strong> The contact method, branch, selected service names, page path, advertising click identifier, browser language, time zone, screen size, referring page, browser type, and IP address associated with a WhatsApp, telephone, email, or directions link. A WhatsApp click does not tell us whether a message was sent.",
+        "chat": "<strong>Website Chat Transcripts:</strong> Messages you exchange with our website assistant, including the optional name you provide and voice messages converted to text. We also store limited technical context such as the page where the chat began and your browser's user-agent string. Voice recordings themselves are not stored by us."
+      }
+    },
+    "use": {
+      "title": "3. How We Use Your Information",
+      "lead": "We use the information we collect to:",
+      "items": {
+        "appointments": "Process and manage your appointments and service requests",
+        "communicate": "Communicate with you about your bookings and our services",
+        "assistant": "Generate and improve website-assistant responses, including speech transcription and AI-generated spoken replies",
+        "improve": "Improve our website and services",
+        "measure": "Measure which contact and booking actions visitors choose",
+        "promo": "Send you promotional materials (with your consent)",
+        "legal": "Comply with legal obligations"
+      }
+    },
+    "security": {
+      "title": "4. Data Security",
+      "body": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet is 100% secure."
+    },
+    "sharing": {
+      "title": "5. Data Sharing",
+      "lead": "We do not sell, trade, or rent your personal information to third parties. We may share your information only in the following circumstances:",
+      "items": {
+        "providers": "With service providers who assist us in operating our business, including OpenAI for assistant text, speech transcription, and AI-generated voice processing, and our database and hosting providers",
+        "law": "When required by law or to protect our rights",
+        "consent": "With your explicit consent"
+      }
+    },
+    "retention": {
+      "title": "6. Data Retention",
+      "transcripts": "Assistant transcripts are retained in our database while needed to operate, support, and improve the assistant. Raw voice recordings are processed transiently and are not retained by us. You may request deletion of your chat data using the contact details below.",
+      "clicks": "Outbound contact-click records expire after 90 days. Advertising attribution stored in your browser also expires after 90 days."
+    },
+    "rights": {
+      "title": "7. Your Rights",
+      "lead": "You have the right to:",
+      "items": {
+        "access": "Access and receive a copy of your personal data",
+        "correction": "Request correction of inaccurate data",
+        "deletion": "Request deletion of your personal data",
+        "object": "Object to processing of your personal data",
+        "withdraw": "Withdraw consent at any time"
+      }
+    },
+    "children": {
+      "title": "8. Children's Privacy",
+      "body": "Our services are not intended for children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have collected information from a child under 13, please contact us immediately."
+    },
+    "contact": {
+      "title": "9. Contact Us",
+      "lead": "If you have any questions about this Privacy Policy or wish to exercise your rights, please contact us:",
+      "emailLabel": "Email:",
+      "phoneLabel": "Phone:",
+      "emailSubject": "Privacy Inquiry",
+      "emailBody": "Hello, I have a question regarding privacy."
+    }
+  }
+}

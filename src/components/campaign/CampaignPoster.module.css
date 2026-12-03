@@ -27,7 +27,6 @@
 .mark,
 .title,
 .offer,
-.offerAr,
 .note,
 .book {
   position: relative;
@@ -83,15 +82,6 @@
   letter-spacing: 0.08em;
   line-height: 1.45;
   text-transform: uppercase;
-  color: var(--campaign-mauve-600);
-}
-
-.offerAr {
-  margin: 0;
-  max-width: 20rem;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-normal);
-  line-height: 1.6;
   color: var(--campaign-mauve-600);
 }
 
@@ -247,18 +237,12 @@
   color: var(--campaign-mauve-600);
 }
 
-.detailBody,
-.detailAr {
+.detailBody {
   margin: 0;
   max-width: 65ch;
   font-size: var(--font-size-base);
   line-height: 1.6;
   color: var(--campaign-mauve-600);
-}
-
-.detailAr {
-  margin-top: var(--spacing-3);
-  font-size: var(--font-size-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,7 +12,7 @@ async function acceptCookies(page) {
 
 test("desktop services page is one priced lookbook", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/services");
+  await page.goto("/en/services");
   await acceptCookies(page);
 
   await expect(page.getByRole("button", { name: "Horizontal" })).toHaveCount(0);
@@ -23,7 +23,7 @@ test("desktop services page is one priced lookbook", async ({ page }) => {
   await expect(categories).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("link", { name: "See how" })).toHaveAttribute(
     "href",
-    "/services/how-to-book",
+    "/en/services/how-to-book",
   );
   await expect(categories.getByRole("button").first()).toHaveAttribute(
     "aria-current",
@@ -32,8 +32,10 @@ test("desktop services page is one priced lookbook", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 3 }).first()).toBeVisible();
   await expect(page.getByText(/AED/).first()).toBeVisible();
   expect(await page.getByText(/AED/).count()).toBeGreaterThan(4);
-  const preview = page.locator('img[sizes="40vw"]');
+  const preview = page.locator('img[data-board-preview]');
   await expect(preview).toHaveCount(1);
+  // Desktop photo is the narrow column, so the browser must not ask for a full-width file.
+  await expect(preview).toHaveAttribute("sizes", "(min-width: 1024px) 38vw, 100vw");
   const categorySrc = await preview.getAttribute("src");
   await page.getByRole("heading", { level: 3, name: "Hair Color" }).hover();
   await expect.poll(async () => preview.getAttribute("src")).toBe(categorySrc);
@@ -84,7 +86,7 @@ test("desktop services page is one priced lookbook", async ({ page }) => {
 
 test("phone services page opens one service at a time", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/services");
+  await page.goto("/en/services");
   await acceptCookies(page);
 
   const categories = page.getByRole("list", { name: "Service categories" });
@@ -149,7 +151,7 @@ test("phone services page opens one service at a time", async ({ page }) => {
 
 test("menu link opens the priced category", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/");
+  await page.goto("/en");
   await acceptCookies(page);
 
   await page.getByRole("button", { name: "Services" }).click();
@@ -157,9 +159,9 @@ test("menu link opens the priced category", async ({ page }) => {
   await expect(dialog).toBeVisible({ timeout: 20_000 });
   await dialog.getByRole("link", { name: "View services" }).click();
 
-  await expect(page).toHaveURL(/\/services\?/);
+  await expect(page).toHaveURL(/\/en\/services\?/);
   await expect(page.getByText(/AED/).first()).toBeVisible();
-  await expect(page.locator('img[sizes="40vw"]')).toHaveCount(1);
+  await expect(page.locator('img[data-board-preview]')).toHaveCount(1);
 });
 
 test("google ads tag and click id load without a cookie prompt", async ({ page }) => {
@@ -170,7 +172,7 @@ test("google ads tag and click id load without a cookie prompt", async ({ page }
     }
   });
 
-  await page.goto("/services?gclid=CjwKCAjw1234567890abcdef");
+  await page.goto("/en/services?gclid=CjwKCAjw1234567890abcdef");
   await expect(page.getByRole("button", { name: "Decline cookies" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Accept all cookies" })).toHaveCount(0);
 
@@ -184,7 +186,7 @@ test("google ads tag and click id load without a cookie prompt", async ({ page }
 
 test("added services open WhatsApp with those names", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/services");
+  await page.goto("/en/services");
   await acceptCookies(page);
 
   await expect(page.getByRole("list", { name: "Service categories" })).toBeVisible({
@@ -244,7 +246,7 @@ test("added services open WhatsApp with those names", async ({ page }) => {
   expect(motion.badgeBg).toBe(addedBg);
   await page.reload();
   await expect(oneBar).toBeVisible();
-  await page.goto("/");
+  await page.goto("/en");
   await expect(oneBar).toBeVisible();
   await page.goBack();
   await expect(oneBar).toBeVisible();

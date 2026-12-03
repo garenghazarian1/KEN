@@ -1,0 +1,17 @@
+{
+  "TestErrorPage": {
+    "heading": "ErrorBoundary Test Page",
+    "intro": "This page allows you to test if the ErrorBoundary component is working correctly.",
+    "button": "Trigger Error (Test ErrorBoundary)",
+    "instructionsTitle": "Instructions:",
+    "steps": {
+      "click": "Click the button above to trigger an error",
+      "devOverlay": "<strong>Development Mode:</strong> Next.js will show a red error overlay first.",
+      "devDismiss": "<strong>To see ErrorBoundary:</strong> Press <kbd>ESC</kbd> or click the X to dismiss the overlay, then you'll see the ErrorBoundary fallback UI",
+      "production": "<strong>Production Mode:</strong> Run <code>npm run build && npm start</code> to see the ErrorBoundary directly (no Next.js overlay)",
+      "retry": "Once you see the ErrorBoundary UI, try the \"Try Again\" button to reset",
+      "home": "Try the \"Go to Home\" link to navigate away"
+    },
+    "tip": "<strong>💡 Tip:</strong> The ErrorBoundary is working correctly! Next.js's development overlay is just showing first. In production, users will only see the ErrorBoundary UI."
+  }
+}

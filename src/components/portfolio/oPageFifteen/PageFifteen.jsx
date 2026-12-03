@@ -1,9 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageFifteen.modern.module.css";
 
 export default function PageFifteen() {
+  const t = useTranslations("PageFifteen");
   return (
     <section className={styles.container}>
       <motion.div
@@ -15,9 +17,9 @@ export default function PageFifteen() {
       >
         <Image
           src="/portfolio/philosophy02.webp"
-          alt="Our Philosophy"
+          alt={t("imageAlt")}
           width={300}
-          height={400}
+          height={300}
           className={styles.image}
         />
       </motion.div>
@@ -31,14 +33,7 @@ export default function PageFifteen() {
       >
         <div className={styles.textCard}>
           <p className={styles.paragraph}>
-            We believe beauty is a deeply emotional journey and a reflection of
-            your true self. With every touch and every stroke, we unveil the
-            innate allure that lies within you. Our hearts beat with yours as we
-            celebrate your individuality, weaving your personal story into
-            timeless looks that honor your unique essence and cultural heritage.
-            Come and immerse yourself in our sanctuary of luxury and
-            rejuvenation, where every moment is a heartfelt embrace of your
-            beauty and inner strength.
+            {t("paragraph")}
           </p>
         </div>
       </motion.div>
@@ -52,8 +47,8 @@ export default function PageFifteen() {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <span className={styles.number}>07</span>
-        <span className={styles.titleTop}>Our</span>
-        <span className={styles.titleBottom}>Philosophy</span>
+        <span className={styles.titleTop}>{t("titleTop")}</span>
+        <span className={styles.titleBottom}>{t("titleBottom")}</span>
       </motion.div>
     </section>
   );

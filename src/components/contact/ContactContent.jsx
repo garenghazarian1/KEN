@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useState } from "react";
@@ -12,7 +12,8 @@ import {
   Briefcase,
   ArrowUpRight,
 } from "lucide-react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { CAREERS_PATH } from "@/config/constants";
 import { buildWhatsAppUrl } from "@/lib/adsAttribution";
 import { getGoogleMapsUrl } from "@/data/stores";
@@ -20,7 +21,15 @@ import { branchKey } from "@/lib/leads/leadRecord";
 import { recordOutbound } from "@/lib/leads/trackLead";
 import styles from "./Contact.modern.module.css";
 
-function shortLocationLabel(name) {
+/** Message key for the branch's short name, or null. */
+function branchLabelKey(name) {
+  if (name.includes("Galleria")) return "galleria";
+  if (name.includes("Rixos")) return "rixos";
+  return null;
+}
+
+/** English short name for tracking (stays the same on every language). */
+function trackingBranch(name) {
   if (name.includes("Galleria")) return "The Galleria";
   if (name.includes("Rixos")) return "Rixos Marina";
   return name;
@@ -36,7 +45,12 @@ const fadeUp = {
 };
 
 export default function ContactContent({ stores, titleAs = "h1" }) {
+  const t = useTranslations("ContactContent");
   const Title = titleAs;
+  const branchLabel = (name) => {
+    const key = branchLabelKey(name);
+    return key ? t(key) : name;
+  };
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -50,10 +64,14 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `Inquiry from ${formData.name || "Guest"}`
+      t("mailSubject", { name: formData.name || t("guest") })
     );
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      t("mailBody", {
+        name: formData.name,
+        email: formData.email,
+        message: formData.message,
+      })
     );
     recordOutbound("mailto:info@ken-salon.com");
     window.location.href = `mailto:info@ken-salon.com?subject=${subject}&body=${body}`;
@@ -71,15 +89,12 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
           custom={0}
           variants={fadeUp}
         >
-          <p className={styles.eyebrow}>Ken Beauty Salon</p>
-          <Title className={styles.title}>We&apos;d love to hear from you</Title>
-          <p className={styles.subtitle}>
-            Find us at The Galleria and Rixos Marina — or message us anytime to
-            book, ask a question, or plan your next visit.
-          </p>
+          <p className={styles.eyebrow}>{t("eyebrow")}</p>
+          <Title className={styles.title}>{t("title")}</Title>
+          <p className={styles.subtitle}>{t("subtitle")}</p>
         </motion.header>
 
-        <section className={styles.locations} aria-label="Salon locations">
+        <section className={styles.locations} aria-label={t("locations")}>
           {stores.map((store, index) => (
             <motion.article
               key={store._id}
@@ -106,7 +121,7 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
 
               <div className={styles.locationInfo}>
                 <h2 className={styles.locationName}>
-                  {shortLocationLabel(store.name)}
+                  {branchLabel(store.name)}
                 </h2>
                 <p className={styles.locationAddress}>
                   <MapPin size={14} aria-hidden="true" />
@@ -143,7 +158,7 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
                   <a
                     href={buildWhatsAppUrl({
                       number: store.whatsapp.replace(/[\s+]/g, ""),
-                      message: "Hi, I'd like to book an appointment.",
+                      message: t("whatsappMessage"),
                     })}
                     className={styles.actionWhatsapp}
                     target="_blank"
@@ -152,12 +167,12 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
                       recordOutbound(event.currentTarget.href, {
                         branch: branchKey(store.name),
                         gtm: true,
-                        gtmBranch: shortLocationLabel(store.name),
+                        gtmBranch: trackingBranch(store.name),
                       });
                     }}
                   >
                     <MessageCircle size={16} aria-hidden="true" />
-                    <span>WhatsApp</span>
+                    <span>{t("whatsapp")}</span>
                   </a>
                 </div>
 
@@ -182,7 +197,7 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
                     }
                   >
                     <MapPin size={14} aria-hidden="true" />
-                    <span>Directions</span>
+                    <span>{t("directions")}</span>
                     <ArrowUpRight size={12} aria-hidden="true" />
                   </a>
                 </div>
@@ -201,19 +216,17 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
         >
           <div className={styles.formIntro}>
             <h2 id="contact-form-title" className={styles.formTitle}>
-              Send a message
+              {t("formTitle")}
             </h2>
-            <p className={styles.formHint}>
-              We&apos;ll reply to your email as soon as we can
-            </p>
+            <p className={styles.formHint}>{t("formHint")}</p>
           </div>
           <form onSubmit={handleSubmit} className={styles.form} noValidate>
             <div className={styles.formRow}>
               <label className={styles.field}>
-                <span className={styles.fieldLabel}>Name</span>
+                <span className={styles.fieldLabel}>{t("name")}</span>
                 <input
                   type="text"
-                  placeholder="Your name"
+                  placeholder={t("namePlaceholder")}
                   value={formData.name}
                   onChange={handleChange("name")}
                   required
@@ -221,10 +234,10 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
                 />
               </label>
               <label className={styles.field}>
-                <span className={styles.fieldLabel}>Email</span>
+                <span className={styles.fieldLabel}>{t("email")}</span>
                 <input
                   type="email"
-                  placeholder="you@email.com"
+                  placeholder={t("emailPlaceholder")}
                   value={formData.email}
                   onChange={handleChange("email")}
                   required
@@ -233,9 +246,9 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
               </label>
             </div>
             <label className={styles.field}>
-              <span className={styles.fieldLabel}>Message</span>
+              <span className={styles.fieldLabel}>{t("message")}</span>
               <textarea
-                placeholder="How can we help?"
+                placeholder={t("messagePlaceholder")}
                 value={formData.message}
                 onChange={handleChange("message")}
                 required
@@ -245,32 +258,30 @@ export default function ContactContent({ stores, titleAs = "h1" }) {
             </label>
             <button type="submit" className={styles.submitBtn}>
               <Send size={16} aria-hidden="true" />
-              Send Message
+              {t("send")}
             </button>
           </form>
         </motion.section>
 
         <motion.section
           className={styles.careersCta}
-          aria-label="Careers"
+          aria-label={t("careers")}
           initial="hidden"
           animate="visible"
           custom={4}
           variants={fadeUp}
         >
           <div className={styles.careersText}>
-            <h2 className={styles.careersTitle}>Join our team</h2>
-            <p className={styles.careersDescription}>
-              Stylists, barbers, and trainers — open roles across Abu Dhabi
-            </p>
+            <h2 className={styles.careersTitle}>{t("careersTitle")}</h2>
+            <p className={styles.careersDescription}>{t("careersText")}</p>
           </div>
           <Link
             href={CAREERS_PATH}
             className={styles.careersBtn}
-            aria-label="View open roles at Ken Beauty Salon"
+            aria-label={t("careersAria")}
           >
             <Briefcase size={16} aria-hidden />
-            <span>View open roles</span>
+            <span>{t("careersButton")}</span>
           </Link>
         </motion.section>
       </div>

@@ -1,0 +1,18 @@
+{
+  "ServicesMegaMenu": {
+    "chooseCategory": "Choose a category",
+    "categories": "Service categories",
+    "allServices": "All services",
+    "subcategories": "Subcategories",
+    "emptyGroup": "No services in this group.",
+    "loading": "Loading services",
+    "empty": "No services available.",
+    "loadError": "Failed to load services.",
+    "closeMenu": "Close services menu",
+    "browse": "Browse services",
+    "services": "Services",
+    "close": "Close",
+    "viewServices": "View services",
+    "viewAll": "View all"
+  }
+}

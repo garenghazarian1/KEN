@@ -8,8 +8,8 @@ import {
   useCallback,
   useRef,
 } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import {
   Calendar,
   Check,
@@ -127,7 +127,7 @@ function serviceRow(id) {
 }
 
 function categoryRestDelta(element) {
-  const row = document.querySelector('[aria-label="Service categories"]');
+  const row = document.querySelector("[data-category-row]");
   if (!element || !row) return null;
   return element.getBoundingClientRect().top - row.getBoundingClientRect().bottom - 8;
 }
@@ -199,11 +199,6 @@ function keepAmountWithCurrency(label) {
   );
 }
 
-function formatDuration(minutes) {
-  if (minutes == null) return null;
-  return `${minutes} min`;
-}
-
 function Highlight({ text, query }) {
   if (!text || !query.trim()) return text;
   const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -227,16 +222,18 @@ function PriceLabel({ item }) {
   return (
     <span className={styles.servicePrice}>
       {showCompareAt ? (
-        <span className={styles.compareAt}>
+        <bdi className={styles.compareAt}>
           {keepAmountWithCurrency(item.priceCompareAtLabel)}
-        </span>
+        </bdi>
       ) : null}
-      <span>{keepAmountWithCurrency(priceText)}</span>
+      {/* bdi keeps "AED 500 – AED 1,200" in order on Arabic pages. */}
+      <bdi>{keepAmountWithCurrency(priceText)}</bdi>
     </span>
   );
 }
 
 function BookAdd({ item, added, onToggleBook }) {
+  const t = useTranslations("ServiceMenu");
   if (!onToggleBook) return null;
   return (
     <button
@@ -244,16 +241,18 @@ function BookAdd({ item, added, onToggleBook }) {
       className={styles.addService}
       aria-pressed={added}
       data-book-service={item.id}
-      aria-label={added ? `Remove ${item.name}` : `Add ${item.name}`}
+      aria-label={
+        added ? t("removeAria", { service: item.name }) : t("addAria", { service: item.name })
+      }
       onClick={() => onToggleBook(item)}
     >
       <span className={styles.addServiceSizer} aria-hidden="true">
         <Check size={14} />
-        <span>Added</span>
+        <span>{t("added")}</span>
       </span>
       <span className={styles.addServiceLabel}>
         {added ? <Check size={14} aria-hidden /> : <Plus size={14} aria-hidden />}
-        <span>{added ? "Added" : "Add"}</span>
+        <span>{added ? t("added") : t("add")}</span>
       </span>
     </button>
   );
@@ -271,6 +270,7 @@ function ServiceLine({
   wide = false,
   imageSrc = null,
 }) {
+  const t = useTranslations("ServiceMenu");
   const hasDuration = item.durationMinutes != null && item.durationMinutes > 0;
   const nameClass = `${styles.serviceName} ${
     hasArabic(item.name) ? styles.quietScript : ""
@@ -299,7 +299,9 @@ function ServiceLine({
     <div className={styles.serviceFacts}>
       <PriceLabel item={item} />
       {hasDuration ? (
-        <p className={styles.serviceQuiet}>{formatDuration(item.durationMinutes)}</p>
+        <p className={styles.serviceQuiet}>
+          {t("minutes", { n: String(item.durationMinutes) })}
+        </p>
       ) : null}
     </div>
   );
@@ -510,6 +512,7 @@ function SearchResultRow({
 }
 
 function SearchResultsList({ results, query, expandable, bookedIds, onToggleBook }) {
+  const t = useTranslations("ServiceMenu");
   const [openId, setOpenId] = useState(null);
 
   useEffect(() => {
@@ -519,7 +522,7 @@ function SearchResultsList({ results, query, expandable, bookedIds, onToggleBook
   return (
     <>
       <BookingHint />
-      <ul className={styles.searchResultsList} aria-label="Search results">
+      <ul className={styles.searchResultsList} aria-label={t("searchResults")}>
         {results.map((result) => (
           <SearchResultRow
             key={result.item.id}
@@ -664,6 +667,7 @@ function CategoryBoard({
   bookedIds,
   onToggleBook,
 }) {
+  const t = useTranslations("ServiceMenu");
   const navHidden = useHideNavOnScroll();
   const columns = useMemo(
     () => (activeSection ? pageColumns(activeSection) : []),
@@ -820,7 +824,8 @@ function CategoryBoard({
           ref={rowRef}
           className={styles.categoryRow}
           data-overflow={rowOverflow ? "true" : "false"}
-          aria-label="Service categories"
+          aria-label={t("categories")}
+          data-category-row=""
           onPointerLeave={isWide ? () => setHoverSrc(null) : undefined}
         >
         {sections.map((section) => {
@@ -850,7 +855,7 @@ function CategoryBoard({
           <button
             type="button"
             className={`${styles.categoryStep} ${styles.categoryStepStart}`}
-            aria-label="Previous categories"
+            aria-label={t("previousCategories")}
             onClick={() => scrollCategories("previous")}
           >
             <ChevronLeft size={16} aria-hidden />
@@ -860,7 +865,7 @@ function CategoryBoard({
           <button
             type="button"
             className={`${styles.categoryStep} ${styles.categoryStepEnd}`}
-            aria-label="Next categories"
+            aria-label={t("nextCategories")}
             onClick={() => scrollCategories("next")}
           >
             <ChevronRight size={16} aria-hidden />
@@ -872,7 +877,7 @@ function CategoryBoard({
               <ChevronRight size={16} strokeWidth={1.75} />
               <ChevronRight size={16} strokeWidth={1.75} />
             </span>
-            <span className={styles.swipeLabel}>Swipe for more</span>
+            <span className={styles.swipeLabel}>{t("swipeMore")}</span>
           </span>
         ) : null}
       </div>
@@ -889,7 +894,8 @@ function CategoryBoard({
                   alt=""
                   fill
                   className={styles.boardImage}
-                  sizes={isWide ? "40vw" : "100vw"}
+                  sizes="(min-width: 1024px) 38vw, 100vw"
+                  data-board-preview=""
                   loading="eager"
                 />
               </div>
@@ -951,6 +957,7 @@ export default function ServiceMenu({
   initialService = null,
   initialSubcategories = null,
 }) {
+  const t = useTranslations("ServiceMenu");
   const [urlQuery, setUrlQuery] = useState({
     category: initialCategory,
     service: initialService,
@@ -1249,7 +1256,7 @@ export default function ServiceMenu({
                 ref={searchInputRef}
                 type="search"
                 className={styles.searchInput}
-                placeholder="Search services, e.g. Manicure, Facial…"
+                placeholder={t("searchPlaceholder")}
                 value={query}
                 onChange={handleSearchChange}
                 onFocus={() => {
@@ -1258,7 +1265,7 @@ export default function ServiceMenu({
                 }}
                 onBlur={() => setIsSearchFocused(false)}
                 onKeyDown={handleSearchKeyDown}
-                aria-label="Search services"
+                aria-label={t("searchLabel")}
                 aria-autocomplete="list"
                 aria-controls={showSuggestions ? SUGGESTIONS_LIST_ID : undefined}
                 aria-expanded={showSuggestions}
@@ -1274,7 +1281,7 @@ export default function ServiceMenu({
                   type="button"
                   className={styles.clearButton}
                   onClick={clearSearch}
-                  aria-label="Clear search"
+                  aria-label={t("clearSearch")}
                 >
                   <X size={16} />
                 </button>
@@ -1295,8 +1302,8 @@ export default function ServiceMenu({
           {query && totalResults !== null ? (
             <p className={styles.resultsCount} role="status" aria-live="polite">
               {totalResults === 0
-                ? "No services found"
-                : `${totalResults} service${totalResults !== 1 ? "s" : ""} found`}
+                ? t("noneFound")
+                : t("found", { count: totalResults, n: String(totalResults) })}
             </p>
           ) : null}
         </div>
@@ -1304,29 +1311,27 @@ export default function ServiceMenu({
 
       {error && (
         <div className={styles.errorState} role="alert">
-          <p>{error}</p>
-          <p className={styles.errorHint}>
-            Please try again later or contact us for current pricing.
-          </p>
+          <p>{t("loadError")}</p>
+          <p className={styles.errorHint}>{t("errorHint")}</p>
         </div>
       )}
 
       {!error && sections.length === 0 && (
         <div className={styles.emptyState} role="status">
-          <p>No services are available to display right now.</p>
+          <p>{t("empty")}</p>
         </div>
       )}
 
       {!error && sections.length > 0 && isSearching && searchResults.length === 0 && (
         <div className={styles.noResults} role="status">
           <Search size={32} className={styles.noResultsIcon} />
-          <p>No services match &ldquo;{query}&rdquo;</p>
+          <p>{t("noMatch", { query })}</p>
           <button
             type="button"
             className={styles.noResultsClear}
             onClick={clearSearch}
           >
-            Clear search
+            {t("clearSearch")}
           </button>
         </div>
       )}
@@ -1364,10 +1369,10 @@ export default function ServiceMenu({
           <Calendar size={20} />
         </div>
         <p>
-          Prices shown are starting rates in {BUSINESS_CURRENCY}.{" "}
-          <Link href={BOOKING_URL} className={styles.footerLink}>
-            Or book online
-          </Link>
+          {t("pricesNote", { currency: BUSINESS_CURRENCY })}{" "}
+          <a href={BOOKING_URL} className={styles.footerLink}>
+            {t("bookOnline")}
+          </a>
         </p>
       </div>
     </div>

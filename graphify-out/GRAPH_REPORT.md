@@ -1,16 +1,16 @@
-# Graph Report - ken  (2026-11-17)
+# Graph Report - ken  (2026-12-03)
 
 ## Corpus Check
-- 236 files · ~983,236 words
+- 315 files · ~996,432 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1636 nodes · 2009 edges · 165 communities (125 shown, 40 thin omitted)
-- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 182 edges (avg confidence: 0.8)
+- 3661 nodes · 4152 edges · 335 communities (303 shown, 32 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 314 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a4fc0694`
+- Built from commit: `3f64a23b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -65,13 +65,16 @@
 - [[_COMMUNITY_Community 48|Community 48]]
 - [[_COMMUNITY_Community 49|Community 49]]
 - [[_COMMUNITY_Community 50|Community 50]]
+- [[_COMMUNITY_Community 52|Community 52]]
 - [[_COMMUNITY_Community 53|Community 53]]
 - [[_COMMUNITY_Community 54|Community 54]]
+- [[_COMMUNITY_Community 55|Community 55]]
 - [[_COMMUNITY_Community 56|Community 56]]
 - [[_COMMUNITY_Community 58|Community 58]]
 - [[_COMMUNITY_Community 59|Community 59]]
 - [[_COMMUNITY_Community 62|Community 62]]
 - [[_COMMUNITY_Community 63|Community 63]]
+- [[_COMMUNITY_Community 64|Community 64]]
 - [[_COMMUNITY_Community 65|Community 65]]
 - [[_COMMUNITY_Community 66|Community 66]]
 - [[_COMMUNITY_Community 67|Community 67]]
@@ -79,14 +82,15 @@
 - [[_COMMUNITY_Community 69|Community 69]]
 - [[_COMMUNITY_Community 70|Community 70]]
 - [[_COMMUNITY_Community 71|Community 71]]
-- [[_COMMUNITY_Community 72|Community 72]]
 - [[_COMMUNITY_Community 73|Community 73]]
 - [[_COMMUNITY_Community 74|Community 74]]
 - [[_COMMUNITY_Community 75|Community 75]]
 - [[_COMMUNITY_Community 76|Community 76]]
 - [[_COMMUNITY_Community 77|Community 77]]
+- [[_COMMUNITY_Community 78|Community 78]]
 - [[_COMMUNITY_Community 79|Community 79]]
 - [[_COMMUNITY_Community 80|Community 80]]
+- [[_COMMUNITY_Community 81|Community 81]]
 - [[_COMMUNITY_Community 82|Community 82]]
 - [[_COMMUNITY_Community 83|Community 83]]
 - [[_COMMUNITY_Community 84|Community 84]]
@@ -133,6 +137,7 @@
 - [[_COMMUNITY_Community 133|Community 133]]
 - [[_COMMUNITY_Community 134|Community 134]]
 - [[_COMMUNITY_Community 135|Community 135]]
+- [[_COMMUNITY_Community 137|Community 137]]
 - [[_COMMUNITY_Community 138|Community 138]]
 - [[_COMMUNITY_Community 139|Community 139]]
 - [[_COMMUNITY_Community 140|Community 140]]
@@ -143,38 +148,210 @@
 - [[_COMMUNITY_Community 147|Community 147]]
 - [[_COMMUNITY_Community 148|Community 148]]
 - [[_COMMUNITY_Community 149|Community 149]]
+- [[_COMMUNITY_Community 150|Community 150]]
 - [[_COMMUNITY_Community 151|Community 151]]
 - [[_COMMUNITY_Community 152|Community 152]]
+- [[_COMMUNITY_Community 153|Community 153]]
+- [[_COMMUNITY_Community 154|Community 154]]
+- [[_COMMUNITY_Community 155|Community 155]]
+- [[_COMMUNITY_Community 156|Community 156]]
+- [[_COMMUNITY_Community 157|Community 157]]
+- [[_COMMUNITY_Community 158|Community 158]]
+- [[_COMMUNITY_Community 159|Community 159]]
 - [[_COMMUNITY_Community 160|Community 160]]
+- [[_COMMUNITY_Community 161|Community 161]]
+- [[_COMMUNITY_Community 162|Community 162]]
 - [[_COMMUNITY_Community 163|Community 163]]
 - [[_COMMUNITY_Community 164|Community 164]]
 - [[_COMMUNITY_Community 165|Community 165]]
+- [[_COMMUNITY_Community 167|Community 167]]
+- [[_COMMUNITY_Community 168|Community 168]]
+- [[_COMMUNITY_Community 169|Community 169]]
+- [[_COMMUNITY_Community 170|Community 170]]
+- [[_COMMUNITY_Community 171|Community 171]]
+- [[_COMMUNITY_Community 172|Community 172]]
+- [[_COMMUNITY_Community 173|Community 173]]
+- [[_COMMUNITY_Community 174|Community 174]]
+- [[_COMMUNITY_Community 175|Community 175]]
+- [[_COMMUNITY_Community 176|Community 176]]
+- [[_COMMUNITY_Community 177|Community 177]]
+- [[_COMMUNITY_Community 178|Community 178]]
+- [[_COMMUNITY_Community 179|Community 179]]
+- [[_COMMUNITY_Community 180|Community 180]]
+- [[_COMMUNITY_Community 181|Community 181]]
+- [[_COMMUNITY_Community 182|Community 182]]
+- [[_COMMUNITY_Community 183|Community 183]]
+- [[_COMMUNITY_Community 184|Community 184]]
+- [[_COMMUNITY_Community 185|Community 185]]
+- [[_COMMUNITY_Community 186|Community 186]]
+- [[_COMMUNITY_Community 187|Community 187]]
+- [[_COMMUNITY_Community 188|Community 188]]
+- [[_COMMUNITY_Community 189|Community 189]]
+- [[_COMMUNITY_Community 190|Community 190]]
+- [[_COMMUNITY_Community 191|Community 191]]
+- [[_COMMUNITY_Community 192|Community 192]]
+- [[_COMMUNITY_Community 193|Community 193]]
+- [[_COMMUNITY_Community 194|Community 194]]
+- [[_COMMUNITY_Community 195|Community 195]]
+- [[_COMMUNITY_Community 196|Community 196]]
+- [[_COMMUNITY_Community 197|Community 197]]
+- [[_COMMUNITY_Community 198|Community 198]]
+- [[_COMMUNITY_Community 199|Community 199]]
+- [[_COMMUNITY_Community 200|Community 200]]
+- [[_COMMUNITY_Community 201|Community 201]]
+- [[_COMMUNITY_Community 202|Community 202]]
+- [[_COMMUNITY_Community 203|Community 203]]
+- [[_COMMUNITY_Community 204|Community 204]]
+- [[_COMMUNITY_Community 205|Community 205]]
+- [[_COMMUNITY_Community 206|Community 206]]
+- [[_COMMUNITY_Community 207|Community 207]]
+- [[_COMMUNITY_Community 208|Community 208]]
+- [[_COMMUNITY_Community 209|Community 209]]
+- [[_COMMUNITY_Community 210|Community 210]]
+- [[_COMMUNITY_Community 211|Community 211]]
+- [[_COMMUNITY_Community 212|Community 212]]
+- [[_COMMUNITY_Community 213|Community 213]]
+- [[_COMMUNITY_Community 214|Community 214]]
+- [[_COMMUNITY_Community 215|Community 215]]
+- [[_COMMUNITY_Community 216|Community 216]]
+- [[_COMMUNITY_Community 217|Community 217]]
+- [[_COMMUNITY_Community 218|Community 218]]
+- [[_COMMUNITY_Community 219|Community 219]]
+- [[_COMMUNITY_Community 220|Community 220]]
+- [[_COMMUNITY_Community 221|Community 221]]
+- [[_COMMUNITY_Community 222|Community 222]]
+- [[_COMMUNITY_Community 223|Community 223]]
+- [[_COMMUNITY_Community 224|Community 224]]
+- [[_COMMUNITY_Community 225|Community 225]]
+- [[_COMMUNITY_Community 226|Community 226]]
+- [[_COMMUNITY_Community 227|Community 227]]
+- [[_COMMUNITY_Community 228|Community 228]]
+- [[_COMMUNITY_Community 229|Community 229]]
+- [[_COMMUNITY_Community 230|Community 230]]
+- [[_COMMUNITY_Community 231|Community 231]]
+- [[_COMMUNITY_Community 232|Community 232]]
+- [[_COMMUNITY_Community 233|Community 233]]
+- [[_COMMUNITY_Community 234|Community 234]]
+- [[_COMMUNITY_Community 235|Community 235]]
+- [[_COMMUNITY_Community 236|Community 236]]
+- [[_COMMUNITY_Community 237|Community 237]]
+- [[_COMMUNITY_Community 238|Community 238]]
+- [[_COMMUNITY_Community 239|Community 239]]
+- [[_COMMUNITY_Community 240|Community 240]]
+- [[_COMMUNITY_Community 241|Community 241]]
+- [[_COMMUNITY_Community 242|Community 242]]
+- [[_COMMUNITY_Community 243|Community 243]]
+- [[_COMMUNITY_Community 244|Community 244]]
+- [[_COMMUNITY_Community 245|Community 245]]
+- [[_COMMUNITY_Community 246|Community 246]]
+- [[_COMMUNITY_Community 247|Community 247]]
+- [[_COMMUNITY_Community 248|Community 248]]
+- [[_COMMUNITY_Community 249|Community 249]]
+- [[_COMMUNITY_Community 250|Community 250]]
+- [[_COMMUNITY_Community 251|Community 251]]
+- [[_COMMUNITY_Community 252|Community 252]]
+- [[_COMMUNITY_Community 253|Community 253]]
+- [[_COMMUNITY_Community 254|Community 254]]
+- [[_COMMUNITY_Community 255|Community 255]]
+- [[_COMMUNITY_Community 256|Community 256]]
+- [[_COMMUNITY_Community 257|Community 257]]
+- [[_COMMUNITY_Community 258|Community 258]]
+- [[_COMMUNITY_Community 259|Community 259]]
+- [[_COMMUNITY_Community 260|Community 260]]
+- [[_COMMUNITY_Community 261|Community 261]]
+- [[_COMMUNITY_Community 262|Community 262]]
+- [[_COMMUNITY_Community 263|Community 263]]
+- [[_COMMUNITY_Community 264|Community 264]]
+- [[_COMMUNITY_Community 265|Community 265]]
+- [[_COMMUNITY_Community 266|Community 266]]
+- [[_COMMUNITY_Community 267|Community 267]]
+- [[_COMMUNITY_Community 268|Community 268]]
+- [[_COMMUNITY_Community 269|Community 269]]
+- [[_COMMUNITY_Community 270|Community 270]]
+- [[_COMMUNITY_Community 271|Community 271]]
+- [[_COMMUNITY_Community 272|Community 272]]
+- [[_COMMUNITY_Community 273|Community 273]]
+- [[_COMMUNITY_Community 274|Community 274]]
+- [[_COMMUNITY_Community 275|Community 275]]
+- [[_COMMUNITY_Community 276|Community 276]]
+- [[_COMMUNITY_Community 277|Community 277]]
+- [[_COMMUNITY_Community 278|Community 278]]
+- [[_COMMUNITY_Community 279|Community 279]]
+- [[_COMMUNITY_Community 280|Community 280]]
+- [[_COMMUNITY_Community 281|Community 281]]
+- [[_COMMUNITY_Community 282|Community 282]]
+- [[_COMMUNITY_Community 283|Community 283]]
+- [[_COMMUNITY_Community 284|Community 284]]
+- [[_COMMUNITY_Community 285|Community 285]]
+- [[_COMMUNITY_Community 286|Community 286]]
+- [[_COMMUNITY_Community 287|Community 287]]
+- [[_COMMUNITY_Community 288|Community 288]]
+- [[_COMMUNITY_Community 289|Community 289]]
+- [[_COMMUNITY_Community 290|Community 290]]
+- [[_COMMUNITY_Community 291|Community 291]]
+- [[_COMMUNITY_Community 292|Community 292]]
+- [[_COMMUNITY_Community 293|Community 293]]
+- [[_COMMUNITY_Community 294|Community 294]]
+- [[_COMMUNITY_Community 295|Community 295]]
+- [[_COMMUNITY_Community 296|Community 296]]
+- [[_COMMUNITY_Community 297|Community 297]]
+- [[_COMMUNITY_Community 298|Community 298]]
+- [[_COMMUNITY_Community 299|Community 299]]
+- [[_COMMUNITY_Community 300|Community 300]]
+- [[_COMMUNITY_Community 301|Community 301]]
+- [[_COMMUNITY_Community 302|Community 302]]
+- [[_COMMUNITY_Community 303|Community 303]]
+- [[_COMMUNITY_Community 304|Community 304]]
+- [[_COMMUNITY_Community 305|Community 305]]
+- [[_COMMUNITY_Community 306|Community 306]]
+- [[_COMMUNITY_Community 307|Community 307]]
+- [[_COMMUNITY_Community 308|Community 308]]
+- [[_COMMUNITY_Community 309|Community 309]]
+- [[_COMMUNITY_Community 310|Community 310]]
+- [[_COMMUNITY_Community 311|Community 311]]
+- [[_COMMUNITY_Community 312|Community 312]]
+- [[_COMMUNITY_Community 313|Community 313]]
+- [[_COMMUNITY_Community 314|Community 314]]
+- [[_COMMUNITY_Community 315|Community 315]]
+- [[_COMMUNITY_Community 316|Community 316]]
+- [[_COMMUNITY_Community 317|Community 317]]
+- [[_COMMUNITY_Community 318|Community 318]]
+- [[_COMMUNITY_Community 319|Community 319]]
+- [[_COMMUNITY_Community 321|Community 321]]
+- [[_COMMUNITY_Community 322|Community 322]]
+- [[_COMMUNITY_Community 323|Community 323]]
+- [[_COMMUNITY_Community 324|Community 324]]
+- [[_COMMUNITY_Community 325|Community 325]]
+- [[_COMMUNITY_Community 326|Community 326]]
+- [[_COMMUNITY_Community 327|Community 327]]
+- [[_COMMUNITY_Community 328|Community 328]]
+- [[_COMMUNITY_Community 330|Community 330]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `Image` - 43 edges
-2. `Ken Beauty Salon - Comprehensive Improvement Plan` - 17 edges
-3. `getPublicJob()` - 15 edges
-4. `App Improvements Needed` - 15 edges
-5. `POST()` - 14 edges
-6. `parseLeadBody()` - 14 edges
-7. `Component Development Patterns Guide` - 14 edges
-8. `POST()` - 12 edges
-9. `getAssistantModels()` - 12 edges
-10. `tCampaign()` - 12 edges
+1. `t` - 90 edges
+2. `Image` - 41 edges
+3. `AssistantWidget` - 36 edges
+4. `AssistantWidget` - 36 edges
+5. `ContactContent` - 27 edges
+6. `ContactContent` - 27 edges
+7. `fields` - 26 edges
+8. `fields` - 26 edges
+9. `Footer` - 24 edges
+10. `Footer` - 24 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `RootLayout()` --calls--> `getPrerenderClock()`  [INFERRED]
-  src/app/layout.jsx → src/lib/business/prerenderClock.js
-- `JobNotFound()` --calls--> `NotFound()`  [INFERRED]
-  src/app/job-not-found/page.jsx → src/app/not-found.jsx
+- `GlobalNotFound()` --calls--> `localizedPath()`  [INFERRED]
+  src/app/global-not-found.jsx → src/i18n/metadata.js
 - `sitemap()` --calls--> `getPrerenderClock()`  [INFERRED]
   src/app/sitemap.js → src/lib/business/prerenderClock.js
-- `generateMetadata()` --calls--> `getCampaignCached()`  [INFERRED]
-  src/app/(navPages)/offers/page.jsx → src/lib/business/campaignCache.js
-- `generateMetadata()` --calls--> `getActiveCampaign()`  [INFERRED]
-  src/app/(navPages)/offers/page.jsx → src/lib/business/campaigns.js
+- `Home()` --calls--> `getCampaignCached()`  [INFERRED]
+  src/app/[locale]/(site)/page.jsx → src/lib/business/campaignCache.js
+- `Home()` --calls--> `t`  [INFERRED]
+  src/app/[locale]/(site)/(navPages)/about/page.jsx → src/lib/business/careers.test.js
+- `Gallery()` --calls--> `t`  [INFERRED]
+  src/app/[locale]/(site)/(navPages)/gallery/Gallery.jsx → src/lib/business/careers.test.js
 
-## Communities (165 total, 40 thin omitted)
+## Communities (335 total, 32 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.20
@@ -197,40 +374,40 @@ Cohesion: 0.11
 Nodes (16): APP_STORES, BUSINESS, CONTACT, formatPhoneForTel(), getTelLink(), IMAGES, METADATA_FAVICON_ICONS, SOCIAL_HANDLES (+8 more)
 
 ### Community 5 - "Community 5"
-Cohesion: 0.18
-Nodes (10): Component Testing, Device Testing Matrix, Executive Summary, Ken Beauty Salon - Comprehensive Improvement Plan, Next Steps, Notes, Recent Updates, Table of Contents (+2 more)
+Cohesion: 0.12
+Nodes (15): App Install Banner Testing (from TESTING_APP_BANNER), Changelog Snapshot (from CHANGELOG), Component Testing, Device Testing Matrix, Executive Summary, iOS WebView Tel: Link Fix (from IOS_WEBVIEW_TEL_FIX), Ken Beauty Salon - Comprehensive Improvement Plan, Merged References (formerly separate docs) (+7 more)
 
 ### Community 6 - "Community 6"
 Cohesion: 0.07
 Nodes (28): Border Radius Variables, code:css (/* Font Families */), code:css (var(--radius-sm)    /* 4px */), code:css (/* Glass Backgrounds */), code:css (var(--shadow-light)), code:css (var(--overlay-white-65)), code:css (/* Mobile-first: base styles are the narrow layout */), code:css (.page {) (+20 more)
 
 ### Community 7 - "Community 7"
-Cohesion: 0.08
-Nodes (24): 10. **Hardcoded Data** ✅ **RESOLVED**, 11. **Inconsistent Naming**, 12. **Unused Environment Variable**, 13. **Poor Alt Text**, 14. **Missing ARIA Labels**, 15. **Missing Semantic HTML**, 16. **Missing OpenGraph Images**, 17. **Hardcoded URLs** (+16 more)
+Cohesion: 0.14
+Nodes (14): 13. **Poor Alt Text**, 14. **Missing ARIA Labels**, 15. **Missing Semantic HTML**, 16. **Missing OpenGraph Images**, 17. **Hardcoded URLs**, 18. **No TypeScript**, 5. **Excessive Portfolio Components**, 6. **Video Loading Strategy** (+6 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.05
-Nodes (36): browserslist, dependencies, framer-motion, lucide-react, minisearch, mongoose, motion, next (+28 more)
+Nodes (37): browserslist, dependencies, framer-motion, lucide-react, minisearch, mongoose, motion, next (+29 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.10
-Nodes (20): 1. Always Use CSS Variables, 2. Mobile-First Responsive Design, 3. Semantic HTML, 4. Proper Image Usage, 6. Accessibility First, 7. Error Handling, 8. Form Validation, Best Practices (+12 more)
+Cohesion: 0.09
+Nodes (23): 1. Always Use CSS Variables, 2. Mobile-First Responsive Design, 3. Semantic HTML, 4. Proper Image Usage, 5. Animation Performance, 6. Accessibility First, 7. Error Handling, 8. Form Validation (+15 more)
 
 ### Community 10 - "Community 10"
 Cohesion: 0.09
 Nodes (22): ✅ 1. Layout.jsx ClassName Format, ✅ 2. Links.jsx Dead Code (signOut/handleLogout), ✅ 3. ErrorBoundary Implementation, ✅ 4. ClientLayout Implementation, ✅ 5. SSR Safety (window/document access), ✅ 6. Import Dependencies, ⚠️ 7. Unused CSS File (Non-Critical), code:jsx (<html lang="en" className={`${inter.className} ${lora.classN) (+14 more)
 
 ### Community 11 - "Community 11"
-Cohesion: 0.10
-Nodes (20): 1. Fade In Animation, 2. Slide Up Animation, 3. Staggered Children Animation, 4. Scroll-Triggered Animation, 5. Hover Animation, 6. Page Entrance Animation, 7. Disclosure drop, Animation Patterns (+12 more)
+Cohesion: 0.15
+Nodes (13): 1. Fade In Animation, 2. Slide Up Animation, 3. Staggered Children Animation, 4. Scroll-Triggered Animation, 5. Hover Animation, 6. Page Entrance Animation, code:jsx (<motion.div), code:jsx (<motion.div) (+5 more)
 
 ### Community 12 - "Community 12"
-Cohesion: 0.10
-Nodes (20): Accessibility (Priority: MEDIUM), Code Quality (Priority: MEDIUM), Contact Page, Contact Page, Critical Bug Fixes (Priority: HIGH) ✅ **COMPLETED**, Design System (Priority: HIGH) ✅ **COMPLETED**, Detailed Todo List, Documentation (Priority: LOW) (+12 more)
+Cohesion: 0.18
+Nodes (11): Contact Page, Contact Page, Footer, Footer, Gallery Page, Gallery Page, Hero Section ✅ **COMPLETED**, Mobile Responsiveness (Priority: HIGH) (+3 more)
 
 ### Community 13 - "Community 13"
-Cohesion: 0.25
-Nodes (8): Current Breakpoint Inconsistencies, Device Breakpoint Strategy, Extra Large Devices (1024px+), Extra Small Devices (320px - 360px), Large Devices (768px - 1024px), Medium Devices (480px - 768px), Mobile Responsiveness Analysis, Small Devices (360px - 480px)
+Cohesion: 0.13
+Nodes (15): Contact Page, Current Breakpoint Inconsistencies, Device Breakpoint Strategy, Extra Large Devices (1024px+), Extra Small Devices (320px - 360px), Footer, Gallery Page, Hero Section (+7 more)
 
 ### Community 14 - "Community 14"
 Cohesion: 0.13
@@ -257,36 +434,60 @@ Cohesion: 0.12
 Nodes (16): 1. Replace the master image, 2. Regenerate all icon sizes, 3. Bump cache-bust revisions, 3. Bump cache-bust revisions (and rename if Google is stale), 4. Deploy, 5. Update graphify, 6. Verify, Brand logo & favicon maintenance (+8 more)
 
 ### Community 20 - "Community 20"
-Cohesion: 0.09
-Nodes (3): tocItems, profiles, coreValues
+Cohesion: 0.06
+Nodes (14): PageTwo(), tocItems, sections, PageNine(), PageEleven(), PageTwelve(), paragraphs, PageSixteen() (+6 more)
 
 ### Community 21 - "Community 21"
 Cohesion: 0.22
 Nodes (8): compilerOptions, paths, exclude, @/*, typeAcquisition, disableFilenameBasedTypeAcquisition, enable, exclude
 
 ### Community 24 - "Community 24"
-Cohesion: 0.22
-Nodes (8): abril, bad, gv, inter, lora, loraItalic, pt, sevillana
+Cohesion: 0.20
+Nodes (9): abril, bad, gv, inter, lora, loraItalic, notoNaskhArabic, pt (+1 more)
 
 ### Community 25 - "Community 25"
-Cohesion: 0.29
-Nodes (3): categories, galleryImages, metadata
+Cohesion: 0.50
+Nodes (3): categories, Gallery(), galleryImages
+
+### Community 27 - "Community 27"
+Cohesion: 0.17
+Nodes (9): getFullUrl(), DeleteAccountPage(), generateMetadata(), COLLECT_ITEMS, generateMetadata(), PrivacyPage(), RIGHTS_ITEMS, SHARING_ITEMS (+1 more)
 
 ### Community 28 - "Community 28"
 Cohesion: 0.50
 Nodes (3): description, name, version
 
+### Community 29 - "Community 29"
+Cohesion: 0.11
+Nodes (9): CookieNotice(), generateMetadata(), MANAGING_ITEMS, TYPE_ITEMS, generateMetadata(), generateMetadata(), generateMetadata(), readMeta() (+1 more)
+
+### Community 30 - "Community 30"
+Cohesion: 0.04
+Nodes (45): Footer, appDescription, appStore, appStoreAlt, callLandline, callMobile, copyright, description (+37 more)
+
 ### Community 31 - "Community 31"
 Cohesion: 0.06
-Nodes (33): AssistantContext, AssistantNavButton(), AssistantPanel, AssistantWidget(), useAssistant(), getSpecialPeriodLogo(), LoadingSkeletonModern(), MobileNavBottom() (+25 more)
+Nodes (38): AssistantContext, AssistantNavButton(), AssistantPanel, AssistantProvider(), AssistantWidget(), PanelLoading(), useAssistant(), getSpecialPeriodLogo() (+30 more)
+
+### Community 32 - "Community 32"
+Cohesion: 0.04
+Nodes (45): Footer, appDescription, appStore, appStoreAlt, callLandline, callMobile, copyright, description (+37 more)
 
 ### Community 33 - "Community 33"
-Cohesion: 0.08
-Nodes (16): useReveal(), FooterModern(), bgReveal, captionReveal, descriptions, galleryItemVariants, galleryViewport, HERO_CLIPS (+8 more)
+Cohesion: 0.11
+Nodes (13): bgReveal, captionReveal, descriptions, galleryItemVariants, galleryViewport, HERO_CLIPS, HERO_POSTER, HERO_VIDEO_PROPS (+5 more)
 
 ### Community 34 - "Community 34"
 Cohesion: 0.17
 Nodes (8): allowRequest(), buckets, connectDB, connectServicesDB, getLeadEventModel(), leadEventSchema, clientIp(), POST()
+
+### Community 35 - "Community 35"
+Cohesion: 0.36
+Nodes (6): listeners, onServicesOpen(), requestServicesOpen(), takeServicesOpen(), open, stop
+
+### Community 36 - "Community 36"
+Cohesion: 0.25
+Nodes (4): fileProblem(), isPdf(), JobApplyForm(), JobPage()
 
 ### Community 37 - "Community 37"
 Cohesion: 0.20
@@ -297,20 +498,24 @@ Cohesion: 0.15
 Nodes (12): background_color, description, display, icons, id, lang, name, orientation (+4 more)
 
 ### Community 39 - "Community 39"
-Cohesion: 0.05
-Nodes (43): buildCatalogContext(), formatCategoryOverview(), getCachedCatalog(), loadCatalog(), localeCaches, mergeHits(), buildServiceSections(), BusinessSchema (+35 more)
+Cohesion: 0.16
+Nodes (12): buildServiceSections(), BusinessSchema, BusinessServiceCategorySchema, BusinessServiceItemCategoryLinkSchema, BusinessServiceItemSchema, firstImageOnly(), getModel(), getServiceCatalog() (+4 more)
 
 ### Community 40 - "Community 40"
 Cohesion: 0.16
 Nodes (11): COMPILED_INTENTS, matchFaqEntries(), resolveLocationRequest(), about, booking, campaign, drinks, entries (+3 more)
 
 ### Community 41 - "Community 41"
-Cohesion: 0.27
-Nodes (8): tCampaign(), CampaignPoster(), linesOf(), OffersContent(), generateMetadata(), metadata, offerItems(), OffersPage()
+Cohesion: 0.47
+Nodes (4): tCampaign(), CampaignPoster(), linesOf(), OffersContent()
+
+### Community 42 - "Community 42"
+Cohesion: 0.07
+Nodes (16): t, CareersBoard(), CareersHeader(), useReveal(), PageThree(), AppStoreBadges(), FooterModern(), HeroModern() (+8 more)
 
 ### Community 43 - "Community 43"
-Cohesion: 0.07
-Nodes (32): NavbarModern(), navLinks, accordionGroups(), CatalogAccordion(), columnPreview(), DESKTOP_CATEGORY_BONES, DESKTOP_PRICE_COLUMNS, desktopColumns() (+24 more)
+Cohesion: 0.11
+Nodes (24): accordionGroups(), CatalogAccordion(), CatalogSkeleton(), CatalogStatus(), DESKTOP_CATEGORY_BONES, DESKTOP_PRICE_COLUMNS, desktopColumns(), DesktopMegaPanel() (+16 more)
 
 ### Community 44 - "Community 44"
 Cohesion: 0.06
@@ -325,16 +530,24 @@ Cohesion: 0.31
 Nodes (8): buildCampaignContext(), formatCampaignContext(), isCampaignQuery(), august, iphone, october, result, text
 
 ### Community 49 - "Community 49"
-Cohesion: 0.29
-Nodes (7): Contact Page, Footer, Gallery Page, Hero Section, Mobile-Specific Issues, Navbar, Portfolio Components
+Cohesion: 0.05
+Nodes (43): BookingGuide, and, back, lead, messageHead, othersNote, roundButtonNote, sampleService (+35 more)
+
+### Community 50 - "Community 50"
+Cohesion: 0.05
+Nodes (43): BookingGuide, and, back, lead, messageHead, othersNote, roundButtonNote, sampleService (+35 more)
 
 ### Community 54 - "Community 54"
 Cohesion: 0.19
 Nodes (14): ADDRESS_ENTRIES, collectMatches(), digitsOnly(), KNOWN_EMAILS, KNOWN_PATHS, KNOWN_PHONE_DIGITS, linkifyToNodes(), phoneHref() (+6 more)
 
+### Community 55 - "Community 55"
+Cohesion: 0.05
+Nodes (42): subtitle, title, subtitle, title, subtitle, title, subtitle, Hero (+34 more)
+
 ### Community 56 - "Community 56"
 Cohesion: 0.05
-Nodes (57): NotFound(), POST(), absoluteAdminUrl(), ADDRESS_KEYS, ADDRESS_SET, applyFields(), careerDetailSlug(), countryLabel() (+49 more)
+Nodes (65): POST(), absoluteAdminUrl(), ADDRESS_KEYS, ADDRESS_SET, applyFields(), CAREER_DETAIL_RE, careerDetailSlug(), countryLabel() (+57 more)
 
 ### Community 59 - "Community 59"
 Cohesion: 0.19
@@ -345,8 +558,8 @@ Cohesion: 0.17
 Nodes (12): File Naming Convention, Key Principles, Migration Strategy, Modern Redesign (Priority: HIGH) 🎨, Overview, Phase 1: Setup & Navbar ✅ **COMPLETED**, Phase 2: Hero Section, Phase 3: Footer (+4 more)
 
 ### Community 63 - "Community 63"
-Cohesion: 0.33
-Nodes (4): contentSecurityPolicy, nextConfig, headers, REQUIRED_HEADERS
+Cohesion: 0.29
+Nodes (5): contentSecurityPolicy, nextConfig, headers, REQUIRED_HEADERS, withNextIntl
 
 ### Community 65 - "Community 65"
 Cohesion: 0.25
@@ -361,24 +574,20 @@ Cohesion: 0.22
 Nodes (8): detectEscalation(), ACTION_TYPES, ASSISTANT_FAQ, BOOK_NOW_ACTION, buildCallActions(), buildWhatsAppActions(), ESCALATION_INTENTS, POST()
 
 ### Community 68 - "Community 68"
-Cohesion: 0.22
-Nodes (8): Basic Component Template, code:jsx ("use client"; // Interactive or animated components only. Pa), Component Development Patterns Guide, Component Structure, Component Structure Checklist, Quick Reference Checklist, Resources, Table of Contents
+Cohesion: 0.20
+Nodes (9): Basic Component Template, code:jsx ("use client"; // Interactive or animated components only. Pa), Component Development Patterns Guide, Component Structure, Component Structure Checklist, Quick Reference Checklist, Resources, Table of Contents (+1 more)
 
 ### Community 69 - "Community 69"
-Cohesion: 0.25
-Nodes (7): Home(), localBusinessJsonLd, metadata, AssistantProvider(), getCampaignCached(), getActiveCampaign(), getAssistantLauncherTips()
+Cohesion: 0.48
+Nodes (5): getCampaignCached(), getActiveCampaign(), generateMetadata(), offerItems(), OffersPage()
 
 ### Community 70 - "Community 70"
-Cohesion: 0.14
-Nodes (13): accept, categories, dialog, firstCategory, firstSub, nested, opened, pressed (+5 more)
+Cohesion: 0.13
+Nodes (14): accept, categories, dialog, firstCategory, firstSub, nested, opened, pressed (+6 more)
 
 ### Community 71 - "Community 71"
 Cohesion: 0.22
 Nodes (9): Completed Work (Latest Session), ✅ Critical Bug Fixes (BUG-001, BUG-002, BUG-003, BUG-006), ✅ Data Extraction & Centralized Configuration (CODE-001, CODE-002), ✅ Design System Implementation (DS-001 through DS-011), ✅ ErrorBoundary Implementation (BUG-004, BUG-005), ✅ Hero Section Mobile Responsiveness (MOB-001, MOB-002, MOB-003, MOB-004), ✅ Modern Loading Spinner Implementation (PERF-013, PERF-014, CODE-009), ✅ Navbar Mobile Responsiveness (MOB-006, MOB-007, MOB-008) (+1 more)
-
-### Community 72 - "Community 72"
-Cohesion: 0.15
-Nodes (3): AssistantPanel(), getAssistantQuickChips(), useAssistantRealtime()
 
 ### Community 73 - "Community 73"
 Cohesion: 0.25
@@ -400,29 +609,37 @@ Nodes (4): drainReader(), playFromBlob(), playMpegResponse(), playWithMediaSourc
 Cohesion: 0.39
 Nodes (6): formatCampaignPrice(), getZonedDateKey(), isCampaignActive(), campaign, key, now
 
+### Community 78 - "Community 78"
+Cohesion: 0.05
+Nodes (42): subtitle, title, subtitle, title, subtitle, title, subtitle, Hero (+34 more)
+
 ### Community 79 - "Community 79"
 Cohesion: 0.29
 Nodes (7): code:block37 (src/), Components, Constants/Config, CSS Files, Example Structure, File Naming Conventions, Page Files
 
 ### Community 80 - "Community 80"
-Cohesion: 0.33
-Nodes (5): ASSISTANT_LAUNCHER_TIPS, ASSISTANT_QUICK_CHIPS, ASSISTANT_WELCOME, BASE_LAUNCHER_TIPS, BASE_QUICK_CHIPS
+Cohesion: 0.17
+Nodes (9): AssistantPanel(), ASSISTANT_LAUNCHER_TIPS, ASSISTANT_QUICK_CHIPS, ASSISTANT_WELCOME, BASE_LAUNCHER_TIPS, BASE_QUICK_CHIPS, getAssistantOfferTheme(), getAssistantQuickChips() (+1 more)
+
+### Community 81 - "Community 81"
+Cohesion: 0.40
+Nodes (4): ABOUT_NAMESPACES, aboutJsonLd, generateMetadata(), Home()
 
 ### Community 82 - "Community 82"
-Cohesion: 0.40
-Nodes (5): App Install Banner Testing (from TESTING_APP_BANNER), Changelog Snapshot (from CHANGELOG), iOS WebView Tel: Link Fix (from IOS_WEBVIEW_TEL_FIX), Merged References (formerly separate docs), Project Overview & Setup (from README)
+Cohesion: 0.05
+Nodes (41): body, title, body, title, CookieNoticePage, ads, assistant, contact (+33 more)
 
 ### Community 83 - "Community 83"
 Cohesion: 0.25
 Nodes (7): cSpell.ignorePaths, cSpell.words, files.watcherExclude, **/graphify-out/cache/**, search.exclude, **/graphify-out/cache/**, **/graphify-out/graph.html
 
 ### Community 87 - "Community 87"
-Cohesion: 0.06
-Nodes (42): getCategoryImage(), isMenSection(), SERVICE_CATEGORY_IMAGES, BookingGuide(), BookingHint(), bookingMessage(), branchChoice(), BookingSheet() (+34 more)
+Cohesion: 0.05
+Nodes (51): getCategoryImage(), isMenSection(), SERVICE_CATEGORY_IMAGES, BookingGuide(), BookingHint(), bookingMessage(), branchChoice(), BookAdd() (+43 more)
 
 ### Community 88 - "Community 88"
-Cohesion: 0.15
-Nodes (12): BookingDock(), FOCUSABLE_SELECTOR, BookingContext, getBookingSnapshot(), normalizedService(), normalizeServices(), readBookingServices(), SERVER_SERVICES (+4 more)
+Cohesion: 0.13
+Nodes (13): BookingDock(), FOCUSABLE_SELECTOR, BookingContext, getBookingSnapshot(), normalizedService(), normalizeServices(), readBookingServices(), SERVER_SERVICES (+5 more)
 
 ### Community 89 - "Community 89"
 Cohesion: 0.40
@@ -440,6 +657,10 @@ Nodes (4): getScrollTopToAlign(), scrollChildToContainerTop(), child, container
 Cohesion: 0.05
 Nodes (35): add, added, categories, chosen, decline, dialog, frame, galleria (+27 more)
 
+### Community 94 - "Community 94"
+Cohesion: 0.05
+Nodes (41): body, title, body, title, CookieNoticePage, ads, assistant, contact (+33 more)
+
 ### Community 95 - "Community 95"
 Cohesion: 0.18
 Nodes (14): getAssistantModels(), allowAssistantRequest(), normalizeSessionId(), CLOSE_REASONS, errorJson(), POST(), errorJson(), POST() (+6 more)
@@ -452,9 +673,17 @@ Nodes (6): code:jsx (import { Phone, Mail, MessageCircle, ArrowRight, MapPin } f
 Cohesion: 0.40
 Nodes (5): Accessibility, Code Quality, Mobile, Performance, Success Metrics
 
+### Community 98 - "Community 98"
+Cohesion: 0.05
+Nodes (38): body, title, accurate, activities, commercial, confidentiality, decompile, laws (+30 more)
+
 ### Community 99 - "Community 99"
 Cohesion: 0.47
 Nodes (4): buildSystemPrompt(), buildVoiceSystemPrompt(), errorJson(), POST()
+
+### Community 100 - "Community 100"
+Cohesion: 0.05
+Nodes (38): body, title, accurate, activities, commercial, confidentiality, decompile, laws (+30 more)
 
 ### Community 101 - "Community 101"
 Cohesion: 0.53
@@ -475,6 +704,10 @@ Nodes (7): reopenOnCustomerActivity(), conversation, handedOff, now, open, resul
 ### Community 110 - "Community 110"
 Cohesion: 0.50
 Nodes (3): bad, old, parsed
+
+### Community 111 - "Community 111"
+Cohesion: 0.06
+Nodes (33): AssistantWidget, buttonTitle, close, closeAssistant, closeChat, dialogLabel, end, endChat (+25 more)
 
 ### Community 112 - "Community 112"
 Cohesion: 0.33
@@ -508,6 +741,10 @@ Nodes (7): 10. Contact Page Legacy CSS, 11. NotFound Component, 12. ErrorBoundar
 Cohesion: 0.17
 Nodes (7): bad, css, failures, glass, order, root, src
 
+### Community 127 - "Community 127"
+Cohesion: 0.06
+Nodes (33): AssistantWidget, buttonTitle, close, closeAssistant, closeChat, dialogLabel, end, endChat (+25 more)
+
 ### Community 128 - "Community 128"
 Cohesion: 0.40
 Nodes (5): 17. Hardcoded Colors Audit, 18. React Icons Migration, 19. Image Optimization, 20. Accessibility Audit, Code Quality Improvements
@@ -521,12 +758,16 @@ Cohesion: 0.25
 Nodes (7): css, cssFiles, fams, html, name, scripts, text
 
 ### Community 134 - "Community 134"
-Cohesion: 0.12
-Nodes (11): metadata, RootLayout(), routes, sitemap(), entries, EXPECTED_URLS, getPrerenderClock(), Imprint() (+3 more)
+Cohesion: 0.25
+Nodes (6): routes, sitemap(), about, entries, EXPECTED_URLS, PATHS
 
 ### Community 135 - "Community 135"
 Cohesion: 0.67
 Nodes (3): 15. Test Pages Cleanup, 16. Unused Files, Low Priority Improvements
+
+### Community 137 - "Community 137"
+Cohesion: 0.06
+Nodes (32): phone, title, businessName, countryCode, location, title, email, mobile (+24 more)
 
 ### Community 138 - "Community 138"
 Cohesion: 0.67
@@ -536,13 +777,29 @@ Nodes (3): 21. Bundle Size Optimization, 22. Animation Performance, Performance 
 Cohesion: 0.67
 Nodes (3): 25. Standardize Component Structure, 26. CSS Variable Migration, Modernization Tasks
 
+### Community 141 - "Community 141"
+Cohesion: 0.06
+Nodes (32): addons, cold, hot, American Coffee, American Coffee with Milk, Black Tea, Blue-spark, Butter Cookies (+24 more)
+
+### Community 145 - "Community 145"
+Cohesion: 0.06
+Nodes (32): phone, title, businessName, countryCode, location, title, email, mobile (+24 more)
+
 ### Community 146 - "Community 146"
 Cohesion: 0.50
 Nodes (3): arm(), waiters, whenThirdParties()
 
 ### Community 148 - "Community 148"
-Cohesion: 0.67
-Nodes (3): 5. Animation Performance, code:jsx (<motion.div), code:jsx (<motion.div)
+Cohesion: 0.06
+Nodes (32): addons, cold, hot, American Coffee, American Coffee with Milk, Black Tea, Blue-spark, Butter Cookies (+24 more)
+
+### Community 149 - "Community 149"
+Cohesion: 0.06
+Nodes (31): all, barber, facial, hair, makeup, nails, Gallery, categories (+23 more)
+
+### Community 150 - "Community 150"
+Cohesion: 0.06
+Nodes (31): all, barber, facial, hair, makeup, nails, Gallery, categories (+23 more)
 
 ### Community 151 - "Community 151"
 Cohesion: 0.50
@@ -552,24 +809,684 @@ Nodes (3): child, root, vitest
 Cohesion: 0.29
 Nodes (6): CampaignFilm(), pictureTap(), shouldLoadFilm(), shouldPlayFilm(), shouldRevealFilm(), soundButtonLabel()
 
+### Community 153 - "Community 153"
+Cohesion: 0.50
+Nodes (3): generateMetadata(), Home(), localBusinessJsonLd
+
+### Community 154 - "Community 154"
+Cohesion: 0.07
+Nodes (27): ContactContent, careers, careersAria, careersButton, careersText, careersTitle, directions, email (+19 more)
+
+### Community 155 - "Community 155"
+Cohesion: 0.07
+Nodes (27): ContactContent, careers, careersAria, careersButton, careersText, careersTitle, directions, email (+19 more)
+
+### Community 156 - "Community 156"
+Cohesion: 0.08
+Nodes (26): fields, address, addressArea, addressBuilding, addressCity, addressCountry, addressStreet, addressVilla (+18 more)
+
+### Community 157 - "Community 157"
+Cohesion: 0.08
+Nodes (26): fields, address, addressArea, addressBuilding, addressCity, addressCountry, addressStreet, addressVilla (+18 more)
+
+### Community 158 - "Community 158"
+Cohesion: 0.08
+Nodes (23): CampaignFilm, book, mute, pause, play, sound, watch, CampaignPoster (+15 more)
+
+### Community 159 - "Community 159"
+Cohesion: 0.08
+Nodes (23): MobileNavBottom, about, callUs, card, contact, gallery, landline, lead (+15 more)
+
+### Community 161 - "Community 161"
+Cohesion: 0.08
+Nodes (23): CampaignFilm, book, mute, pause, play, sound, watch, CampaignPoster (+15 more)
+
+### Community 162 - "Community 162"
+Cohesion: 0.08
+Nodes (23): MobileNavBottom, about, callUs, card, contact, gallery, landline, lead (+15 more)
+
+### Community 167 - "Community 167"
+Cohesion: 0.09
+Nodes (23): text, title, text, title, text, title, text, title (+15 more)
+
+### Community 168 - "Community 168"
+Cohesion: 0.09
+Nodes (23): text, title, text, title, text, title, text, title (+15 more)
+
+### Community 169 - "Community 169"
+Cohesion: 0.13
+Nodes (15): ClientMessages(), BY_LOCALE, MESSAGE_PAIRS, messagesFor(), pickMessages(), SHELL_NAMESPACES, ar, arText (+7 more)
+
+### Community 170 - "Community 170"
+Cohesion: 0.24
+Nodes (11): localeAlternates(), localizedPath(), pageMetadata(), { Link, redirect, usePathname, useRouter, getPathname }, isLocale(), localeDir(), OG_LOCALE, routing (+3 more)
+
+### Community 171 - "Community 171"
+Cohesion: 0.12
+Nodes (16): DeleteAccountPage, emailBody, emailLabel, emailSubject, faq, heading, intro, meta (+8 more)
+
+### Community 172 - "Community 172"
+Cohesion: 0.12
+Nodes (16): DeleteAccountPage, emailBody, emailLabel, emailSubject, faq, heading, intro, meta (+8 more)
+
+### Community 173 - "Community 173"
+Cohesion: 0.12
+Nodes (16): form, apply, confirm, extraPdf, no, optional, pdfHint, privacyAfter (+8 more)
+
+### Community 174 - "Community 174"
+Cohesion: 0.12
+Nodes (16): Celebrities, CommunityEngagement, CoreValues, OurLocations, OurMission, OurPhilosophy, OurVision, Press (+8 more)
+
+### Community 175 - "Community 175"
+Cohesion: 0.12
+Nodes (16): form, apply, confirm, extraPdf, no, optional, pdfHint, privacyAfter (+8 more)
+
+### Community 176 - "Community 176"
+Cohesion: 0.12
+Nodes (16): Celebrities, CommunityEngagement, CoreValues, OurLocations, OurMission, OurPhilosophy, OurVision, Press (+8 more)
+
+### Community 177 - "Community 177"
+Cohesion: 0.13
+Nodes (14): PageFive, imageAlt, PageOne, founderAlt, logoAlt, title, PageSix, imageAlt (+6 more)
+
+### Community 178 - "Community 178"
+Cohesion: 0.13
+Nodes (14): PageFive, imageAlt, PageOne, founderAlt, logoAlt, title, PageSix, imageAlt (+6 more)
+
+### Community 179 - "Community 179"
+Cohesion: 0.14
+Nodes (13): BookingDock, bar, bookAt, bookAtAria, chosenServices, close, continueAdding, count (+5 more)
+
+### Community 180 - "Community 180"
+Cohesion: 0.12
+Nodes (15): ServicesMegaMenu, allServices, browse, categories, chooseCategory, close, closeMenu, empty (+7 more)
+
+### Community 181 - "Community 181"
+Cohesion: 0.14
+Nodes (13): click, devDismiss, devOverlay, home, production, retry, TestErrorPage, button (+5 more)
+
+### Community 182 - "Community 182"
+Cohesion: 0.14
+Nodes (13): BookingDock, bar, bookAt, bookAtAria, chosenServices, close, continueAdding, count (+5 more)
+
+### Community 183 - "Community 183"
+Cohesion: 0.12
+Nodes (15): ServicesMegaMenu, allServices, browse, categories, chooseCategory, close, closeMenu, empty (+7 more)
+
+### Community 184 - "Community 184"
+Cohesion: 0.14
+Nodes (13): click, devDismiss, devOverlay, home, production, retry, TestErrorPage, button (+5 more)
+
+### Community 185 - "Community 185"
+Cohesion: 0.15
+Nodes (13): text, title, text, title, text, title, services, beardDye (+5 more)
+
+### Community 186 - "Community 186"
+Cohesion: 0.15
+Nodes (13): text, title, text, title, text, title, services, beardDye (+5 more)
+
+### Community 187 - "Community 187"
+Cohesion: 0.24
+Nodes (8): buildServiceSearchCatalog(), searchServices(), appearances, catalog, hits, sections, services, SHARED_ITEM
+
+### Community 188 - "Community 188"
+Cohesion: 0.67
+Nodes (3): body, title, children
+
+### Community 189 - "Community 189"
+Cohesion: 0.18
+Nodes (11): alt, alt, alt, PageTen, community, follow, followAria, profiles (+3 more)
+
+### Community 190 - "Community 190"
+Cohesion: 0.18
+Nodes (11): Careers, facts, workModel, appliesUntil, closedOn, employment, salary, work (+3 more)
+
+### Community 191 - "Community 191"
+Cohesion: 0.18
+Nodes (10): body, PrivacyPage, heading, intro, jsonLdName, lastUpdated, security, body (+2 more)
+
+### Community 192 - "Community 192"
+Cohesion: 0.18
+Nodes (11): text, title, text, title, text, education, events, intro (+3 more)
+
+### Community 193 - "Community 193"
+Cohesion: 0.18
+Nodes (11): appointments, assistant, communicate, improve, legal, measure, promo, use (+3 more)
+
+### Community 194 - "Community 194"
+Cohesion: 0.18
+Nodes (11): alt, alt, alt, PageTen, community, follow, followAria, profiles (+3 more)
+
+### Community 195 - "Community 195"
+Cohesion: 0.18
+Nodes (11): Careers, facts, workModel, appliesUntil, closedOn, employment, salary, work (+3 more)
+
+### Community 196 - "Community 196"
+Cohesion: 0.18
+Nodes (11): text, title, text, title, text, education, events, intro (+3 more)
+
+### Community 197 - "Community 197"
+Cohesion: 0.18
+Nodes (10): body, title, body, PrivacyPage, children, heading, intro, jsonLdName (+2 more)
+
+### Community 198 - "Community 198"
+Cohesion: 0.18
+Nodes (11): appointments, assistant, communicate, improve, legal, measure, promo, use (+3 more)
+
+### Community 199 - "Community 199"
+Cohesion: 0.20
+Nodes (7): getPrerenderClock(), generateMetadata(), Imprint(), generateMetadata(), LICENSE_ITEMS, RESPONSIBILITY_ITEMS, TermsOfUse()
+
+### Community 200 - "Community 200"
+Cohesion: 0.20
+Nodes (10): text, title, text, title, services, bridal, curling, vipRoom (+2 more)
+
+### Community 201 - "Community 201"
+Cohesion: 0.20
+Nodes (10): errors, checkField, checkForm, consent, notPdf, required, resumeRequired, submitFailed (+2 more)
+
+### Community 202 - "Community 202"
+Cohesion: 0.27
+Nodes (9): HowToBookPage, meta, ServicesPage, heading, meta, description, ogDescription, title (+1 more)
+
+### Community 203 - "Community 203"
+Cohesion: 0.20
+Nodes (10): text, title, text, title, services, bridal, curling, vipRoom (+2 more)
+
+### Community 204 - "Community 204"
+Cohesion: 0.20
+Nodes (10): errors, checkField, checkForm, consent, notPdf, required, resumeRequired, submitFailed (+2 more)
+
+### Community 205 - "Community 205"
+Cohesion: 0.27
+Nodes (9): HowToBookPage, meta, ServicesPage, heading, meta, description, ogDescription, title (+1 more)
+
+### Community 206 - "Community 206"
+Cohesion: 0.60
+Nodes (4): queryValue(), ServiceMenuData(), ServiceMenuFallback(), ServicesPage()
+
+### Community 207 - "Community 207"
+Cohesion: 0.22
+Nodes (9): errors, contactSalon, generic, genericRetry, saveName, saveNameRetry, startChat, startChatRetry (+1 more)
+
+### Community 208 - "Community 208"
+Cohesion: 0.22
+Nodes (8): CareersPage, jobOgTitle, jobTitle, meta, ogTitle, description, ogDescription, title
+
+### Community 209 - "Community 209"
+Cohesion: 0.22
+Nodes (9): items, lead, title, booking, chat, outbound, personal, technical (+1 more)
+
+### Community 210 - "Community 210"
+Cohesion: 0.22
+Nodes (9): access, correction, deletion, object, withdraw, rights, items, lead (+1 more)
+
+### Community 211 - "Community 211"
+Cohesion: 0.19
+Nodes (9): PageFifteen, imageAlt, paragraph, titleBottom, titleTop, PageSixteen, logoAlt, titleBottom (+1 more)
+
+### Community 212 - "Community 212"
+Cohesion: 0.22
+Nodes (9): errors, contactSalon, generic, genericRetry, saveName, saveNameRetry, startChat, startChatRetry (+1 more)
+
+### Community 213 - "Community 213"
+Cohesion: 0.22
+Nodes (8): CareersPage, jobOgTitle, jobTitle, meta, ogTitle, description, ogDescription, title
+
+### Community 214 - "Community 214"
+Cohesion: 0.22
+Nodes (9): items, lead, title, booking, chat, outbound, personal, technical (+1 more)
+
+### Community 215 - "Community 215"
+Cohesion: 0.22
+Nodes (9): access, correction, deletion, object, withdraw, rights, items, lead (+1 more)
+
+### Community 216 - "Community 216"
+Cohesion: 0.19
+Nodes (9): PageFifteen, imageAlt, paragraph, titleBottom, titleTop, PageSixteen, logoAlt, titleBottom (+1 more)
+
+### Community 217 - "Community 217"
+Cohesion: 0.22
+Nodes (9): Accessibility (Priority: MEDIUM), Code Quality (Priority: MEDIUM), Critical Bug Fixes (Priority: HIGH) ✅ **COMPLETED**, Design System (Priority: HIGH) ✅ **COMPLETED**, Detailed Todo List, Documentation (Priority: LOW), Performance Optimizations (Priority: MEDIUM), SEO & Metadata (Priority: MEDIUM) (+1 more)
+
+### Community 218 - "Community 218"
+Cohesion: 0.39
+Nodes (6): buildCatalogContext(), formatCategoryOverview(), getCachedCatalog(), loadCatalog(), localeCaches, mergeHits()
+
+### Community 219 - "Community 219"
+Cohesion: 0.25
+Nodes (7): Adding text, Checks, Data from the admin API, English and Arabic (i18n), Files, Right-to-left, Rules
+
+### Community 220 - "Community 220"
+Cohesion: 0.25
+Nodes (7): AboutPage, heading, meta, description, ogDescription, title, twitterDescription
+
+### Community 221 - "Community 221"
+Cohesion: 0.25
+Nodes (8): closed, empty, loadError, subtitle, titleLine1, titleLine2, viewRole, board
+
+### Community 222 - "Community 222"
+Cohesion: 0.25
+Nodes (7): AboutPage, heading, meta, description, ogDescription, title, twitterDescription
+
+### Community 223 - "Community 223"
+Cohesion: 0.25
+Nodes (8): closed, empty, loadError, subtitle, titleLine1, titleLine2, viewRole, board
+
+### Community 224 - "Community 224"
+Cohesion: 0.07
+Nodes (12): PageOne(), PageFour(), DrinksMenu(), sections, PageSeven(), HeroFrame(), Image, PageThirteen() (+4 more)
+
+### Community 225 - "Community 225"
+Cohesion: 0.29
+Nodes (9): suggestServiceTitles(), ServiceMenu(), parseSubcategoryIdsParam(), resolveOpenSubcategoryIds(), resolveServiceCategoryId(), SERVICE_CATEGORY_QUERY_KEY, SERVICE_SUBCATEGORIES_QUERY_KEY, syncServiceCategoryToUrl() (+1 more)
+
+### Community 226 - "Community 226"
+Cohesion: 0.29
+Nodes (7): 7. Disclosure drop, Animation Patterns, Animation Timing, code:jsx (import { motion, AnimatePresence } from "framer-motion";), code:jsx (// Standard easing), Easing Functions, Framer Motion Basics
+
+### Community 227 - "Community 227"
+Cohesion: 0.29
+Nodes (7): voiceStatus, connecting, ending, listening, muted, speaking, thinking
+
+### Community 228 - "Community 228"
+Cohesion: 0.29
+Nodes (7): employment, contract, freelance, full_time, internship, part_time, temporary
+
+### Community 229 - "Community 229"
+Cohesion: 0.29
+Nodes (7): job, allRoles, closedNote, loadError, metaFallback, openRole, thisRole
+
+### Community 230 - "Community 230"
+Cohesion: 0.29
+Nodes (7): emailLabel, lead, phoneLabel, contact, emailBody, emailSubject, title
+
+### Community 231 - "Community 231"
+Cohesion: 0.29
+Nodes (6): ContactPage, meta, description, ogDescription, title, twitterDescription
+
+### Community 232 - "Community 232"
+Cohesion: 0.29
+Nodes (6): DrinksPage, meta, description, ogDescription, title, twitterDescription
+
+### Community 233 - "Community 233"
+Cohesion: 0.29
+Nodes (6): ErrorBoundary, details, home, message, retry, title
+
+### Community 234 - "Community 234"
+Cohesion: 0.29
+Nodes (7): consent, law, providers, sharing, items, lead, title
+
+### Community 235 - "Community 235"
+Cohesion: 0.29
+Nodes (7): PageTwelve, nameFirst, nameLast, p1, p2, p3, p4
+
+### Community 236 - "Community 236"
+Cohesion: 0.29
+Nodes (7): voiceStatus, connecting, ending, listening, muted, speaking, thinking
+
+### Community 237 - "Community 237"
+Cohesion: 0.29
+Nodes (7): employment, contract, freelance, full_time, internship, part_time, temporary
+
+### Community 238 - "Community 238"
+Cohesion: 0.29
+Nodes (7): job, allRoles, closedNote, loadError, metaFallback, openRole, thisRole
+
+### Community 239 - "Community 239"
+Cohesion: 0.29
+Nodes (7): emailLabel, lead, phoneLabel, contact, emailBody, emailSubject, title
+
+### Community 240 - "Community 240"
+Cohesion: 0.29
+Nodes (6): ContactPage, meta, description, ogDescription, title, twitterDescription
+
+### Community 241 - "Community 241"
+Cohesion: 0.29
+Nodes (6): DrinksPage, meta, description, ogDescription, title, twitterDescription
+
+### Community 242 - "Community 242"
+Cohesion: 0.29
+Nodes (6): ErrorBoundary, details, home, message, retry, title
+
+### Community 243 - "Community 243"
+Cohesion: 0.29
+Nodes (7): consent, law, providers, sharing, items, lead, title
+
+### Community 244 - "Community 244"
+Cohesion: 0.29
+Nodes (7): PageTwelve, nameFirst, nameLast, p1, p2, p3, p4
+
+### Community 245 - "Community 245"
+Cohesion: 0.29
+Nodes (5): ani, bottom, press, services, top
+
+### Community 247 - "Community 247"
+Cohesion: 0.40
+Nodes (4): getCareersBoard(), CareersData(), CareersPage(), generateMetadata()
+
+### Community 248 - "Community 248"
+Cohesion: 0.33
+Nodes (6): sections, about, benefits, requirements, responsibilities, schedule
+
+### Community 249 - "Community 249"
+Cohesion: 0.33
+Nodes (5): HomePage, meta, description, ogDescription, title
+
+### Community 250 - "Community 250"
+Cohesion: 0.33
+Nodes (5): NotFound, description, home, metaTitle, title
+
+### Community 251 - "Community 251"
+Cohesion: 0.33
+Nodes (6): PageTwentyThree, imageAlt, text, title, titleAccent, viewCelebrity
+
+### Community 252 - "Community 252"
+Cohesion: 0.33
+Nodes (5): TestLoadingPage, button, heading, lead, loading
+
+### Community 253 - "Community 253"
+Cohesion: 0.33
+Nodes (6): sections, about, benefits, requirements, responsibilities, schedule
+
+### Community 254 - "Community 254"
+Cohesion: 0.33
+Nodes (5): HomePage, meta, description, ogDescription, title
+
+### Community 255 - "Community 255"
+Cohesion: 0.33
+Nodes (5): NotFound, description, home, metaTitle, title
+
+### Community 256 - "Community 256"
+Cohesion: 0.33
+Nodes (6): PageTwentyThree, imageAlt, text, title, titleAccent, viewCelebrity
+
+### Community 257 - "Community 257"
+Cohesion: 0.33
+Nodes (5): TestLoadingPage, button, heading, lead, loading
+
+### Community 258 - "Community 258"
+Cohesion: 0.67
+Nodes (3): text, title, regularCut
+
+### Community 259 - "Community 259"
+Cohesion: 0.60
+Nodes (4): firstImage(), GET(), slimItem(), slimSections()
+
+### Community 260 - "Community 260"
+Cohesion: 0.40
+Nodes (5): chips, book, drinks, location, services
+
+### Community 261 - "Community 261"
+Cohesion: 0.40
+Nodes (4): OffersPage, fallbackDescription, fallbackTitle, title
+
+### Community 262 - "Community 262"
+Cohesion: 0.40
+Nodes (5): sections, founder, locations, luxury, oasis
+
+### Community 263 - "Community 263"
+Cohesion: 0.40
+Nodes (5): PageFourteen, imageAlt, paragraph, titleBottom, titleTop
+
+### Community 264 - "Community 264"
+Cohesion: 0.40
+Nodes (5): PageThirteen, imageAlt, paragraph, titleBottom, titleTop
+
+### Community 265 - "Community 265"
+Cohesion: 0.40
+Nodes (5): PageTwentySeven, badge, imageAlt, text, title
+
+### Community 266 - "Community 266"
+Cohesion: 0.40
+Nodes (5): meta, description, ogDescription, title, twitterDescription
+
+### Community 267 - "Community 267"
+Cohesion: 0.40
+Nodes (5): chips, book, drinks, location, services
+
+### Community 268 - "Community 268"
+Cohesion: 0.40
+Nodes (4): OffersPage, fallbackDescription, fallbackTitle, title
+
+### Community 269 - "Community 269"
+Cohesion: 0.40
+Nodes (5): sections, founder, locations, luxury, oasis
+
+### Community 270 - "Community 270"
+Cohesion: 0.40
+Nodes (5): PageFourteen, imageAlt, paragraph, titleBottom, titleTop
+
+### Community 271 - "Community 271"
+Cohesion: 0.40
+Nodes (5): PageThirteen, imageAlt, paragraph, titleBottom, titleTop
+
+### Community 272 - "Community 272"
+Cohesion: 0.40
+Nodes (5): PageTwentySeven, badge, imageAlt, text, title
+
+### Community 273 - "Community 273"
+Cohesion: 0.40
+Nodes (5): meta, description, ogDescription, title, twitterDescription
+
+### Community 274 - "Community 274"
+Cohesion: 0.40
+Nodes (5): 10. **Hardcoded Data** ✅ **RESOLVED**, 11. **Inconsistent Naming**, 12. **Unused Environment Variable**, 9. **Repetitive Portfolio Structure**, Code Quality Issues
+
+### Community 275 - "Community 275"
+Cohesion: 0.40
+Nodes (5): 1. **Dead Code & Unused Imports**, 2. **CSS Class Name Error**, 3. **Third-Party Script Loading**, 4. **Missing Error Boundaries**, Critical Issues
+
+### Community 276 - "Community 276"
+Cohesion: 0.67
+Nodes (3): text, title, hairColoring
+
+### Community 278 - "Community 278"
+Cohesion: 0.50
+Nodes (3): LanguageSwitch, ariaLabel, label
+
+### Community 279 - "Community 279"
+Cohesion: 0.50
+Nodes (4): PageEighteen, logoAlt, titleBottom, titleTop
+
+### Community 280 - "Community 280"
+Cohesion: 0.50
+Nodes (4): PageEleven, logoAlt, titleBottom, titleTop
+
+### Community 281 - "Community 281"
+Cohesion: 0.50
+Nodes (4): PageFour, logoAlt, titleBottom, titleTop
+
+### Community 282 - "Community 282"
+Cohesion: 0.50
+Nodes (4): PageNine, logoAlt, titleBottom, titleTop
+
+### Community 283 - "Community 283"
+Cohesion: 0.50
+Nodes (4): PageNineteen, titleAccent, titleStart, viewService
+
+### Community 284 - "Community 284"
+Cohesion: 0.50
+Nodes (4): PageSeven, logoAlt, titleBottom, titleTop
+
+### Community 285 - "Community 285"
+Cohesion: 0.50
+Nodes (4): PageTwenty, logoAlt, titleBottom, titleTop
+
+### Community 286 - "Community 286"
+Cohesion: 0.50
+Nodes (4): PageTwentyFour, logoAlt, titleBottom, titleTop
+
+### Community 287 - "Community 287"
+Cohesion: 0.50
+Nodes (4): PageTwentyOne, titleAccent, titleStart, viewService
+
+### Community 288 - "Community 288"
+Cohesion: 0.50
+Nodes (4): PageTwentySix, logoAlt, titleBottom, titleTop
+
+### Community 289 - "Community 289"
+Cohesion: 0.50
+Nodes (4): PageTwentyTwo, logoAlt, titleBottom, titleTop
+
+### Community 290 - "Community 290"
+Cohesion: 0.50
+Nodes (4): retention, clicks, title, transcripts
+
+### Community 291 - "Community 291"
+Cohesion: 0.50
+Nodes (3): Site, description, title
+
+### Community 292 - "Community 292"
+Cohesion: 0.50
+Nodes (3): LanguageSwitch, ariaLabel, label
+
+### Community 293 - "Community 293"
+Cohesion: 0.50
+Nodes (4): PageEighteen, logoAlt, titleBottom, titleTop
+
+### Community 294 - "Community 294"
+Cohesion: 0.50
+Nodes (4): PageEleven, logoAlt, titleBottom, titleTop
+
+### Community 295 - "Community 295"
+Cohesion: 0.50
+Nodes (4): PageFour, logoAlt, titleBottom, titleTop
+
+### Community 296 - "Community 296"
+Cohesion: 0.50
+Nodes (4): PageNine, logoAlt, titleBottom, titleTop
+
+### Community 297 - "Community 297"
+Cohesion: 0.50
+Nodes (4): PageNineteen, titleAccent, titleStart, viewService
+
+### Community 298 - "Community 298"
+Cohesion: 0.50
+Nodes (4): PageSeven, logoAlt, titleBottom, titleTop
+
+### Community 299 - "Community 299"
+Cohesion: 0.50
+Nodes (4): PageTwenty, logoAlt, titleBottom, titleTop
+
+### Community 300 - "Community 300"
+Cohesion: 0.50
+Nodes (4): PageTwentyFour, logoAlt, titleBottom, titleTop
+
+### Community 301 - "Community 301"
+Cohesion: 0.50
+Nodes (4): PageTwentyOne, titleAccent, titleStart, viewService
+
+### Community 302 - "Community 302"
+Cohesion: 0.50
+Nodes (4): PageTwentySix, logoAlt, titleBottom, titleTop
+
+### Community 303 - "Community 303"
+Cohesion: 0.50
+Nodes (4): PageTwentyTwo, logoAlt, titleBottom, titleTop
+
+### Community 304 - "Community 304"
+Cohesion: 0.50
+Nodes (4): retention, clicks, title, transcripts
+
+### Community 305 - "Community 305"
+Cohesion: 0.50
+Nodes (3): Site, description, title
+
+### Community 307 - "Community 307"
+Cohesion: 0.67
+Nodes (3): text, title, beardTrim
+
+### Community 308 - "Community 308"
+Cohesion: 0.67
+Nodes (3): text, title, eyebrows
+
+### Community 309 - "Community 309"
+Cohesion: 0.67
+Nodes (3): text, title, hairExtensions
+
+### Community 310 - "Community 310"
+Cohesion: 0.67
+Nodes (3): text, hairStyling, title
+
+### Community 311 - "Community 311"
+Cohesion: 0.67
+Nodes (3): text, title, hairTreatments
+
+### Community 313 - "Community 313"
+Cohesion: 0.67
+Nodes (3): text, title, makeup
+
+### Community 314 - "Community 314"
+Cohesion: 0.67
+Nodes (3): text, title, beardTrim
+
+### Community 315 - "Community 315"
+Cohesion: 0.67
+Nodes (3): text, title, nails
+
+### Community 317 - "Community 317"
+Cohesion: 0.67
+Nodes (3): text, title, regularCut
+
+### Community 318 - "Community 318"
+Cohesion: 0.67
+Nodes (3): solarium, text, title
+
+### Community 319 - "Community 319"
+Cohesion: 0.67
+Nodes (3): security, body, title
+
+### Community 321 - "Community 321"
+Cohesion: 0.67
+Nodes (3): text, title, eyebrows
+
+### Community 322 - "Community 322"
+Cohesion: 0.67
+Nodes (3): text, title, hairColoring
+
+### Community 323 - "Community 323"
+Cohesion: 0.67
+Nodes (3): text, title, hairExtensions
+
+### Community 324 - "Community 324"
+Cohesion: 0.67
+Nodes (3): text, hairStyling, title
+
+### Community 325 - "Community 325"
+Cohesion: 0.67
+Nodes (3): text, title, hairTreatments
+
+### Community 327 - "Community 327"
+Cohesion: 0.67
+Nodes (3): text, title, makeup
+
+### Community 328 - "Community 328"
+Cohesion: 0.67
+Nodes (3): text, title, nails
+
+### Community 330 - "Community 330"
+Cohesion: 0.67
+Nodes (3): solarium, text, title
+
 ## Knowledge Gaps
-- **718 isolated node(s):** `eslintConfig`, `@/*`, `enable`, `disableFilenameBasedTypeAcquisition`, `exclude` (+713 more)
+- **2229 isolated node(s):** `eslintConfig`, `@/*`, `enable`, `disableFilenameBasedTypeAcquisition`, `exclude` (+2224 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **40 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Image` connect `Community 42` to `Community 4`, `Community 141`, `Community 145`, `Community 147`, `Community 20`, `Community 150`, `Community 23`, `Community 152`, `Community 153`, `Community 25`, `Community 155`, `Community 156`, `Community 157`, `Community 158`, `Community 31`, `Community 33`, `Community 36`, `Community 41`, `Community 43`, `Community 53`, `Community 72`, `Community 87`, `Community 124`, `Community 127`?**
-  _High betweenness centrality (0.072) - this node is a cross-community bridge._
-- **Why does `ServicesPage()` connect `Community 39` to `Community 69`, `Community 87`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
-- **Why does `connectServicesDB` connect `Community 34` to `Community 39`, `Community 95`?**
-  _High betweenness centrality (0.028) - this node is a cross-community bridge._
-- **Are the 3 inferred relationships involving `getPublicJob()` (e.g. with `CareerJobContent()` and `CareerJobPage()`) actually correct?**
-  _`getPublicJob()` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `t` connect `Community 42` to `Community 20`, `Community 277`, `Community 22`, `Community 152`, `Community 25`, `Community 27`, `Community 29`, `Community 31`, `Community 36`, `Community 41`, `Community 170`, `Community 43`, `Community 52`, `Community 53`, `Community 56`, `Community 316`, `Community 64`, `Community 69`, `Community 199`, `Community 206`, `Community 80`, `Community 81`, `Community 87`, `Community 88`, `Community 224`, `Community 225`, `Community 246`?**
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+- **Why does `Image` connect `Community 224` to `Community 33`, `Community 36`, `Community 4`, `Community 72`, `Community 41`, `Community 42`, `Community 43`, `Community 20`, `Community 53`, `Community 277`, `Community 23`, `Community 152`, `Community 25`, `Community 246`, `Community 87`, `Community 124`, `Community 31`?**
+  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+- **Why does `ServicesPage()` connect `Community 206` to `Community 42`, `Community 69`, `Community 87`, `Community 39`?**
+  _High betweenness centrality (0.014) - this node is a cross-community bridge._
+- **Are the 89 inferred relationships involving `t` (e.g. with `Home()` and `PageOne()`) actually correct?**
+  _`t` has 89 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `eslintConfig`, `@/*`, `enable` to the rest of the system?**
-  _719 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _2230 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 2` be split into smaller, more focused modules?**
   _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
 - **Should `Community 3` be split into smaller, more focused modules?**

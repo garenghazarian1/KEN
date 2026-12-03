@@ -6,7 +6,7 @@ test(" /services loads a multi-linked catalog without MiniSearch duplicate error
   const pageErrors = [];
   page.on("pageerror", (err) => pageErrors.push(String(err)));
 
-  await page.goto("/services");
+  await page.goto("/en/services");
   const search = page.getByRole("combobox", { name: "Search services" });
   await expect(search).toBeVisible({ timeout: 20_000 });
 

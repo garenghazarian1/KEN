@@ -1,4 +1,4 @@
-Last updated: 2 November 2026
+Last updated: 2 December 2026
 Last verified against code: 1 Nov 2026 (HEAD 8634780, working tree)
 
 # Ken AI Assistant — Ani (Text + Voice)
@@ -8,7 +8,8 @@ avatar, optional guest name (dismissible strip on chat), text + voice input,
 MongoDB transcript persistence, and hard escalation to WhatsApp / phone for
 everything controlled by the third-party booking system (Zenoti).
 
-Persona display name and greeting live in `src/data/assistantUi.js`; system
+Panel words (greeting, chips, buttons, errors) live in
+`src/components/AssistantWidget/messages/{en,ar}.json` and follow the page language; system
 prompt identity is in `src/lib/assistant/prompt.js`. Avatar assets:
 `public/assistant/ken-assistant-avatar.webp` (+ `.png` fallback), paths in
 `src/config/constants.js`. The rotating launcher-tip bubble above the Ani tab
@@ -209,7 +210,7 @@ CTAs. Cron inactivity does not change `handed_off` rows.
   is lazy-loaded via `next/dynamic` on first open. One-time tip bubble above
   the Ani tab. Opening Ani closes the contact sheet; opening Contact closes Ani.
 - `AssistantProvider` wraps the shell in `ClientLayout`. The panel mounts from
-  `src/app/layout.jsx`.
+  `src/app/[locale]/layout.jsx`.
 - Flow: opening the panel starts a session immediately and shows chat (greeting
   + quick chips). Optional name is a small dismissible strip above the
   transcript — it never blocks chatting. Save updates `guestName` via PATCH;

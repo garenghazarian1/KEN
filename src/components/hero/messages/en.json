@@ -1,0 +1,53 @@
+{
+  "Hero": {
+    "imageAlt": "KEN Beauty Salon artist giving a facial treatment in Abu Dhabi",
+    "viewServicesLabel": "View services",
+    "eyebrowFull": "Abu Dhabi · Galleria Al Maryah · Rixos Marina",
+    "eyebrowShort": "Abu Dhabi · Galleria · Rixos",
+    "titleLine1": "Hair and skin,",
+    "titleLine2": "cared for",
+    "subtitle": "Luxury hair, beauty and facial care in the heart of the UAE.",
+    "bookNow": "Book now",
+    "viewServices": "View services →",
+    "whatsapp": "WhatsApp",
+    "whatsappMessage": "Hello KEN Beauty Center ({branch}), I would like to book a service.",
+    "ourWorkMain": "Our",
+    "ourWorkAccent": "Work",
+    "ourWorkSubtitle": "Browse our services — scroll to explore each look",
+    "welcomeTitle": "Welcome to Excellence",
+    "welcomeText1": "Visit our luxurious salon in the heart of the UAE to discover a world where brilliance and beauty meet. Our team of specialists is committed to providing a wide range of services, including hair styling and transformation for both men and women, nails, facials, and solarium treatments.",
+    "welcomeText2": "We stand out as the top beauty salon in the United Arab Emirates because of our dedication to quality, professionalism, and customer satisfaction. Embrace the pleasure that you deserve and love an unforgettable experience that will leave you feeling healthy and brilliant.",
+    "exploreLabel": "Explore services",
+    "explore": "Explore Services",
+    "slides": {
+      "hairStyling": {
+        "title": "Hair Styling Excellence",
+        "subtitle": "Transform your look with our expert stylists"
+      },
+      "colorMakeup": {
+        "title": "Hair Coloring & Makeup",
+        "subtitle": "Transform your look with vibrant colors and flawless makeup"
+      },
+      "facial": {
+        "title": "Facial Treatments",
+        "subtitle": "Rejuvenate and refresh your skin"
+      },
+      "makeover": {
+        "title": "Complete Makeover",
+        "subtitle": "Your beauty journey starts here"
+      },
+      "mensGrooming": {
+        "title": "Men's Grooming",
+        "subtitle": "Professional styling for gentlemen"
+      },
+      "barbershop": {
+        "title": "Men's Barbershop",
+        "subtitle": "Professional haircuts and grooming services"
+      },
+      "luxury": {
+        "title": "Luxury Experience",
+        "subtitle": "Where beauty meets perfection"
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { CONTACT } from "@/config/constants";
 import { recordOutbound } from "@/lib/leads/trackLead";
@@ -33,6 +34,8 @@ function muteOthers(video) {
  * The book link opens WhatsApp with this campaign's message.
  */
 export default function CampaignFilm({ campaign, placement = "home" }) {
+  const t = useTranslations("CampaignFilm");
+  const locale = useLocale();
   const videoRef = useRef(null);
   const stageRef = useRef(null);
   const [failed, setFailed] = useState(false);
@@ -168,22 +171,18 @@ export default function CampaignFilm({ campaign, placement = "home" }) {
 
   if (!media?.av1 || !media?.h264 || !media?.poster) return null;
 
-  const title = tCampaign(campaign.theme);
-  const titleAr = tCampaign(campaign.theme, "ar");
-  const description = tCampaign(campaign.description);
-  const descriptionAr = tCampaign(campaign.description, "ar");
-  const bookLabel = tCampaign(campaign.bookLabel) || "Book now";
-  const message = tCampaign(campaign.bookMessage) || description || title;
+  // One language: the page's. Campaign fields fall back to English.
+  const title = tCampaign(campaign.theme, locale);
+  const description = tCampaign(campaign.description, locale);
+  const bookLabel = tCampaign(campaign.bookLabel, locale) || t("book");
+  const message = tCampaign(campaign.bookMessage, locale) || description || title;
   const href = CONTACT.whatsapp.url(message);
-  const watchLabel = tCampaign(campaign.watchLabel) || "Watch with sound";
+  const watchLabel = tCampaign(campaign.watchLabel, locale) || t("watch");
   const watchUrl = campaign.watchUrl || "";
-  const soundEn = tCampaign(campaign.soundLabel) || "Tap for sound";
-  const soundAr = tCampaign(campaign.soundLabel, "ar");
-  const muteEn = tCampaign(campaign.muteLabel) || "Mute";
-  const muteAr = tCampaign(campaign.muteLabel, "ar");
-  const soundText = muted ? soundEn : muteEn;
-  const soundTextAr = muted ? soundAr : muteAr;
-  const soundAria = soundButtonLabel(soundText, soundTextAr);
+  const soundOn = tCampaign(campaign.soundLabel, locale) || t("sound");
+  const soundOff = tCampaign(campaign.muteLabel, locale) || t("mute");
+  const soundText = muted ? soundOn : soundOff;
+  const soundAria = soundButtonLabel(soundText, locale);
   const TitleTag = placement === "page" ? "h1" : "h2";
   const titleId = `${campaign.id}-title`;
 
@@ -229,11 +228,11 @@ export default function CampaignFilm({ campaign, placement = "home" }) {
           type="button"
           className={styles.start}
           onClick={togglePlay}
-          aria-label={playing ? "Pause" : "Play"}
+          aria-label={playing ? t("pause") : t("play")}
         >
           <span className={styles.play}>
             {playing ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
-            <span>{playing ? "Pause" : "Play"}</span>
+            <span>{playing ? t("pause") : t("play")}</span>
           </span>
         </button>
         {failed ? null : (
@@ -248,11 +247,6 @@ export default function CampaignFilm({ campaign, placement = "home" }) {
               {muted ? <VolumeX size={18} aria-hidden /> : <Volume2 size={18} aria-hidden />}
               <span className={styles.soundWords}>
                 <span className={styles.soundWord}>{soundText}</span>
-                {soundTextAr && soundTextAr !== soundText ? (
-                  <span className={styles.soundWordAr} lang="ar" dir="rtl">
-                    {soundTextAr}
-                  </span>
-                ) : null}
               </span>
             </span>
           </button>
@@ -261,21 +255,11 @@ export default function CampaignFilm({ campaign, placement = "home" }) {
 
       <div className={styles.copy}>
         <div className={styles.titles}>
-          <TitleTag id={titleId} className={styles.titleEn}>
+          <TitleTag id={titleId} className={styles.title}>
             {title}
           </TitleTag>
-          {titleAr && titleAr !== title ? (
-            <p className={styles.titleAr} lang="ar" dir="rtl">
-              {titleAr}
-            </p>
-          ) : null}
         </div>
-        {description ? <p className={styles.textEn}>{description}</p> : null}
-        {descriptionAr && descriptionAr !== description ? (
-          <p className={styles.textAr} lang="ar" dir="rtl">
-            {descriptionAr}
-          </p>
-        ) : null}
+        {description ? <p className={styles.text}>{description}</p> : null}
         <div className={styles.actions}>
           <a
             href={href}

@@ -1,0 +1,113 @@
+{
+  "Careers": {
+    "board": {
+      "titleLine1": "Careers",
+      "titleLine2": "Join the salon",
+      "subtitle": "Open roles across Abu Dhabi.",
+      "empty": "No open roles at the moment. Check back later.",
+      "loadError": "Could not load careers. Try again later.",
+      "closed": "Closed",
+      "viewRole": "View role"
+    },
+    "job": {
+      "allRoles": "All roles",
+      "closedNote": "Applications are closed for this job.",
+      "loadError": "Could not load the job. Try again later.",
+      "openRole": "Open role",
+      "metaFallback": "Apply for {title} at {brand}.",
+      "thisRole": "this role"
+    },
+    "facts": {
+      "employment": "Employment type",
+      "work": "Work model",
+      "salary": "Compensation",
+      "closedOn": "Closed on",
+      "appliesUntil": "Applies until"
+    },
+    "sections": {
+      "about": "About the role",
+      "responsibilities": "Responsibilities",
+      "requirements": "Requirements",
+      "benefits": "Benefits",
+      "schedule": "Schedule / hours"
+    },
+    "employment": {
+      "full_time": "Full time",
+      "part_time": "Part time",
+      "contract": "Contract",
+      "temporary": "Temporary",
+      "internship": "Internship",
+      "freelance": "Freelance"
+    },
+    "workModel": {
+      "onsite": "On-site",
+      "remote": "Remote",
+      "hybrid": "Hybrid"
+    },
+    "fields": {
+      "address": "Address",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phone": "Phone / mobile",
+      "addressCountry": "Country",
+      "addressCity": "City",
+      "addressArea": "Area / district",
+      "addressStreet": "Street",
+      "addressBuilding": "Building",
+      "addressVilla": "Villa / unit",
+      "addressZip": "ZIP / postal code",
+      "linkedIn": "LinkedIn",
+      "website": "Website / portfolio",
+      "github": "GitHub",
+      "twitter": "X (Twitter)",
+      "otherSocial": "Other social link",
+      "yearsExperience": "Years of experience",
+      "currentTitle": "Current job title",
+      "salaryExpectation": "Salary expectation",
+      "noticePeriod": "Notice period",
+      "relocation": "Relocation",
+      "workAuthorization": "Work authorization",
+      "availability": "Availability / start date",
+      "coverLetter": "Cover letter"
+    },
+    "form": {
+      "apply": "Apply",
+      "yes": "Yes",
+      "no": "No",
+      "resume": "Resume (PDF)",
+      "optional": " (optional)",
+      "pdfHint": "PDF only, max {size} per file.",
+      "extraPdf": "Additional PDF (optional)",
+      "confirm": "I confirm that the information I provide is accurate.",
+      "privacyBefore": "I have read the",
+      "privacyLink": "privacy notice",
+      "privacyAfter": "for this application process.",
+      "submitting": "Submitting…",
+      "submit": "Submit application",
+      "thanksTitle": "Thank you — we received your application.",
+      "thanksText": "We will contact you if your profile matches the role."
+    },
+    "errors": {
+      "resumeRequired": "Resume (PDF) is required.",
+      "tooLarge": "File is too large. Maximum size is {size}.",
+      "notPdf": "Please choose a PDF file (max {size}).",
+      "consent": "You must confirm the consent statement before submitting.",
+      "checkForm": "Check the form and try again.",
+      "submitFailed": "Could not submit your application. Check the form and try again.",
+      "required": "{field} is required.",
+      "thisQuestion": "This question",
+      "checkField": "Check this field and try again."
+    }
+  },
+  "CareersPage": {
+    "meta": {
+      "title": "Careers",
+      "description": "Open roles at {brand} in Abu Dhabi. View a position and apply.",
+      "ogTitle": "Careers | {brand}",
+      "ogDescription": "Open roles at {brand} in Abu Dhabi."
+    },
+    "jobTitle": "{title} | Careers",
+    "jobOgTitle": "{title} | {brand}"
+  }
+}

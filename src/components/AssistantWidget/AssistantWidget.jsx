@@ -13,6 +13,7 @@ import {
 import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { ASSISTANT_AVATAR_SRC } from "@/config/constants";
 import { imagePriorityProps } from "@/lib/ui/imagePriority";
@@ -26,8 +27,13 @@ import { paintThen } from "@/components/mobileNav/usePressFeedback";
 import { useHideNavOnScroll } from "@/components/mobileNav/useHideNavOnScroll";
 
 /** Panel is lazy-loaded on first open to keep First Load JS small. */
+function PanelLoading() {
+  const t = useTranslations("AssistantWidget");
+  return <div className={styles.panelLoading}>{t("loadingPanel")}</div>;
+}
+
 const AssistantPanel = dynamic(() => import("./AssistantPanel"), {
-  loading: () => <div className={styles.panelLoading}>Loading assistant…</div>,
+  loading: PanelLoading,
 });
 
 const TIP_CHAR_MS = 28;
@@ -194,6 +200,7 @@ export function AssistantProvider({ children }) {
 }
 
 export function AssistantNavButton({ onActivate }) {
+  const t = useTranslations("AssistantWidget");
   const {
     open,
     toggle,
@@ -244,8 +251,8 @@ export function AssistantNavButton({ onActivate }) {
         onClick={activate}
         aria-expanded={open}
         aria-controls="ken-assistant-panel"
-        aria-label={open ? "Close Ani" : "Chat with Ani"}
-        title="Ani — Ken Beauty Assistant"
+        aria-label={open ? t("closeChat") : t("openChat")}
+        title={t("buttonTitle")}
       >
         {open ? (
           <span className={styles.navClose}>
@@ -261,13 +268,14 @@ export function AssistantNavButton({ onActivate }) {
             {...imagePriorityProps(false)}
           />
         )}
-        <span className={styles.navLabel}>Ani</span>
+        <span className={styles.navLabel}>{t("title")}</span>
       </button>
     </div>
   );
 }
 
 export default function AssistantWidget() {
+  const t = useTranslations("AssistantWidget");
   const { open, everOpened, close } = useAssistant();
   const navHidden = useHideNavOnScroll();
 
@@ -282,7 +290,7 @@ export default function AssistantWidget() {
         id="ken-assistant-panel"
         className={`${styles.panelWrapper} ${open ? styles.panelOpen : styles.panelClosed}`}
         role="dialog"
-        aria-label="Ani, Ken Beauty Assistant"
+        aria-label={t("dialogLabel")}
         aria-hidden={!open}
         inert={open ? undefined : true}
       >

@@ -1,15 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import styles from "./Hero.modern.module.css";
 
-function Opening() {
+function Opening({ text }) {
   return (
     <span className={styles.opening}>
       <span className={styles.spinner} aria-hidden="true" />
-      Opening…
+      {text}
     </span>
   );
 }
@@ -22,6 +22,8 @@ export default function HeroPress({
   label,
   photo = false,
 }) {
+  const t = useTranslations("PressLink");
+  const opening = t("opening");
   const router = useRouter();
   const pathname = usePathname();
   const [busy, setBusy] = useState(false);
@@ -66,7 +68,7 @@ export default function HeroPress({
       prefetch
       className={className}
       tabIndex={tabIndex}
-      aria-label={busy ? "Opening…" : label}
+      aria-label={busy ? opening : label}
       aria-busy={busy || undefined}
       onClick={onClick}
     >
@@ -74,14 +76,14 @@ export default function HeroPress({
         <>
           {children}
           <span className={busy ? styles.photoOpening : styles.photoOpeningOff}>
-            <Opening />
+            <Opening text={opening} />
           </span>
         </>
       ) : (
         <>
           <span className={busy ? styles.slotHidden : styles.slot}>{children}</span>
           <span className={busy ? styles.slot : styles.slotHidden}>
-            <Opening />
+            <Opening text={opening} />
           </span>
         </>
       )}

@@ -1,4 +1,4 @@
-Last verified against code: 1 Nov 2026 (HEAD 8634780, working tree)
+Last updated: 2 December 2026
 
 # Component Development Patterns Guide
 
@@ -61,7 +61,7 @@ This document outlines the patterns, libraries, and conventions used in the Ken 
 
 ### Basic Component Template
 
-`"use client"` and `framer-motion` belong only in interactive or animated components. Production pages stay server components and export `metadata`. `src/app/(navPages)/services/page.jsx` is one of those server pages (`force-dynamic`, `getServiceCatalog("en")`). The only client `page.jsx` files are `src/app/test-loading/page.jsx` and `src/app/test-error/page.jsx`.
+`"use client"` and `framer-motion` belong only in interactive or animated components. Production pages stay server components and export `generateMetadata` (per language, see [docs/I18N.md](docs/I18N.md)). `src/app/[locale]/(site)/(navPages)/services/page.jsx` is one of those server pages (`getServiceSectionsCached(locale)`). The only client `page.jsx` files are `src/app/[locale]/(site)/test-loading/page.jsx` and `src/app/[locale]/(site)/test-error/page.jsx`.
 
 ```jsx
 "use client"; // Interactive or animated components only. Pages stay server components.
@@ -110,6 +110,10 @@ export default function ComponentName() {
 - [ ] Add proper accessibility attributes
 
 ---
+
+## Text and languages
+
+Every visible word lives in a `messages/en.json` + `ar.json` pair next to its component (namespace = component name), never in JSX. Internal links use `Link` from `@/i18n/navigation`. Client components need their namespace passed with `<ClientMessages>`. Latin digits only. Logical CSS (`inline-start`/`inline-end`) instead of left/right. Full guide: [docs/I18N.md](docs/I18N.md).
 
 ## Styling Patterns
 
@@ -368,7 +372,7 @@ Known deviation: on 1 Nov 2026, `src` CSS had 178 `@media (max-width` rules and 
 
 ### Page top spacing
 
-The layout already clears the fixed top bar in `src/app/Layout.module.css` (`.childrenContainer`). A page inside that container does not add nav clearance again.
+The layout already clears the fixed top bar in `src/app/[locale]/Layout.module.css` (`.childrenContainer`). A page inside that container does not add nav clearance again.
 
 Do not put `5rem`, `var(--app-banner-height)`, or `env(safe-area-inset-top)` on a page wrapper's `padding-top`. The bottom bar is already `var(--mobile-nav-bottom-height)` on `.childrenContainer`.
 

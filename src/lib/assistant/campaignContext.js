@@ -49,8 +49,8 @@ export function formatCampaignContext(campaign) {
   const packageLines = (campaign.packages || []).map((pkg) => {
     const nameEn = tCampaign(pkg.name, "en");
     const nameAr = tCampaign(pkg.name, "ar");
-    const promo = formatCampaignPrice(pkg.promoPrice, pkg.currency, "en");
-    const original = formatCampaignPrice(pkg.originalPrice, pkg.currency, "en");
+    const promo = formatCampaignPrice(pkg.promoPrice, pkg.currency);
+    const original = formatCampaignPrice(pkg.originalPrice, pkg.currency);
     const inclusions = (pkg.inclusions || [])
       .map((item) => {
         const en = tCampaign(item, "en");
@@ -91,8 +91,7 @@ export function formatCampaignContext(campaign) {
     campaign.price?.amount != null
       ? `Price: ${formatCampaignPrice(
           campaign.price.amount,
-          campaign.price.currency || "AED",
-          "en"
+          campaign.price.currency || "AED"
         )}`
       : "";
   const limitLine = campaign.subscriberLimit

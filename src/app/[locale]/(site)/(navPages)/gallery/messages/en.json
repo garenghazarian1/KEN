@@ -1,0 +1,38 @@
+{
+  "GalleryPage": {
+    "meta": {
+      "title": "Gallery | {brand} Abu Dhabi",
+      "description": "Browse {brand}'s gallery featuring our latest looks and Instagram highlights in Abu Dhabi.",
+      "ogDescription": "See recent work from {brand} including hair, nails, and beauty transformations.",
+      "twitterDescription": "See recent work from {brand} including hair, nails, and beauty transformations."
+    }
+  },
+  "Gallery": {
+    "titleLine1": "Our",
+    "titleLine2": "Gallery",
+    "subtitle": "Discover our latest beauty transformations and stunning work",
+    "filter": "Filter by category",
+    "photos": "Gallery photos",
+    "close": "Close gallery",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "counter": "{n} / {total}",
+    "categories": {
+      "all": "All",
+      "hair": "Hair",
+      "makeup": "Makeup",
+      "nails": "Nails",
+      "barber": "Barber",
+      "facial": "Facial"
+    },
+    "images": {
+      "hairStyling": "Hair Styling Excellence",
+      "makeup": "Makeup Artistry",
+      "color": "Color Transformation",
+      "nailArt": "Nail Art Design",
+      "mensGrooming": "Men's Grooming",
+      "facial": "Facial Treatment",
+      "makeover": "Complete Makeover"
+    }
+  }
+}

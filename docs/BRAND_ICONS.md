@@ -1,3 +1,5 @@
+Last updated: 2 December 2026
+
 Last verified against code: 1 Nov 2026 (HEAD 8634780, working tree)
 
 # Brand logo & favicon maintenance
@@ -104,7 +106,7 @@ and a fresh Add to Home Screen / PWA install.
 | Location | Role |
 | --- | --- |
 | `src/config/constants.js` | `BRAND_LOGO_SRC`, revision constants, `METADATA_FAVICON_ICONS` |
-| `src/app/layout.jsx` | `<head>` favicon + manifest links |
+| `src/app/[locale]/layout.jsx` | `<head>` favicon + manifest links |
 | `public/favicon-for-app/site-v3.webmanifest` | PWA install icons |
 | `scripts/generate-brand-icons.py` | Icon generation from master JPG |
 

@@ -1,9 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageThirteen.modern.module.css";
 
 export default function PageThirteen() {
+  const t = useTranslations("PageThirteen");
   return (
     <section className={styles.container}>
       <motion.div
@@ -15,9 +17,9 @@ export default function PageThirteen() {
       >
         <Image
           src="/portfolio/vision.webp"
-          alt="Our Vision"
+          alt={t("imageAlt")}
           width={300}
-          height={400}
+          height={300}
           className={styles.image}
         />
       </motion.div>
@@ -31,12 +33,7 @@ export default function PageThirteen() {
       >
         <div className={styles.textCard}>
           <p className={styles.paragraph}>
-            To reign supreme in the UAE&apos;s luxury hair and beauty scene,
-            redefining the art of pampering and self-care. We aspire to craft
-            transformative experiences that celebrate your unique beauty, boost
-            your confidence, and pursue aesthetic perfection with relentless
-            passion. At Ken Salon, every visit is a voyage into unmatched
-            excellence, where your individuality becomes our masterpiece.
+            {t("paragraph")}
           </p>
         </div>
       </motion.div>
@@ -50,8 +47,8 @@ export default function PageThirteen() {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <span className={styles.number}>05</span>
-        <span className={styles.titleTop}>Our</span>
-        <span className={styles.titleBottom}>Vision</span>
+        <span className={styles.titleTop}>{t("titleTop")}</span>
+        <span className={styles.titleBottom}>{t("titleBottom")}</span>
       </motion.div>
     </section>
   );

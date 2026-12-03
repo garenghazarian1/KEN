@@ -856,3 +856,10 @@
     background-image: none;
   }
 }
+
+/* Smallest phones: thinner side padding so "Services" fits (same as MobileNavTop). */
+@media (max-width: 359px) {
+  .topbarTrigger {
+    padding-inline: var(--spacing-1);
+  }
+}

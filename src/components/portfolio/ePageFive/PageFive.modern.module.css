@@ -28,12 +28,8 @@
   pointer-events: none;
 }
 
-.section:nth-child(even) {
-  direction: rtl;
-}
-
-.section:nth-child(even) > * {
-  direction: ltr;
+.section:nth-child(even) > .imagePane {
+  order: 2;
 }
 
 /* Image Side */
@@ -143,8 +139,8 @@
     gap: 2rem;
   }
 
-  .section:nth-child(even) {
-    direction: ltr;
+  .section:nth-child(even) > .imagePane {
+    order: 0;
   }
 
   .section::before {

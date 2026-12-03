@@ -1,9 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageTwentySeven.modern.module.css";
 
 export default function PageTwentySeven() {
+  const t = useTranslations("PageTwentySeven");
   return (
     <section className={styles.container}>
       <motion.div
@@ -13,13 +15,9 @@ export default function PageTwentySeven() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <h2 className={styles.header}>Press</h2>
+        <h2 className={styles.header}>{t("title")}</h2>
         <p className={styles.text}>
-          Discover how Ken has reshaped the landscape of hair fashion and
-          trends. Explore the groundbreaking approaches and visionary insights
-          that have propelled Ken to the forefront of the beauty industry.
-          Witness the impact of Ken&apos;s creative vision on the world of
-          hairstyling.
+          {t("text")}
         </p>
       </motion.div>
 
@@ -33,7 +31,7 @@ export default function PageTwentySeven() {
         <div className={styles.imageWrapper}>
           <Image
             src="/portfolio/press.jpg"
-            alt="Ken Salon press coverage and media features"
+            alt={t("imageAlt")}
             width={1200}
             height={800}
             className={styles.pressImage}
@@ -43,7 +41,7 @@ export default function PageTwentySeven() {
             <svg className={styles.badgeIcon} viewBox="0 0 24 24">
               <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
             </svg>
-            <span className={styles.badgeText}>Featured</span>
+            <span className={styles.badgeText}>{t("badge")}</span>
           </div>
         </div>
       </motion.div>

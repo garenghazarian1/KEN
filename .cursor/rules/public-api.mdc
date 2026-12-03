@@ -1,6 +1,6 @@
 ---
 description: How this consumer app reads data from the Garen admin system (public read-only API + Cloudinary media). Apply when touching the service catalog, careers, jobs, or any data that originates in the admin system.
-globs: src/lib/business/**,src/components/serviceMenu/**,src/app/(navPages)/services/**,src/lib/assistant/catalogContext.js,src/utils/cloudinary.js
+globs: src/lib/business/**,src/components/serviceMenu/**,src/app/[locale]/(site)/(navPages)/services/**,src/lib/assistant/catalogContext.js,src/utils/cloudinary.js
 alwaysApply: false
 ---
 

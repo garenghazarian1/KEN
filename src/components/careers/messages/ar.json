@@ -1,0 +1,113 @@
+{
+  "Careers": {
+    "board": {
+      "titleLine1": "الوظائف",
+      "titleLine2": "انضم إلى فريق الصالون",
+      "subtitle": "وظائف شاغرة في أبوظبي.",
+      "empty": "لا توجد وظائف شاغرة حالياً. يرجى المراجعة لاحقاً.",
+      "loadError": "تعذّر تحميل الوظائف. حاول مرة أخرى لاحقاً.",
+      "closed": "مغلقة",
+      "viewRole": "عرض الوظيفة"
+    },
+    "job": {
+      "allRoles": "جميع الوظائف",
+      "closedNote": "التقديم على هذه الوظيفة مغلق.",
+      "loadError": "تعذّر تحميل الوظيفة. حاول مرة أخرى لاحقاً.",
+      "openRole": "وظيفة شاغرة",
+      "metaFallback": "قدّم على وظيفة {title} في {brand}.",
+      "thisRole": "هذه الوظيفة"
+    },
+    "facts": {
+      "employment": "نوع التوظيف",
+      "work": "نمط العمل",
+      "salary": "الراتب",
+      "closedOn": "أُغلق التقديم في",
+      "appliesUntil": "التقديم متاح حتى"
+    },
+    "sections": {
+      "about": "عن الوظيفة",
+      "responsibilities": "المسؤوليات",
+      "requirements": "المتطلبات",
+      "benefits": "المزايا",
+      "schedule": "الجدول / ساعات العمل"
+    },
+    "employment": {
+      "full_time": "دوام كامل",
+      "part_time": "دوام جزئي",
+      "contract": "عقد",
+      "temporary": "مؤقت",
+      "internship": "تدريب",
+      "freelance": "عمل حر"
+    },
+    "workModel": {
+      "onsite": "في مقر العمل",
+      "remote": "عن بُعد",
+      "hybrid": "هجين"
+    },
+    "fields": {
+      "address": "العنوان",
+      "firstName": "الاسم الأول",
+      "lastName": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف / الجوال",
+      "addressCountry": "الدولة",
+      "addressCity": "المدينة",
+      "addressArea": "المنطقة / الحي",
+      "addressStreet": "الشارع",
+      "addressBuilding": "المبنى",
+      "addressVilla": "الفيلا / الوحدة",
+      "addressZip": "الرمز البريدي",
+      "linkedIn": "LinkedIn",
+      "website": "الموقع الإلكتروني / معرض الأعمال",
+      "github": "GitHub",
+      "twitter": "X (تويتر)",
+      "otherSocial": "رابط تواصل اجتماعي آخر",
+      "yearsExperience": "سنوات الخبرة",
+      "currentTitle": "المسمى الوظيفي الحالي",
+      "salaryExpectation": "الراتب المتوقع",
+      "noticePeriod": "فترة الإشعار",
+      "relocation": "الانتقال",
+      "workAuthorization": "تصريح العمل",
+      "availability": "تاريخ التوفر / البدء",
+      "coverLetter": "خطاب التقديم"
+    },
+    "form": {
+      "apply": "قدّم الآن",
+      "yes": "نعم",
+      "no": "لا",
+      "resume": "السيرة الذاتية (PDF)",
+      "optional": " (اختياري)",
+      "pdfHint": "ملفات PDF فقط، بحد أقصى {size} للملف.",
+      "extraPdf": "ملف PDF إضافي (اختياري)",
+      "confirm": "أؤكد أن المعلومات التي أقدمها صحيحة.",
+      "privacyBefore": "لقد قرأت",
+      "privacyLink": "إشعار الخصوصية",
+      "privacyAfter": "الخاص بعملية التقديم هذه.",
+      "submitting": "جارٍ الإرسال…",
+      "submit": "إرسال الطلب",
+      "thanksTitle": "شكراً لك — استلمنا طلبك.",
+      "thanksText": "سنتواصل معك إذا كان ملفك مناسباً للوظيفة."
+    },
+    "errors": {
+      "resumeRequired": "السيرة الذاتية (PDF) مطلوبة.",
+      "tooLarge": "الملف كبير جداً. الحد الأقصى {size}.",
+      "notPdf": "يرجى اختيار ملف PDF (بحد أقصى {size}).",
+      "consent": "يجب تأكيد بيان الموافقة قبل الإرسال.",
+      "checkForm": "راجع النموذج وحاول مرة أخرى.",
+      "submitFailed": "تعذّر إرسال طلبك. راجع النموذج وحاول مرة أخرى.",
+      "required": "{field} مطلوب.",
+      "thisQuestion": "هذا السؤال",
+      "checkField": "راجع هذا الحقل وحاول مرة أخرى."
+    }
+  },
+  "CareersPage": {
+    "meta": {
+      "title": "الوظائف",
+      "description": "وظائف شاغرة في {brand} في أبوظبي. اطّلع على الوظيفة وقدّم طلبك.",
+      "ogTitle": "الوظائف | {brand}",
+      "ogDescription": "وظائف شاغرة في {brand} في أبوظبي."
+    },
+    "jobTitle": "{title} | الوظائف",
+    "jobOgTitle": "{title} | {brand}"
+  }
+}

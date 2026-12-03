@@ -1,0 +1,28 @@
+{
+  "PressLink": {
+    "opening": "Opening…"
+  },
+  "MobileNavTop": {
+    "primaryActions": "Primary actions",
+    "home": "Ken Beauty Salon home",
+    "services": "Services",
+    "drinks": "Drinks",
+    "drinksMenu": "Drinks menu",
+    "jobs": "Jobs",
+    "book": "Book"
+  },
+  "MobileNavBottom": {
+    "mainNavigation": "Main navigation",
+    "about": "About us",
+    "contact": "Contact",
+    "gallery": "Gallery",
+    "card": "Card",
+    "callUs": "Call us",
+    "lead": "Choose a branch. Numbers open your phone; WhatsApp opens a chat.",
+    "landline": "Landline",
+    "mobile": "Mobile",
+    "whatsappBranch": "WhatsApp {branch}",
+    "whatsappMessage": "Hello KEN Beauty Center ({branch}), I would like to book a service.",
+    "visitContact": "Visit contact page"
+  }
+}

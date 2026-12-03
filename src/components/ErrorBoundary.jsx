@@ -1,8 +1,40 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import styles from "./ErrorBoundary.module.css";
+
+function ErrorFallback({ error, errorInfo, onReset }) {
+  const t = useTranslations("ErrorBoundary");
+  return (
+    <div className={styles.container}>
+      <div className={styles.content}>
+        <h1 className={styles.title}>{t("title")}</h1>
+        <p className={styles.message}>{t("message")}</p>
+
+        {process.env.NODE_ENV === "development" && error && (
+          <details className={styles.details}>
+            <summary className={styles.summary}>{t("details")}</summary>
+            <pre className={styles.errorText}>
+              {error.toString()}
+              {errorInfo?.componentStack}
+            </pre>
+          </details>
+        )}
+
+        <div className={styles.actions}>
+          <button onClick={onReset} className={styles.button}>
+            {t("retry")}
+          </button>
+          <Link href="/" className={styles.link}>
+            {t("home")}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -36,38 +68,12 @@ class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
-      // Fallback UI
       return (
-        <div className={styles.container}>
-          <div className={styles.content}>
-            <h1 className={styles.title}>Something went wrong</h1>
-            <p className={styles.message}>
-              We apologize for the inconvenience. An unexpected error has
-              occurred.
-            </p>
-
-            {process.env.NODE_ENV === "development" && this.state.error && (
-              <details className={styles.details}>
-                <summary className={styles.summary}>
-                  Error Details (Development Only)
-                </summary>
-                <pre className={styles.errorText}>
-                  {this.state.error.toString()}
-                  {this.state.errorInfo?.componentStack}
-                </pre>
-              </details>
-            )}
-
-            <div className={styles.actions}>
-              <button onClick={this.handleReset} className={styles.button}>
-                Try Again
-              </button>
-              <Link href="/" className={styles.link}>
-                Go to Home
-              </Link>
-            </div>
-          </div>
-        </div>
+        <ErrorFallback
+          error={this.state.error}
+          errorInfo={this.state.errorInfo}
+          onReset={this.handleReset}
+        />
       );
     }
 

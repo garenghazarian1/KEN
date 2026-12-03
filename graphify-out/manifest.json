@@ -5,13 +5,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\next.config.mjs": {
-    "mtime": 1794939601.001795,
-    "ast_hash": "b16f724a8a0a8341bba1e863f1193055",
+    "mtime": 1796245833.3270893,
+    "ast_hash": "a33b2eef295965e42842e7a41e365d78",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\package.json": {
-    "mtime": 1794922462.8188095,
-    "ast_hash": "8937c1954fe5cfa4090a6f67f89ed69c",
+    "mtime": 1796245157.2111158,
+    "ast_hash": "3bb61052b034602d25a525b81a459437",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\.vscode\\settings.json": {
@@ -44,89 +44,9 @@
     "ast_hash": "d5e4476e00f1869c2c31a58d9b121235",
     "semantic_hash": ""
   },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\layout.jsx": {
-    "mtime": 1794955704.317954,
-    "ast_hash": "5c8a84fc42a14ec66c520137f3c3774c",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\loading.jsx": {
-    "mtime": 1793605104.542055,
-    "ast_hash": "d52cded308829847a78e35231ccff10a",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\not-found.jsx": {
-    "mtime": 1726307195.5592008,
-    "ast_hash": "074f975809833a0935128c7ec607b407",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\page.jsx": {
-    "mtime": 1794951167.596447,
-    "ast_hash": "b1738a1aeef2585d470be04ffe159076",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\about\\page.jsx": {
-    "mtime": 1794951163.3281555,
-    "ast_hash": "67978d1154247fc40d549f7e05ca8248",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\contact\\page.jsx": {
-    "mtime": 1794951171.556892,
-    "ast_hash": "ac3a76aba438d06d0f878ef80daa04b8",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\drinks\\page.jsx": {
-    "mtime": 1765110745.7112255,
-    "ast_hash": "530b397c0c82214b070375cab7da7fbe",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\gallery\\Gallery.jsx": {
-    "mtime": 1790666799.2835026,
-    "ast_hash": "0d6299563e685a58cd0abed5c71177d8",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\gallery\\page.jsx": {
-    "mtime": 1765105286.0614479,
-    "ast_hash": "0ec3280d8459261fd3d1910b19036e9c",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\cookie-notice\\page.jsx": {
-    "mtime": 1793621470.2405074,
-    "ast_hash": "692e0020a99b6670b904cbbe28217433",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\deleteAccount\\page.jsx": {
-    "mtime": 1794951173.207782,
-    "ast_hash": "ddcfb578d598e170cab5da41c4d4afa8",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\imprint\\page.jsx": {
-    "mtime": 1794922549.6175866,
-    "ast_hash": "6ad8a52d38ff60fe089f09d25bca1174",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\privacy\\page.jsx": {
-    "mtime": 1794951173.4993808,
-    "ast_hash": "b183d013adad7429751319415243054b",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\terms-of-use\\page.jsx": {
-    "mtime": 1794922551.5953128,
-    "ast_hash": "259c4d1711da1f7ffce0eb7f698ec5ed",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\test-error\\page.jsx": {
-    "mtime": 1764940068.986163,
-    "ast_hash": "ab819e04173db49487d0655b75daa576",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\test-loading\\page.jsx": {
-    "mtime": 1794920056.884372,
-    "ast_hash": "8f87168b9b9636ce4b0037b3d40262d5",
-    "semantic_hash": ""
-  },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\ui\\fonts.jsx": {
-    "mtime": 1794901281.658539,
-    "ast_hash": "ba0d2a1fbf51adbef2c50f8fcd7bcd3b",
+    "mtime": 1796245755.177369,
+    "ast_hash": "160d4c2fed15daa403d0f56865d964e2",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\ClientLayout.jsx": {
@@ -135,8 +55,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\ErrorBoundary.jsx": {
-    "mtime": 1764938560.4818816,
-    "ast_hash": "a8aabbf0fde091073d244c481c83dd2a",
+    "mtime": 1796245703.9037464,
+    "ast_hash": "53c565bcc7e91ac583e8466f5e22bf73",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\InitialLoader.jsx": {
@@ -150,8 +70,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\contact\\ContactContent.jsx": {
-    "mtime": 1794920056.892436,
-    "ast_hash": "d4c7d99e4fcca193e1eb3cceca177f59",
+    "mtime": 1796247311.0740304,
+    "ast_hash": "18284515d3ea8c07d902c15df98c9f47",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\contact\\contactOldtest.jsx": {
@@ -160,8 +80,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\drinksMenu\\DrinksMenu.jsx": {
-    "mtime": 1794920056.8953698,
-    "ast_hash": "17da71eafa62a16a258b3d7c8efc2e79",
+    "mtime": 1796247311.071035,
+    "ast_hash": "b80edc46a4d891556900e5f1dbcc5cdc",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\footer\\Footer.jsx": {
@@ -170,23 +90,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\footer\\Footer.modern.jsx": {
-    "mtime": 1794932167.3896544,
-    "ast_hash": "19ee4716663f862bc39b27be15b7c82e",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\hero-old.jsx": {
-    "mtime": 1777287591.5724263,
-    "ast_hash": "ced8dc132b076aeb6dc45784f55f76bb",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\Hero.jsx": {
-    "mtime": 1793562366.6521544,
-    "ast_hash": "7022f6bf1e8cadfca77900c7dbcd100d",
+    "mtime": 1796252070.153683,
+    "ast_hash": "b10462257e3e1912b89b74d065d151b4",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\Hero.modern.jsx": {
-    "mtime": 1794926825.8052852,
-    "ast_hash": "d4216f9dfe0c9f388e38c04d35a20460",
+    "mtime": 1796246532.047959,
+    "ast_hash": "3fcca8339b9d93cba7f9ef0a832dd511",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hooks\\useScrollTrigger.js": {
@@ -200,18 +110,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\LoadingSkeleton.modern.jsx": {
-    "mtime": 1794932193.7630055,
-    "ast_hash": "62d9a054365bd3aeacecaf2fe9557f93",
+    "mtime": 1796245703.9047456,
+    "ast_hash": "322a43ce9e8afa036798ebdb56e53fd2",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\Navbar.jsx": {
     "mtime": 1770372021.4872947,
     "ast_hash": "8769ac3982eec15d9b0035fa5e560325",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\Navbar.modern.jsx": {
-    "mtime": 1794920056.9003706,
-    "ast_hash": "76a6dc18b0d60081afaa0551addebb2e",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\HamburgerButton\\HamburgerButton.jsx": {
@@ -240,18 +145,18 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\MobileNavBottom.jsx": {
-    "mtime": 1794955561.160666,
-    "ast_hash": "3668174071331222172907568a9b91fe",
+    "mtime": 1796245538.5236351,
+    "ast_hash": "d544d7d7ce73c0c05c1241f7b36e8e43",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\MobileNavTop.jsx": {
-    "mtime": 1794955560.5866857,
-    "ast_hash": "2af420fee9b292931ef5bf88515d91e7",
+    "mtime": 1796253335.0516026,
+    "ast_hash": "3bc2d808b6836232c17ff3b2b037876f",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\notFound\\NotFounded.jsx": {
-    "mtime": 1726307195.579134,
-    "ast_hash": "1b1d55d2f531d6b0b776ccd3884d869d",
+    "mtime": 1796246103.1735747,
+    "ast_hash": "9b4b981e2f44bb762e994b47c5cdfdb7",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\Portfolio.jsx": {
@@ -260,38 +165,38 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\aPageOne\\PageOne.jsx": {
-    "mtime": 1794920056.9063704,
-    "ast_hash": "4f7e14c6789a030802d0fdf65f4d22ad",
+    "mtime": 1796284271.4062996,
+    "ast_hash": "ff502ff449710d5dd51257d722d18891",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\bPageTwo\\PageTwo.jsx": {
-    "mtime": 1794920056.9073687,
-    "ast_hash": "37c3bc0015d7b1b317b2742c94fae947",
+    "mtime": 1796247200.367551,
+    "ast_hash": "90b77f6d4d2aba65233b72a1b92ca488",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\cPageThree\\PageThree.jsx": {
-    "mtime": 1794920056.9083774,
-    "ast_hash": "6ec8b9e95b4019a7a6fe6aab112793ea",
+    "mtime": 1796247200.367551,
+    "ast_hash": "fa8ad038d6108345fcc82c3da4318afb",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\dPageFour\\PageFour.jsx": {
-    "mtime": 1794920056.9094498,
-    "ast_hash": "04b524bcb84b7aca180430bb185db37a",
+    "mtime": 1796285438.2483277,
+    "ast_hash": "f44491e73d502d36bbacc4393bac5a84",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\ePageFive\\PageFive.jsx": {
-    "mtime": 1794920056.910496,
-    "ast_hash": "18843877ddbdb94f5a0cfbfa49c21130",
+    "mtime": 1796247200.3685613,
+    "ast_hash": "13ddcc006b46d77abd82a2bc6e80e51f",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\fPageSix\\PageSix.jsx": {
-    "mtime": 1794920056.910496,
-    "ast_hash": "346f04eb3afec33c2ae2b11628abd28e",
+    "mtime": 1796247200.3685613,
+    "ast_hash": "83d09e3e6c0b81e319d116af846584ba",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\gPageSeven\\PageSeven.jsx": {
-    "mtime": 1794920056.9113705,
-    "ast_hash": "1a9f2a21b60ca8b543389c1726f3a522",
+    "mtime": 1796285438.2503276,
+    "ast_hash": "422efa564b54f9c97088841028e4a8e8",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\hPageEight\\PageEight.jsx": {
@@ -300,98 +205,98 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\iPageNine\\PageNine.jsx": {
-    "mtime": 1794920056.9133694,
-    "ast_hash": "24ada5dd246becf4eb95f59562a5d06e",
+    "mtime": 1796285438.251329,
+    "ast_hash": "2ae365deae8e7a4a1efc689a0f5bfc47",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\jPageTen\\PageTen.jsx": {
-    "mtime": 1794920056.9133694,
-    "ast_hash": "abd2c969570aa7aecf938ef0de255fd1",
+    "mtime": 1796247200.3695607,
+    "ast_hash": "10700176d50652ce59b7245732964c91",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\kPageEleven\\PageEleven.jsx": {
-    "mtime": 1794920056.914369,
-    "ast_hash": "3a422495666c7a2d4beab0fe446ab220",
+    "mtime": 1796285438.252328,
+    "ast_hash": "8326ee228d731c5bc26e1aa0c052e7f0",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\lPageTwelve\\PageTwelve.jsx": {
-    "mtime": 1794920056.915448,
-    "ast_hash": "c1c8f89d3763ad9d975affee277991bc",
+    "mtime": 1796247200.3695607,
+    "ast_hash": "2749cac8d4c62f97fdc90375e73d2b2a",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\mPageThirteen\\PageThirteen.jsx": {
-    "mtime": 1794920056.9164479,
-    "ast_hash": "35333bd71722a75860d1db95f6ec3904",
+    "mtime": 1796285438.2588496,
+    "ast_hash": "489c6136bf5ec2be811b5b28961292c0",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\nPageFourteen\\PageFourteen.jsx": {
-    "mtime": 1794920056.9174454,
-    "ast_hash": "2430c14ac2e08b95e4fba779aa61109c",
+    "mtime": 1796285438.259842,
+    "ast_hash": "548172de608687a99e30ffff866dcc09",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\oPageFifteen\\PageFifteen.jsx": {
-    "mtime": 1794920056.9184458,
-    "ast_hash": "cb9d447675e51e8d1e55ac02c53f2516",
+    "mtime": 1796285438.2608497,
+    "ast_hash": "3feb9035472c2562109d00c9fbca965e",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\pPageSixteen\\PageSixteen.jsx": {
-    "mtime": 1794920056.9194555,
-    "ast_hash": "7c7268eb4d5d0cd561c4dc2a93da5454",
+    "mtime": 1796285438.2538345,
+    "ast_hash": "8918c3348cc8ebcb81d4c907c603f4fc",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\qPageSeventeen\\PageSeventeen.jsx": {
-    "mtime": 1794920056.9194555,
-    "ast_hash": "27d4a8697f0f080ca090560cffcc8f86",
+    "mtime": 1796247200.372641,
+    "ast_hash": "da426bb8fbffa60c468f4f4ee78bd3aa",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\rPageEighteen\\PageEighteen.jsx": {
-    "mtime": 1794920056.9204433,
-    "ast_hash": "481385e3ccc1bf5ed4a050283c4ec563",
+    "mtime": 1796285438.254842,
+    "ast_hash": "e2f563893bb1e621c1bbda959d64709b",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\sPageNineteen\\PageNineteen.jsx": {
-    "mtime": 1794920056.9214451,
-    "ast_hash": "d4bf63d015d1363bf6469f2e5c5ed6b9",
+    "mtime": 1796247200.372641,
+    "ast_hash": "3892a49ffcd998e5f68fba02e53f9dda",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\tPageTwenty\\PageTwenty.jsx": {
-    "mtime": 1794920056.9224446,
-    "ast_hash": "6a94d2296b2d109f4b09e884cde2c2d6",
+    "mtime": 1796285438.254842,
+    "ast_hash": "4b222e6c119a7a8ffb714050225b9d7c",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\tPageTwentyOne\\PageTwentyOne.jsx": {
-    "mtime": 1794920056.9234457,
-    "ast_hash": "cfb2a8edc156ba443805bd2f73950d2a",
+    "mtime": 1796247200.373561,
+    "ast_hash": "66d5506be0a8ea5316f5fd06a6620820",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\uPageTwentyTwo\\PageTwentyTwo.jsx": {
-    "mtime": 1794920056.924444,
-    "ast_hash": "f3a6caf68ac447b14157aaa3e7d9d3a2",
+    "mtime": 1796285438.2558446,
+    "ast_hash": "f65ebbd14dd1b34599e5c02f378ad188",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\vTwentyThree\\PageTwentyThree.jsx": {
-    "mtime": 1794920056.925448,
-    "ast_hash": "8c15d958767893c562024b54b56df42c",
+    "mtime": 1796247200.3745778,
+    "ast_hash": "4b799eb5eb4faf4f5972740df976716f",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\wPageTwentyFour\\PageTwentyFour.jsx": {
-    "mtime": 1794920056.926461,
-    "ast_hash": "6cc2fe5042fb8fabeee9bed78a631b21",
+    "mtime": 1796285438.2568853,
+    "ast_hash": "e5f91d609e953ed9eb05a93f37c639a5",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\xPageTwentyFive\\PageTwentyFive.jsx": {
-    "mtime": 1794920056.9274461,
-    "ast_hash": "3b3e86b264a25781df275c803f295f17",
+    "mtime": 1796247200.3745778,
+    "ast_hash": "b9baed90d14df382462fd9195c1b43c3",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\yPageTwentySix\\PageTwentySix.jsx": {
-    "mtime": 1794920056.9274461,
-    "ast_hash": "54bf08c647b6e6da92254c8d3241c37b",
+    "mtime": 1796285438.2578404,
+    "ast_hash": "141ea3b285fdede4d4ce817d9dcda599",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\zPageTwentySeven\\PageTwentySeven.jsx": {
-    "mtime": 1794920056.9284434,
-    "ast_hash": "08281275b736baa2c51f925f72e2b2d3",
+    "mtime": 1796247200.3755612,
+    "ast_hash": "4375f7c0e2f28c2d244a3acb5231644f",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\config\\constants.js": {
@@ -410,18 +315,18 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\CRITICAL_ISSUES_REPORT.md": {
-    "mtime": 1793745995.9341016,
-    "ast_hash": "2ac381ed7b15d9b0f63c4060a5d8239b",
+    "mtime": 1796282030.214,
+    "ast_hash": "30a6aef5cc66c7a6649db60e3a0e5b0d",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\FOLLOW_PATTERNS.md": {
-    "mtime": 1793565655.6624424,
-    "ast_hash": "b35224065ff4a63f70f6fc350d7a2d49",
+    "mtime": 1796247501.8708558,
+    "ast_hash": "916346fdc64c42684f581caebfc0c0d5",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\IMPROVEMENTS_NEEDED.md": {
-    "mtime": 1793746001.9242294,
-    "ast_hash": "09966108691a64c95f33e4715bf8528f",
+    "mtime": 1796282030.2130013,
+    "ast_hash": "534fb89ca9f239bd9c3bdea1304880a9",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\oldMD\\IMPROVEMENT_PLAN.md": {
@@ -954,14 +859,9 @@
     "ast_hash": "06958a2d4643de4b4ca2da6a49390885",
     "semantic_hash": ""
   },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\services\\page.jsx": {
-    "mtime": 1794932522.3293028,
-    "ast_hash": "f6467d6ac63e097c24484c8795973653",
-    "semantic_hash": ""
-  },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\serviceMenu\\ServiceMenu.jsx": {
-    "mtime": 1794932521.5396056,
-    "ast_hash": "023dc7c87076edd791af0de7d75d139f",
+    "mtime": 1796252655.5446637,
+    "ast_hash": "01c5f1bc1fa0752a391517151be4e83e",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\business\\serviceCatalog.js": {
@@ -1135,8 +1035,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\docs\\PUBLIC_API_INTEGRATION.md": {
-    "mtime": 1794947246.3906782,
-    "ast_hash": "3ea0f3f6eed5e653dcd0ecbe57293c14",
+    "mtime": 1796282530.1247616,
+    "ast_hash": "51342f4da20520970a93ae20fc42cc4c",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\scripts\\graphify-services-update.mjs": {
@@ -1170,8 +1070,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\docs\\BRAND_ICONS.md": {
-    "mtime": 1793565810.4289136,
-    "ast_hash": "f96132716d80bba2ed05013b104cf4e1",
+    "mtime": 1796247501.8698554,
+    "ast_hash": "f7c0a06be5d60e6b6f69aa584c2f9d0f",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\vitest.config.mjs": {
@@ -1220,13 +1120,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\AssistantWidget\\AssistantPanel.jsx": {
-    "mtime": 1794932215.4076583,
-    "ast_hash": "87179525e2292efa49499e6705c1cd1f",
+    "mtime": 1796246024.2192898,
+    "ast_hash": "2646c8bbb9d4bdcc86a8caf08e797dae",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\AssistantWidget\\AssistantWidget.jsx": {
-    "mtime": 1794953960.1161866,
-    "ast_hash": "7a5868ad714b8cf5c1e2240ff0408d8f",
+    "mtime": 1796245489.5106041,
+    "ast_hash": "0c0c76221f08a91c0e7c87592a36bf81",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\data\\assistantFaq.js": {
@@ -1235,8 +1135,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\data\\assistantUi.js": {
-    "mtime": 1791804971.3368895,
-    "ast_hash": "dc4c2d6e2504b6a245eec59e1bad11e8",
+    "mtime": 1796245478.753703,
+    "ast_hash": "33c70adf67831937756535c7d3ba06e1",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\hooks\\useAssistantRealtime.js": {
@@ -1300,8 +1200,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\docs\\ASSISTANT.md": {
-    "mtime": 1793628553.0374627,
-    "ast_hash": "2883cba64f0211eefb3be2286b8876a9",
+    "mtime": 1796247513.3527513,
+    "ast_hash": "a0e853e18fdab4e172159f4d1b82e7d6",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\public\\assistant\\ken-assistant-avatar.png": {
@@ -1360,23 +1260,18 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\api\\services\\catalog\\route.js": {
-    "mtime": 1794922525.5786572,
-    "ast_hash": "31595b04fe49bf6d682715a490a12fbd",
+    "mtime": 1796248299.1901479,
+    "ast_hash": "17ad586a90df185e077fd108d8dfbf9b",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\ServicesMegaMenu\\ServicesMegaMenu.jsx": {
-    "mtime": 1794954035.301445,
-    "ast_hash": "0e644c69eb10a1b1cfd38d1f0bdebcce",
+    "mtime": 1796282481.6997356,
+    "ast_hash": "e30375353a87b8a75df3a419f0790540",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\vercel.json": {
     "mtime": 1788513212.2843325,
     "ast_hash": "9251ab7cd5e679414a3f6a9010fd2749",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\offers\\page.jsx": {
-    "mtime": 1794951171.3727129,
-    "ast_hash": "46dc79e28abd55d432d302b11bfb8344",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\api\\cron\\assistant-cleanup\\route.js": {
@@ -1385,8 +1280,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\OffersContent.jsx": {
-    "mtime": 1790659509.241768,
-    "ast_hash": "dd1ea8a94359c7a57370ed36970d3b6b",
+    "mtime": 1796246369.5846076,
+    "ast_hash": "bfe690ccbe02782a4a23aa389c712066",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\data\\campaigns.js": {
@@ -1410,8 +1305,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\assistant\\campaignContext.js": {
-    "mtime": 1793630817.883255,
-    "ast_hash": "aa22479f0f74ed96e55e947214134401",
+    "mtime": 1796246321.1299484,
+    "ast_hash": "5da5a4851adab5bac69f7e9f62bee130",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\assistant\\campaignContext.test.js": {
@@ -1435,18 +1330,18 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\business\\campaigns.js": {
-    "mtime": 1793623788.565999,
-    "ast_hash": "17e1c8a14e68b3f6f270d2271977571b",
+    "mtime": 1796246321.1289456,
+    "ast_hash": "fe571ee9034c3da87196844b549ea80d",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\business\\campaigns.test.js": {
-    "mtime": 1793623852.0271516,
-    "ast_hash": "6c3c570052a495d26f0abcf6b0ec395d",
+    "mtime": 1796246321.1319466,
+    "ast_hash": "48e0ed963af8b48289162cf8372478c6",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\docs\\CAMPAIGNS.md": {
-    "mtime": 1794927196.8485086,
-    "ast_hash": "3325939946f7bdbe7ae51b5f7a8a641d",
+    "mtime": 1796247513.351768,
+    "ast_hash": "8dc62b108cc222fcff90945a4a5f74e2",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\playwright.config.js": {
@@ -1455,8 +1350,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\e2e\\assistant-close.spec.js": {
-    "mtime": 1790660930.77819,
-    "ast_hash": "b02f9917047de83bc6c3df342daacadf",
+    "mtime": 1796247441.9358485,
+    "ast_hash": "d7fa23c5c37a6da0a4db179260147488",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\api\\assistant\\session\\end\\route.test.js": {
@@ -1500,8 +1395,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\e2e\\services-search-dedupe.spec.js": {
-    "mtime": 1788637917.6811981,
-    "ast_hash": "9f7f6a696483c74bbebfdf068ee68393",
+    "mtime": 1796247441.941429,
+    "ast_hash": "75743537c8490dc7164b1e64aa6b7c9d",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\business\\serviceSearch.test.js": {
@@ -1510,8 +1405,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\e2e\\services-nav-accordion.spec.js": {
-    "mtime": 1794918012.8621612,
-    "ast_hash": "cb2e24691edc77871bb3960817e47982",
+    "mtime": 1796282325.931471,
+    "ast_hash": "55f6ee3ea424261f076ba562478a5d6b",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\useHideNavOnScroll.js": {
@@ -1535,8 +1430,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\e2e\\services-page.spec.js": {
-    "mtime": 1794918009.8863592,
-    "ast_hash": "048b491dc215e7b87a80e40d75063b8d",
+    "mtime": 1796252663.9567914,
+    "ast_hash": "fc18bdc9ae924301c9ea19f93e21360e",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\dropPanel\\DropPanel.jsx": {
@@ -1584,19 +1479,14 @@
     "ast_hash": "3b5d9555df714d611de26e9e7b9cb9eb",
     "semantic_hash": ""
   },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\services\\how-to-book\\page.jsx": {
-    "mtime": 1790668532.0599883,
-    "ast_hash": "1bceb4183c276a99c9d51e282bd68ca5",
-    "semantic_hash": ""
-  },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\serviceMenu\\BookingGuide.jsx": {
-    "mtime": 1790668669.4497077,
-    "ast_hash": "35bf61016b6981b9d8bd892b7a8f66ca",
+    "mtime": 1796246788.5617168,
+    "ast_hash": "637f7cc0485b43153dbadccc599fa927",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\bookingDock\\BookingDock.jsx": {
-    "mtime": 1794927684.4997435,
-    "ast_hash": "f955921c0ed4f04e93f6d224b85518b0",
+    "mtime": 1796246019.3374283,
+    "ast_hash": "cb7b041194e6bbfe72cae5d9c652c739",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\bookingDock\\bookingList.js": {
@@ -1625,8 +1515,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\docs\\LEAD_TRACKING.md": {
-    "mtime": 1794947245.7318227,
-    "ast_hash": "8fbfcec259fa58a4249e59e11c216a0c",
+    "mtime": 1796286282.9605496,
+    "ast_hash": "f79ae9bbe65b73d473d46172b6041c3c",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\leads\\visit.js": {
@@ -1640,8 +1530,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\CampaignPoster.jsx": {
-    "mtime": 1791806081.6000628,
-    "ast_hash": "e9f6b107750ab4875de9589f34cb18db",
+    "mtime": 1796246298.8154588,
+    "ast_hash": "3737d587f2a98de4089150a9df515fb3",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\public\\pink-october-ribbon.png": {
@@ -1715,18 +1605,18 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\sitemap.js": {
-    "mtime": 1794922550.8317912,
-    "ast_hash": "6581e1b6544fb031c938c586f77e8001",
+    "mtime": 1796245890.0146246,
+    "ast_hash": "9215e979c462f1839874aff277128140",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\sitemap.test.js": {
-    "mtime": 1794922704.0034797,
-    "ast_hash": "c21d00407dafdda9290445e3091e1d17",
+    "mtime": 1796245890.0146246,
+    "ast_hash": "5ad62bb2c3f421c045ff8f9083d9e744",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\CampaignFilm.jsx": {
-    "mtime": 1794955076.7946632,
-    "ast_hash": "d2fd9377aab78032145897caf2ce1fdf",
+    "mtime": 1796246298.8134584,
+    "ast_hash": "b8f9ce6a53658a140323fd7f172f73a1",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\public\\videos\\offers\\iphone-nov2026\\ken-iphone-offer-nov2026-poster.jpg": {
@@ -1749,16 +1639,6 @@
     "ast_hash": "3fa199f76bccef4cee7fa5d8ba5ddccd",
     "semantic_hash": ""
   },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\careers\\page.jsx": {
-    "mtime": 1794922535.6570444,
-    "ast_hash": "8c1b7d2b21e83211fc9ec81a69586bcd",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\(navPages)\\careers\\[slug]\\page.jsx": {
-    "mtime": 1794943365.2947655,
-    "ast_hash": "83b1ab16ab59115f846fcfa693cef696",
-    "semantic_hash": ""
-  },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\api\\careers\\[slug]\\apply\\route.js": {
     "mtime": 1794923717.7965398,
     "ast_hash": "1d336aee4bba15eba0b6f576053cea84",
@@ -1770,33 +1650,33 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\filmLoadGate.js": {
-    "mtime": 1794955055.4647272,
-    "ast_hash": "e9c99c252bdbd31e8cc92a70c0b6a923",
+    "mtime": 1796246298.8144572,
+    "ast_hash": "ab97f5fd7e3354bada85eafbe2b1c0bd",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\filmLoadGate.test.js": {
-    "mtime": 1794955058.1921508,
-    "ast_hash": "b714dae14e5f9ee9ae5028081cd348da",
+    "mtime": 1796246298.8154588,
+    "ast_hash": "b3bfdb1afeda56c17ff17c48b7929911",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\careers\\CareersBoard.jsx": {
-    "mtime": 1793880138.5416467,
-    "ast_hash": "6f347e1f11e474bc1f417c183bbf84fa",
+    "mtime": 1796247143.5725229,
+    "ast_hash": "35564456ac82c6ee7154d99e50f94ff5",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\careers\\JobApplyForm.jsx": {
-    "mtime": 1793880974.5883234,
-    "ast_hash": "e9f4f4f2cc73df3c5e47a6151cb3e9a1",
+    "mtime": 1796247143.5745246,
+    "ast_hash": "4f771598fc1f05837ad4e1f7acbbca00",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\careers\\JobPage.jsx": {
-    "mtime": 1793880139.3502386,
-    "ast_hash": "f3f05fb74c9386361533da5767736420",
+    "mtime": 1796247143.5735235,
+    "ast_hash": "77e1d7ffb3fe03ad914da4cd71a5c6c7",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\DraggableWhatsAppButton\\floatingWhatsApp.js": {
-    "mtime": 1794862184.867548,
-    "ast_hash": "ead811c4ce41f508fe6d9daa9753b5d7",
+    "mtime": 1796246532.0459487,
+    "ast_hash": "c3665125bd5bb9d13cac6fedc5d407fa",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\heroFetchGate.js": {
@@ -1805,23 +1685,23 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\HeroFrame.jsx": {
-    "mtime": 1794945049.108544,
-    "ast_hash": "75d0201abdc1a05a98c604a5a53ebcf0",
+    "mtime": 1796246532.047959,
+    "ast_hash": "2d6710516020821cd179a3903a441779",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\HeroWhatsApp.jsx": {
-    "mtime": 1794922662.1012197,
-    "ast_hash": "f15f536a7783295d59e058ef627e6e99",
+    "mtime": 1796246532.0459487,
+    "ast_hash": "d3d9be71d4dc13c147149fb117049409",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\business\\careers.js": {
-    "mtime": 1794943356.725904,
-    "ast_hash": "4de31d8f5bd7895beaac99382b0b0a1a",
+    "mtime": 1796248673.0095756,
+    "ast_hash": "a7925a854f231f10359f8e0ebc949101",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\business\\careers.test.js": {
-    "mtime": 1794943420.865507,
-    "ast_hash": "3f29c03df9defd844b23c13fdd55caac",
+    "mtime": 1796248673.0120928,
+    "ast_hash": "2fbe55dc3a2f852d92a3eea49085836a",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\public\\hero\\hero-facial-desktop.webp": {
@@ -1845,8 +1725,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\HeroPress.jsx": {
-    "mtime": 1794922659.358261,
-    "ast_hash": "9ec4e842a76dfad75e088e13e9f17dbb",
+    "mtime": 1796246532.0469584,
+    "ast_hash": "c519d59ce9f39fcb45c87b0d80546724",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\eslint.config.mjs": {
@@ -1870,8 +1750,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\heroSlides.js": {
-    "mtime": 1794901330.5917747,
-    "ast_hash": "4508b06bf1e6b013d27c1ec07c76483e",
+    "mtime": 1796246395.0909126,
+    "ast_hash": "4501b02999244cfc584f4c59e756b94d",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\home\\DeferredWhatsApp.jsx": {
@@ -1885,8 +1765,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\home\\HomeRestFallback.jsx": {
-    "mtime": 1794926830.291517,
-    "ast_hash": "70f05b65deb1c4b348388e85fa62ba37",
+    "mtime": 1796246532.048948,
+    "ast_hash": "8f66e563b1fd1bdf8b027c25a0deb3aa",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\AGENTS.md": {
@@ -1925,13 +1805,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\home\\HomeRestGate.jsx": {
-    "mtime": 1794927043.2168632,
-    "ast_hash": "823ceb56ae27c6acd01a40705ebdb1e5",
+    "mtime": 1796246219.2393367,
+    "ast_hash": "59d0046456901f9551b0200ebed8d593",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\ServicesMegaMenu\\servicesMenuOpen.js": {
-    "mtime": 1794928214.0214968,
-    "ast_hash": "b214b5c67ae496be51d1d79b615136f2",
+    "mtime": 1796253683.6035805,
+    "ast_hash": "791ea8ad2e6e20862a97a89deb735b8b",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\globals.css.test.js": {
@@ -1940,8 +1820,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\footer\\footerHeadings.test.js": {
-    "mtime": 1794932151.2987328,
-    "ast_hash": "f352e1b7e064b867377e07267bd9d789",
+    "mtime": 1796245638.600586,
+    "ast_hash": "968b895029a29fed718e300f2bde320e",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\lib\\ui\\imagePriority.js": {
@@ -1955,18 +1835,13 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\proxy.js": {
-    "mtime": 1794939647.4403083,
-    "ast_hash": "390e8929f11e6300a0d8aeab2980cf68",
-    "semantic_hash": ""
-  },
-  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\job-not-found\\page.jsx": {
-    "mtime": 1794939648.1648338,
-    "ast_hash": "7e01911a80965c679beef65710741eea",
+    "mtime": 1796245865.631017,
+    "ast_hash": "0899f7dca031a4a6309259291a4d18e2",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\PressLink.jsx": {
-    "mtime": 1794953966.1825218,
-    "ast_hash": "172707aca09f0329c3e9464f8135efb4",
+    "mtime": 1796245500.2741094,
+    "ast_hash": "4e300f8f0da6f33818c6eebd1d7b13d5",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\usePressFeedback.js": {
@@ -1975,8 +1850,8 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\usePressFeedback.test.js": {
-    "mtime": 1794955558.7371957,
-    "ast_hash": "9e6e4be1cb6f3944bf1bb576fba18a5b",
+    "mtime": 1796245942.9247043,
+    "ast_hash": "ed39f7822a204117533f760480cd4f9b",
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\seo\\JsonLd.jsx": {
@@ -1995,8 +1870,528 @@
     "semantic_hash": ""
   },
   "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\IphoneGlass\\iphoneGlass.test.js": {
-    "mtime": 1794956284.6390736,
-    "ast_hash": "d733997c457adec196697d017d70d99b",
+    "mtime": 1794990510.0935433,
+    "ast_hash": "538fce47cb711b09020c9ff3113a5fee",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\global-not-found.jsx": {
+    "mtime": 1796246103.1944523,
+    "ast_hash": "feac807200b979c9a3784d92827d64ab",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\api\\services\\catalog\\route.test.js": {
+    "mtime": 1796246837.8087947,
+    "ast_hash": "4056bc7f8ebd7b224295b323dd0a3fce",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\layout.jsx": {
+    "mtime": 1796285245.025128,
+    "ast_hash": "717ea97831fbc4032e94dd6a51de2d17",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\not-found.jsx": {
+    "mtime": 1796245833.262512,
+    "ast_hash": "4a254ffbed6442e1a129e8b2ea885488",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\loading.jsx": {
+    "mtime": 1793605104.542055,
+    "ast_hash": "d52cded308829847a78e35231ccff10a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\page.jsx": {
+    "mtime": 1796246532.048948,
+    "ast_hash": "d2747db249366081f6c3f78fab95dbb7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\about\\page.jsx": {
+    "mtime": 1796247341.3598244,
+    "ast_hash": "883c9167d3097b6fe035665fb5cf82f4",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\about\\messages\\ar.json": {
+    "mtime": 1796247341.3578236,
+    "ast_hash": "cecb6ac0095cca88f959eb1215d1eca2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\about\\messages\\en.json": {
+    "mtime": 1796247341.3578236,
+    "ast_hash": "867fd4bd7ba165c2cafed0c14f36666c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\careers\\page.jsx": {
+    "mtime": 1796247143.5745246,
+    "ast_hash": "f4c24a0fb366b6bf05147ad13a66a525",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\careers\\[slug]\\page.jsx": {
+    "mtime": 1796247143.575525,
+    "ast_hash": "d793420e061db256a80779eca2bb4b9e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\contact\\page.jsx": {
+    "mtime": 1796247311.0720332,
+    "ast_hash": "5b31beb293308e6d1a52c52b465d2148",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\contact\\messages\\ar.json": {
+    "mtime": 1796247251.6166477,
+    "ast_hash": "fdd33e27201973b2f0a670efde5de597",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\contact\\messages\\en.json": {
+    "mtime": 1796247251.12421,
+    "ast_hash": "bd3ff4180ee9c614a0dd4d6e56357990",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\drinks\\page.jsx": {
+    "mtime": 1796247311.0700223,
+    "ast_hash": "b9a31d83cce024ad8e1b261a4059e6a9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\drinks\\messages\\ar.json": {
+    "mtime": 1796247250.6779587,
+    "ast_hash": "e3b341c8bf8dba0b8665e2b4fcfaf82f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\drinks\\messages\\en.json": {
+    "mtime": 1796247250.2512295,
+    "ast_hash": "5d883bca70d60aa215c42d6bffa6c5dd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\gallery\\Gallery.jsx": {
+    "mtime": 1796247426.6700022,
+    "ast_hash": "9e6971ceddb8bf1ad26fdad4880f58f2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\gallery\\page.jsx": {
+    "mtime": 1796247311.0680213,
+    "ast_hash": "79a06971e3278d39eebef986df791f6d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\gallery\\messages\\ar.json": {
+    "mtime": 1796247237.0150316,
+    "ast_hash": "fc86398eb15b336b8ac4c5068d37e180",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\gallery\\messages\\en.json": {
+    "mtime": 1796247236.6815243,
+    "ast_hash": "ad46b503e890fecdd68a87f026e471d2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\offers\\page.jsx": {
+    "mtime": 1796246369.5856218,
+    "ast_hash": "5fc11bc15d6790650bc1401918af9057",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\offers\\messages\\ar.json": {
+    "mtime": 1796246369.7035143,
+    "ast_hash": "6b7a07af75945ff4ab0061d0decef2a7",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\offers\\messages\\en.json": {
+    "mtime": 1796246369.6589756,
+    "ast_hash": "37615ddea216ac0e65daf850140257cc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\services\\page.jsx": {
+    "mtime": 1796246788.5607204,
+    "ast_hash": "1b7e9e4596230fb0d573351baa562716",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\services\\how-to-book\\page.jsx": {
+    "mtime": 1796246788.5607204,
+    "ast_hash": "7443eaff6e4acc091749a8f7a00ff919",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\services\\messages\\ar.json": {
+    "mtime": 1796246660.7772596,
+    "ast_hash": "cb53e1c187b36897aded0e2196bbb78c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\(navPages)\\services\\messages\\en.json": {
+    "mtime": 1796246660.744971,
+    "ast_hash": "f685f9725eaf8cac865fe4330ec4c9b9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\cookie-notice\\page.jsx": {
+    "mtime": 1796247427.284906,
+    "ast_hash": "26785dbb1e30d50b198a0b64f60bb023",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\cookie-notice\\messages\\ar.json": {
+    "mtime": 1796247416.1962652,
+    "ast_hash": "1a61aaefc7aadd83f70a0d764ab23b8f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\cookie-notice\\messages\\en.json": {
+    "mtime": 1796247415.7587955,
+    "ast_hash": "b62a981e1397280bf61731816e2079ed",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\deleteAccount\\page.jsx": {
+    "mtime": 1796247447.0620885,
+    "ast_hash": "8f2ae47272a81fc7c174fe210b051655",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\deleteAccount\\messages\\ar.json": {
+    "mtime": 1796247438.7162719,
+    "ast_hash": "8e5da3854fc098710b63829e8348443c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\deleteAccount\\messages\\en.json": {
+    "mtime": 1796247438.1926615,
+    "ast_hash": "a034519aaed2ef1c3d1788aa73d8cd82",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\imprint\\page.jsx": {
+    "mtime": 1796247355.527212,
+    "ast_hash": "e756c4005f7366f0f6d6a5467f1dc51c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\imprint\\messages\\ar.json": {
+    "mtime": 1796247335.2128358,
+    "ast_hash": "de41d92f088cb17934bd9ce06c98c03c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\imprint\\messages\\en.json": {
+    "mtime": 1796247334.7865076,
+    "ast_hash": "f7fea9a80b4e0c14e0a943e18f160239",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\job-not-found\\page.jsx": {
+    "mtime": 1794939648.1648338,
+    "ast_hash": "7e01911a80965c679beef65710741eea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\messages\\ar.json": {
+    "mtime": 1796246482.1656144,
+    "ast_hash": "65ff5db44d29291bc2b2d76aaa9f5a9e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\messages\\en.json": {
+    "mtime": 1796246482.1626148,
+    "ast_hash": "8a057b77463bde401a44c61694b56957",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\privacy\\page.jsx": {
+    "mtime": 1796247283.2082784,
+    "ast_hash": "6712a19c29d9a4481922d042f4160f62",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\privacy\\messages\\ar.json": {
+    "mtime": 1796247267.4250593,
+    "ast_hash": "ef0c8e31ed32c292a93d83f1cf75b316",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\privacy\\messages\\en.json": {
+    "mtime": 1796247267.033051,
+    "ast_hash": "a0ac809a770804f7e3ea2d6a94fbe125",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\terms-of-use\\page.jsx": {
+    "mtime": 1796247388.2674062,
+    "ast_hash": "9b6959c62b506e351d3daf38cc6b5147",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\terms-of-use\\messages\\ar.json": {
+    "mtime": 1796247377.7858682,
+    "ast_hash": "778f7ba777b8bd6e1d8b80491e485203",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\terms-of-use\\messages\\en.json": {
+    "mtime": 1796247377.2153902,
+    "ast_hash": "419938d8af237e5dc9babe9841952f67",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-error\\page.jsx": {
+    "mtime": 1796247491.6785088,
+    "ast_hash": "44f153745e0adeb507728c627e898099",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-error\\TestErrorClient.jsx": {
+    "mtime": 1796247491.1246505,
+    "ast_hash": "b8e2eaf600e37e4a767393a677b0a96f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-error\\messages\\ar.json": {
+    "mtime": 1796247490.6712625,
+    "ast_hash": "425df671c63ff5922a52f25841e5c0d3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-error\\messages\\en.json": {
+    "mtime": 1796247490.2021115,
+    "ast_hash": "3f72b3985a2a8a2a1187909f80df32a0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-loading\\page.jsx": {
+    "mtime": 1796247465.7186816,
+    "ast_hash": "6f6bba7fab9171e2c4c38d0a7bb270a5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-loading\\TestLoadingClient.jsx": {
+    "mtime": 1796247465.276179,
+    "ast_hash": "2eb7eda1def60ecffcfd3f640e66f991",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-loading\\messages\\ar.json": {
+    "mtime": 1796247466.6402142,
+    "ast_hash": "dd4160ad96e08b15b8d185e9339ddf45",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\(site)\\test-loading\\messages\\en.json": {
+    "mtime": 1796247466.1875696,
+    "ast_hash": "723e1dfba053a02d4c28f482b019ff90",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\messages\\ar.json": {
+    "mtime": 1796245784.7506866,
+    "ast_hash": "9be7e80a8df699519c491a9ce9e02cf3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\messages\\en.json": {
+    "mtime": 1796245784.7181625,
+    "ast_hash": "3da64d8c004f66c88a3629dd7efa134b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\app\\[locale]\\[...rest]\\page.jsx": {
+    "mtime": 1796284708.158527,
+    "ast_hash": "6c794a2bccd4e50c4cd89679546625ea",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\AssistantWidget\\messages\\ar.json": {
+    "mtime": 1796245507.28769,
+    "ast_hash": "82b432b8bf5b74171ead9e79c163841d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\AssistantWidget\\messages\\en.json": {
+    "mtime": 1796245507.235464,
+    "ast_hash": "72eb6387c07deb85339770d9f8862044",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\bookingDock\\bookingMessage.js": {
+    "mtime": 1796245682.2239144,
+    "ast_hash": "8aa4b4fd4ed4c1ea389094b5f3d07e0d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\bookingDock\\messages\\ar.json": {
+    "mtime": 1796245665.0659788,
+    "ast_hash": "ab06bab689a82d970a1c3a687b1ffb01",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\bookingDock\\messages\\en.json": {
+    "mtime": 1796245665.0358593,
+    "ast_hash": "435288ae66d2920ccaa89cbecec88993",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\messages\\ar.json": {
+    "mtime": 1796246339.1000009,
+    "ast_hash": "c5ca05838b724c8d91c4c489c2cfd110",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\campaign\\messages\\en.json": {
+    "mtime": 1796246330.9307714,
+    "ast_hash": "babd7c07717303094b6918875ddde665",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\careers\\messages\\ar.json": {
+    "mtime": 1796247017.7537496,
+    "ast_hash": "085b14235df4f23a08742718dd655e9c",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\careers\\messages\\en.json": {
+    "mtime": 1796247017.224307,
+    "ast_hash": "f6ab465d802e5bb3a6901d5de453a6e9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\contact\\messages\\ar.json": {
+    "mtime": 1796247197.8618534,
+    "ast_hash": "65fff5e820b29232ce41162564b07ae5",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\contact\\messages\\en.json": {
+    "mtime": 1796247197.552267,
+    "ast_hash": "0e0ea33f900eee0a2666ca143eec7882",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\drinksMenu\\messages\\ar.json": {
+    "mtime": 1796247237.748079,
+    "ast_hash": "253174307ec4f6cc79600b865871b837",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\drinksMenu\\messages\\en.json": {
+    "mtime": 1796247237.3998637,
+    "ast_hash": "ebaa5f65b077a52ef91d54a27543b506",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\footer\\messages\\ar.json": {
+    "mtime": 1796245576.6096923,
+    "ast_hash": "873edf1abf68d3e03b009e288962da3f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\footer\\messages\\en.json": {
+    "mtime": 1796245576.5836935,
+    "ast_hash": "1ec44e0f9f7657229e2300284d9c677a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\messages\\ar.json": {
+    "mtime": 1796246482.1636145,
+    "ast_hash": "2e70304bd27f9b96dd2d07d1b34c0926",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\hero\\messages\\en.json": {
+    "mtime": 1796246482.1616042,
+    "ast_hash": "3ee7e3aed9d3b7c86ba4bc34c356524a",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\languageSwitch\\LanguageSwitch.jsx": {
+    "mtime": 1796283222.3067703,
+    "ast_hash": "2dd69cc27838bc939dd0afb95099a7c0",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\languageSwitch\\messages\\ar.json": {
+    "mtime": 1796252181.722771,
+    "ast_hash": "12cda2e6a590fbe21db433c119aa06bd",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\languageSwitch\\messages\\en.json": {
+    "mtime": 1796251255.1668499,
+    "ast_hash": "7a3da1563ab7fe3610490aac0f3de4e2",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\messages\\ar.json": {
+    "mtime": 1796245714.2928042,
+    "ast_hash": "a426454707afd9d84540cd0c8a537bfb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\messages\\en.json": {
+    "mtime": 1796245714.290804,
+    "ast_hash": "427674e53e22f97bb18e39194d1b3962",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\ServicesMegaMenu\\messages\\ar.json": {
+    "mtime": 1796253121.6528218,
+    "ast_hash": "236a3c2cc6bd8e90a05c61d195d947b9",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\ServicesMegaMenu\\messages\\en.json": {
+    "mtime": 1796253121.6518338,
+    "ast_hash": "085a1af0e5222ce34fabaf308ffbf64f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\messages\\ar.json": {
+    "mtime": 1796245714.2938044,
+    "ast_hash": "03b4561169c98bad7ea2a83518e128cf",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\messages\\en.json": {
+    "mtime": 1796245714.2918026,
+    "ast_hash": "ff6ad6c065a0e4d64fcc57d4e5a82082",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\navChosenWash.test.js": {
+    "mtime": 1794990531.305723,
+    "ast_hash": "ee1e21d9c2bb2fee509e062b1f5babc3",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\messages\\ar.json": {
+    "mtime": 1796248673.005587,
+    "ast_hash": "18a5ef229fa3d8d6b312abe699a7c9bc",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\mobileNav\\messages\\en.json": {
+    "mtime": 1796245517.4387233,
+    "ast_hash": "c57179b54e4d75b9fd3629bbf6326aeb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\notFound\\NotFoundView.jsx": {
+    "mtime": 1796246103.1525512,
+    "ast_hash": "39d4ea0be707d4f77811218fc3d4955d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\notFound\\messages\\ar.json": {
+    "mtime": 1796245722.6567905,
+    "ast_hash": "035de3864d8b5e2fc73b0d3660b55f60",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\notFound\\messages\\en.json": {
+    "mtime": 1796245722.655773,
+    "ast_hash": "ba8ad8cf17ab49169a975e500e377511",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\messages\\ar.json": {
+    "mtime": 1796247280.0439954,
+    "ast_hash": "199b513c90f3a072c5289606e5836521",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\portfolio\\messages\\en.json": {
+    "mtime": 1796247280.043047,
+    "ast_hash": "80aa9cf81d8071c640c0b5a1b179f29f",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\serviceMenu\\messages\\ar.json": {
+    "mtime": 1796246660.7099721,
+    "ast_hash": "94684bbfd0a405f34de69573830c230b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\serviceMenu\\messages\\en.json": {
+    "mtime": 1796246660.6764524,
+    "ast_hash": "2c23dc9d5b271c3bf35a20a1bf906689",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\ClientMessages.jsx": {
+    "mtime": 1796245784.8172157,
+    "ast_hash": "66c83eb0a8dd401cc0febe2634e41f7d",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\messages.js": {
+    "mtime": 1796247530.1550255,
+    "ast_hash": "2efa6f22a3b0d2d98c0c292abdbe9e1e",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\messages.test.js": {
+    "mtime": 1796245933.9315455,
+    "ast_hash": "16e91bdf6cde594a65c40754e15ab1cb",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\metadata.js": {
+    "mtime": 1796246788.5587165,
+    "ast_hash": "ff9fa46331b7cc805046450d4b7d8604",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\navigation.js": {
+    "mtime": 1796245324.997338,
+    "ast_hash": "90da9884c16e0ed01bb0e0ca4c757362",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\request.js": {
+    "mtime": 1796246103.2177238,
+    "ast_hash": "db6b7022a87191501c0cec7e41ae1e5b",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\routing.js": {
+    "mtime": 1796245324.9684982,
+    "ast_hash": "90c6178e1b41c680c62936d5bd58e133",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\i18n\\routing.test.js": {
+    "mtime": 1796245908.3529332,
+    "ast_hash": "fd2958c2767f1ef0e6ad1d650d4adaff",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\docs\\I18N.md": {
+    "mtime": 1796251518.247743,
+    "ast_hash": "5942690b2c408d585fa89014604deb53",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\src\\components\\loading\\navbar\\ServicesMegaMenu\\servicesMenuOpen.test.js": {
+    "mtime": 1796253679.8438551,
+    "ast_hash": "965106414204083c718f0a6daa14a668",
+    "semantic_hash": ""
+  },
+  "C:\\Users\\garen\\Desktop\\01-WEB-DEV\\KenLight02\\ken\\public\\tracking-stubs.js": {
+    "mtime": 1796285237.7393675,
+    "ast_hash": "b611e450495d99de38a352ca0bd8c217",
     "semantic_hash": ""
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "@/app/mainPage.module.css";
+import styles from "@/app/[locale]/(site)/mainPage.module.css";
 
 export default function HomeRestGate({ campaign }) {
   const [HomeRest, setHomeRest] = useState(null);

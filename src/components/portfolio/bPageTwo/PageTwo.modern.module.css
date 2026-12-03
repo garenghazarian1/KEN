@@ -41,7 +41,7 @@
 .titleAccent {
   font-style: italic;
   border-bottom: 2px solid var(--color-secondary);
-  margin-left: 0.5rem;
+  margin-inline-start: 0.5rem;
   color: var(--color-secondary);
 }
 

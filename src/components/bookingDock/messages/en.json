@@ -1,0 +1,16 @@
+{
+  "BookingDock": {
+    "title": "Your booking",
+    "close": "Close",
+    "lead": "We send these names on WhatsApp. The salon replies with the time.",
+    "chosenServices": "Chosen services",
+    "remove": "Remove {service} from booking",
+    "continueAdding": "Continue adding",
+    "bookAtAria": "Book at {branch} on WhatsApp",
+    "bookAt": "Book at {branch}",
+    "count": "{count, plural, one {{n} service} other {{n} services}}",
+    "bar": "Your booking · {count}",
+    "messageGreeting": "Hello KEN Beauty Center ({branch})",
+    "messageIntro": "I would like to book:"
+  }
+}

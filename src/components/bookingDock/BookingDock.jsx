@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { ShoppingBag, X } from "lucide-react";
 import { WHATSAPP_CONTACTS } from "@/config/constants";
 import { buildWhatsAppUrl } from "@/lib/adsAttribution";
@@ -9,7 +10,7 @@ import { branchFromDigits } from "@/lib/leads/leadRecord";
 import { recordOutbound } from "@/lib/leads/trackLead";
 import { useHideNavOnScroll } from "@/components/mobileNav/useHideNavOnScroll";
 import FitName from "@/components/fitName/FitName";
-import { bookingMessage } from "@/components/serviceMenu/BookingGuide";
+import { bookingMessage } from "./bookingMessage";
 import {
   BOOKING_OPEN_EVENT,
   useBookingServices,
@@ -27,6 +28,7 @@ const FOCUSABLE_SELECTOR = [
 ].join(",");
 
 export default function BookingDock({ startOpen = false }) {
+  const t = useTranslations("BookingDock");
   const pathname = usePathname();
   const services = useBookingServices();
   const navHidden = useHideNavOnScroll();
@@ -36,7 +38,10 @@ export default function BookingDock({ startOpen = false }) {
   const returnFocusRef = useRef(null);
   const wasOpen = useRef(false);
   const activeOpen = open && services.length > 0;
-  const countLabel = `${services.length} ${services.length === 1 ? "service" : "services"}`;
+  const countLabel = t("count", {
+    count: services.length,
+    n: String(services.length),
+  });
 
   const pathRef = useRef(pathname);
 
@@ -89,11 +94,11 @@ export default function BookingDock({ startOpen = false }) {
           contact.number,
           buildWhatsAppUrl({
             number: contact.number,
-            message: bookingMessage(contact.shortLabel, services),
+            message: bookingMessage(contact.shortLabel, services, t),
           }),
         ]),
       ),
-    [services],
+    [services, t],
   );
 
   useEffect(() => {
@@ -173,7 +178,7 @@ export default function BookingDock({ startOpen = false }) {
   const currentWhatsAppUrl = (contact) =>
     buildWhatsAppUrl({
       number: contact.number,
-      message: bookingMessage(contact.shortLabel, services),
+      message: bookingMessage(contact.shortLabel, services, t),
     });
 
   return (
@@ -193,21 +198,21 @@ export default function BookingDock({ startOpen = false }) {
         <div className={styles.bookingSheetPanel}>
           <div className={styles.bookingHead}>
             <h2 id="booking-sheet-title" className={styles.bookingTitle}>
-              Your booking
+              {t("title")}
             </h2>
             <button
               type="button"
               className={styles.closeSheet}
-              aria-label="Close"
+              aria-label={t("close")}
               onClick={closeSheet}
             >
               <X size={18} aria-hidden />
             </button>
           </div>
           <p id="booking-sheet-lead" className={styles.bookingLead}>
-            We send these names on WhatsApp. The salon replies with the time.
+            {t("lead")}
           </p>
-          <ul className={styles.bookList} aria-label="Chosen services">
+          <ul className={styles.bookList} aria-label={t("chosenServices")}>
             {services.map((service) => (
               <li key={service.id} className={styles.bookItem}>
                 <FitName className={styles.bookItemName}>
@@ -216,7 +221,7 @@ export default function BookingDock({ startOpen = false }) {
                 <button
                   type="button"
                   className={styles.bookRemove}
-                  aria-label={`Remove ${service.name} from booking`}
+                  aria-label={t("remove", { service: service.name })}
                   onClick={() => toggleBookingService(service)}
                 >
                   <X size={16} aria-hidden />
@@ -229,7 +234,7 @@ export default function BookingDock({ startOpen = false }) {
             className={styles.continueAdding}
             onClick={closeSheet}
           >
-            Continue adding
+            {t("continueAdding")}
           </button>
           <div className={styles.bookBranches}>
             {WHATSAPP_CONTACTS.map((contact) => {
@@ -241,7 +246,7 @@ export default function BookingDock({ startOpen = false }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.bookBranch}
-                  aria-label={`Book at ${contact.shortLabel} on WhatsApp`}
+                  aria-label={t("bookAtAria", { branch: contact.shortLabel })}
                   onClick={(event) => {
                     const nextHref = currentWhatsAppUrl(contact);
                     recordOutbound(nextHref, {
@@ -259,7 +264,7 @@ export default function BookingDock({ startOpen = false }) {
                     }
                   }}
                 >
-                  Book at {contact.shortLabel}
+                  {t("bookAt", { branch: contact.shortLabel })}
                 </a>
               );
             })}
@@ -278,7 +283,7 @@ export default function BookingDock({ startOpen = false }) {
             <ShoppingBag size={16} strokeWidth={1.5} />
           </span>
           <span className={styles.bookingBarLabel}>
-            Your booking · {countLabel}
+            {t("bar", { count: countLabel })}
           </span>
         </button>
       ) : null}

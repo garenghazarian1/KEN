@@ -22,7 +22,7 @@
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border: 1px solid var(--overlay-white-06);
-  border-left: 3px solid var(--color-secondary);
+  border-inline-start: 3px solid var(--color-secondary);
   border-radius: 12px;
   padding: 1.5rem 2rem;
   transition: all 0.4s ease;
@@ -31,7 +31,7 @@
 .contentCard:hover {
   transform: translateX(8px);
   background: var(--overlay-white-05);
-  border-left-width: 5px;
+  border-inline-start-width: 5px;
 }
 
 .cardHeader {

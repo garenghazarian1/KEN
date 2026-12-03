@@ -1,31 +1,32 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
 import styles from "./PageTen.modern.module.css";
 
 const profiles = [
   {
     href: "https://www.instagram.com/ken_barbershop.ad",
     image: "/portfolio/barberShop.webp",
-    alt: "Ken Barbershop Instagram",
+    id: "barbershop",
     username: "ken_barbershop.ad",
   },
   {
     href: "https://www.instagram.com/ken_beauty_ad",
     image: "/portfolio/insta02.webp",
-    alt: "Ken Beauty Instagram",
+    id: "beauty",
     username: "ken_beauty_ad",
   },
   {
     href: "https://www.instagram.com/ken_ghazarian",
     image: "/portfolio/insta01.webp",
-    alt: "Ken Ghazarian Instagram",
+    id: "ghazarian",
     username: "ken_ghazarian",
   },
 ];
 
 export default function PageTen() {
+  const t = useTranslations("PageTen");
   return (
     <section className={styles.container}>
       <div className={styles.profiles}>
@@ -37,22 +38,24 @@ export default function PageTen() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.15 }}
           >
-            <Link
+            <a
               href={profile.href}
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.profile}
-              aria-label={`Follow @${profile.username} on Instagram`}
+              aria-label={t("followAria", { username: profile.username })}
             >
               <div className={styles.imageWrapper}>
                 <Image
                   src={profile.image}
-                  alt={profile.alt}
+                  alt={t(`profiles.${profile.id}.alt`)}
                   width={220}
                   height={220}
                   className={styles.profileImage}
                 />
               </div>
               <span className={styles.username}>@{profile.username}</span>
-            </Link>
+            </a>
           </motion.div>
         ))}
       </div>
@@ -65,14 +68,8 @@ export default function PageTen() {
         transition={{ duration: 0.5, delay: 0.4 }}
       >
         <div className={styles.textCard}>
-          <p>
-            Follow Ken Salon on Instagram for the latest updates, beauty
-            inspiration, and exclusive promotions!
-          </p>
-          <p>
-            Join our vibrant community, stay connected, and let us be your muse
-            on your journey to radiant confidence and timeless allure.
-          </p>
+          <p>{t("follow")}</p>
+          <p>{t("community")}</p>
         </div>
       </motion.div>
     </section>

@@ -7,17 +7,17 @@ export const FLOATING_WHATSAPP = WHATSAPP_CONTACTS.find(
   (contact) => contact.shortLabel === "Rixos"
 );
 
-/** Href without client-only ad attribution, safe for server HTML. */
-export function floatingWhatsAppBaseHref() {
+/** Href without client-only ad attribution, safe for server HTML. `message` is the page-language text. */
+export function floatingWhatsAppBaseHref(message = FLOATING_WHATSAPP.message) {
   return `https://wa.me/${FLOATING_WHATSAPP.number}?text=${encodeURIComponent(
-    FLOATING_WHATSAPP.message
+    message
   )}`;
 }
 
-export function floatingWhatsAppHref() {
+export function floatingWhatsAppHref(message = FLOATING_WHATSAPP.message) {
   return buildWhatsAppUrl({
     number: FLOATING_WHATSAPP.number,
-    message: FLOATING_WHATSAPP.message,
+    message,
   });
 }
 

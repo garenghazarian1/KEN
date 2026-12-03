@@ -1,9 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import LazyVideo from "@/components/portfolio/LazyVideo.modern";
 import styles from "./PageThree.modern.module.css";
 
 export default function PageThree() {
+  const t = useTranslations("PageThree");
   return (
     <section className={styles.container}>
       <div className={styles.textPane}>
@@ -13,7 +15,7 @@ export default function PageThree() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          Where Beauty Blossoms
+          {t("line1")}
         </motion.p>
         <motion.p
           className={styles.line2}
@@ -21,7 +23,7 @@ export default function PageThree() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          and Confidence Reigns
+          {t("line2")}
         </motion.p>
       </div>
       <div className={styles.videoPane}>

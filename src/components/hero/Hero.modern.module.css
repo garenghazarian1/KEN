@@ -141,6 +141,17 @@
   display: none;
 }
 
+/* Arabic letters join: no tracking, no capitals, no slanted line. */
+.eyebrow:lang(ar),
+.mainTitle:lang(ar) {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.titleLine2:lang(ar) {
+  font-style: normal;
+}
+
 .mainTitle {
   display: flex;
   flex-direction: column;
@@ -406,8 +417,10 @@
     color: var(--color-text-primary);
   }
 
+  /* The photo takes the trailing 61.8%, so it sits on the left on Arabic pages. */
   .picture {
-    inset: 0 0 0 38.2%;
+    inset-block: 0;
+    inset-inline: 38.2% 0;
   }
 
   .heroStill {
@@ -422,7 +435,8 @@
     grid-column: 1;
     justify-content: center;
     min-height: 100%;
-    padding: 0 var(--s-5) 0 max(var(--s-5), var(--hero-logo-inset), env(safe-area-inset-left, 0px));
+    padding-block: 0;
+    padding-inline: max(var(--s-5), var(--hero-logo-inset), env(safe-area-inset-left, 0px)) var(--s-5);
   }
 
   .eyebrow {

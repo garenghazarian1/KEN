@@ -1,25 +1,34 @@
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ChevronRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import styles from "./CareersBoard.module.css";
 
-export default function CareersBoard({ jobs = [], error = null }) {
+export function CareersHeader() {
+  const t = useTranslations("Careers.board");
+  return (
+    <header className={styles.header}>
+      <h1 className={styles.title}>
+        <span className={styles.titleLine1}>{t("titleLine1")}</span>
+        <span className={styles.titleLine2}>{t("titleLine2")}</span>
+      </h1>
+      <p className={styles.subtitle}>{t("subtitle")}</p>
+    </header>
+  );
+}
+
+export default function CareersBoard({ jobs = [], error = false }) {
+  const t = useTranslations("Careers");
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>
-          <span className={styles.titleLine1}>Careers</span>
-          <span className={styles.titleLine2}>Join the salon</span>
-        </h1>
-        <p className={styles.subtitle}>Open roles across Abu Dhabi.</p>
-      </header>
+      <CareersHeader />
 
       {error ? (
         <p className={styles.status} role="alert">
-          {error}
+          {t("board.loadError")}
         </p>
       ) : jobs.length === 0 ? (
-        <p className={styles.status}>No open roles at the moment. Check back later.</p>
+        <p className={styles.status}>{t("board.empty")}</p>
       ) : (
         <ul className={styles.list}>
           {jobs.map((job) => {
@@ -40,16 +49,22 @@ export default function CareersBoard({ jobs = [], error = null }) {
                   {job.location ? <span className={styles.location}>{job.location}</span> : null}
                   {job.deadlineLabel ? (
                     <span className={styles.deadline}>
-                      {job.closed ? "Closed on" : "Applies until"} {job.deadlineLabel}
+                      {job.closed ? t("facts.closedOn") : t("facts.appliesUntil")}{" "}
+                      {job.deadlineLabel}
                     </span>
                   ) : null}
                 </span>
                 {job.closed ? (
-                  <span className={styles.closed}>Closed</span>
+                  <span className={styles.closed}>{t("board.closed")}</span>
                 ) : (
                   <span className={styles.cta}>
-                    View role
-                    <ChevronRight size={18} strokeWidth={1.75} aria-hidden />
+                    {t("board.viewRole")}
+                    <ChevronRight
+                      size={18}
+                      strokeWidth={1.75}
+                      className={styles.chevron}
+                      aria-hidden
+                    />
                   </span>
                 )}
               </>

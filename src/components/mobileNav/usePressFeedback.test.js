@@ -9,6 +9,20 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/salon",
 }));
 
+vi.mock("next-intl", async () => {
+  const { default: messages } = await import("./messages/en.json");
+  return {
+    useLocale: () => "en",
+    useTranslations: (namespace) => (key) => messages[namespace][key],
+  };
+});
+
+vi.mock("@/i18n/navigation", () => ({
+  Link: () => null,
+  usePathname: () => "/salon",
+  useRouter: () => ({ push: () => {}, replace: () => {} }),
+}));
+
 vi.mock("next/image", () => ({ default: () => null }));
 
 vi.mock("next/link", () => ({ default: () => null }));

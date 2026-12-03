@@ -1,4 +1,4 @@
-Last updated: 17 November 2026
+Last updated: 3 December 2026
 Last verified against code: 17 November 2026 (working tree)
 
 # Outbound contact-click tracking
@@ -81,7 +81,8 @@ next paint, so a tap can show "Opening…" before Tag Manager runs. The same
 gate loads Microsoft Clarity on Vercel production and Vercel Analytics.
 Pages do not wait for a cookie prompt.
 
-The root layout installs queue stubs before hydration: `dataLayer`, a
+The root layout loads `public/tracking-stubs.js` (an async file in `<head>`, not inline, so
+React does not warn when the layout re-draws on a language switch). It installs queue stubs: `dataLayer`, a
 temporary `fbq` stub, and a `clarity` queue. A click on a link or button
 before Tag Manager is listening is pushed as `gtm.click` after paint. WhatsApp
 clicks also push `whatsapp_click`. Tag Manager replays the queue when it

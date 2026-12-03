@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { CONTACT } from "@/config/constants";
 import { recordOutbound } from "@/lib/leads/trackLead";
@@ -20,20 +21,22 @@ function linesOf(field, locale = "en") {
  * The book link opens WhatsApp with that campaign's message.
  */
 export default function CampaignPoster({ campaign, placement = "home" }) {
+  const t = useTranslations("CampaignPoster");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   if (!campaign) return null;
 
-  const titleLines = linesOf(campaign.titleLines);
-  const offer = tCampaign(campaign.primaryCta);
-  const offerAr = tCampaign(campaign.primaryCta, "ar");
-  const note = tCampaign(campaign.heroSubtitle);
-  const bookLabel = tCampaign(campaign.bookLabel) || "Book";
-  const message = tCampaign(campaign.bookMessage) || offer;
+  // One language: the page's. Campaign fields fall back to English.
+  const titleLines = linesOf(campaign.titleLines, locale);
+  const offer = tCampaign(campaign.primaryCta, locale);
+  const note = tCampaign(campaign.heroSubtitle, locale);
+  const bookLabel = tCampaign(campaign.bookLabel, locale) || t("book");
+  const message = tCampaign(campaign.bookMessage, locale) || offer;
   const href = CONTACT.whatsapp.url(message);
-  const serviceName = offer || tCampaign(campaign.theme);
+  const serviceName = offer || tCampaign(campaign.theme, locale);
   const details = Array.isArray(campaign.details) ? campaign.details : [];
-  const readMore = tCampaign(campaign.readMoreLabel) || "Read more";
-  const readLess = tCampaign(campaign.readLessLabel) || "Read less";
+  const readMore = tCampaign(campaign.readMoreLabel, locale) || t("readMore");
+  const readLess = tCampaign(campaign.readLessLabel, locale) || t("readLess");
 
   return (
     <section
@@ -53,12 +56,6 @@ export default function CampaignPoster({ campaign, placement = "home" }) {
         </h2>
 
         {offer ? <p className={styles.offer}>{offer}</p> : null}
-
-        {offerAr && offerAr !== offer ? (
-          <p className={styles.offerAr} lang="ar" dir="rtl">
-            {offerAr}
-          </p>
-        ) : null}
 
         {note ? <p className={styles.note}>*{note}</p> : null}
       </div>
@@ -131,18 +128,12 @@ export default function CampaignPoster({ campaign, placement = "home" }) {
           >
             <div className={styles.details}>
               {details.map((item) => {
-                const title = tCampaign(item.title);
-                const body = tCampaign(item.body);
-                const bodyAr = tCampaign(item.body, "ar");
+                const title = tCampaign(item.title, locale);
+                const body = tCampaign(item.body, locale);
                 return (
                   <article key={item.id} className={styles.detail}>
                     <h3 className={styles.detailTitle}>{title}</h3>
                     <p className={styles.detailBody}>{body}</p>
-                    {bodyAr && bodyAr !== body ? (
-                      <p className={styles.detailAr} lang="ar" dir="rtl">
-                        {bodyAr}
-                      </p>
-                    ) : null}
                   </article>
                 );
               })}

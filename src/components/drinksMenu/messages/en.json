@@ -1,0 +1,37 @@
+{
+  "DrinksMenu": {
+    "titleLine1": "Beverage",
+    "titleLine2": "Menu",
+    "subtitle": "Curated selection of premium drinks,",
+    "subtitleAccent": "complimentary during your visit",
+    "footer": "All beverages are complimentary and available at all Ken Beauty Salon locations.",
+    "categories": {
+      "hot": "HOT DRINKS",
+      "cold": "COLD DRINKS",
+      "addons": "ADD-ONS"
+    },
+    "drinks": {
+      "American Coffee with Milk": "American Coffee with Milk",
+      "American Coffee": "American Coffee",
+      "Black Tea": "Black Tea",
+      "Butter Cookies": "Butter Cookies",
+      "Caffe Latte": "Caffe Latte",
+      "Cappuccino": "Cappuccino",
+      "Espresso": "Espresso",
+      "Green Tea": "Green Tea",
+      "Hot chocolate with Milk": "Hot chocolate with Milk",
+      "Hot chocolate": "Hot chocolate",
+      "Karak Tea": "Karak Tea",
+      "Mocha": "Mocha",
+      "Turkish coffee": "Turkish coffee",
+      "Mojito Mint": "Mojito Mint",
+      "Mojito Passion Fruits": "Mojito Passion Fruits",
+      "Mojito strawberry": "Mojito strawberry",
+      "Orange Juice": "Orange Juice",
+      "Ice Coffee": "Ice Coffee",
+      "Water": "Water",
+      "Blue-spark": "Blue-spark",
+      "Marshmallow": "Marshmallow"
+    }
+  }
+}

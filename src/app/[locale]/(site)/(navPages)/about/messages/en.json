@@ -1,0 +1,11 @@
+{
+  "AboutPage": {
+    "heading": "About KEN Beauty Salon Abu Dhabi",
+    "meta": {
+      "title": "About {brand} | Story & Expertise",
+      "description": "Learn about {brand}'s team of stylists, barbers, and beauty specialists in Abu Dhabi.",
+      "ogDescription": "Discover the team and philosophy behind {brand} in Abu Dhabi.",
+      "twitterDescription": "Meet the experts at {brand} and learn about our services in Abu Dhabi."
+    }
+  }
+}

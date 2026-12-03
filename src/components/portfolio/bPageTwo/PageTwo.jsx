@@ -1,23 +1,25 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import styles from "./PageTwo.modern.module.css";
 
 const tocItems = [
-  { id: "whoWeAre", num: "01", label: "Who We Are" },
-  { id: "OurLocations", num: "02", label: "Our Locations" },
-  { id: "SocialMedia", num: "03", label: "Social Media" },
-  { id: "TheDesigner", num: "04", label: "The Designer Behind Ken Salon" },
-  { id: "OurVision", num: "05", label: "Vision" },
-  { id: "OurMission", num: "06", label: "Mission" },
-  { id: "OurPhilosophy", num: "07", label: "Philosophy" },
-  { id: "CoreValues", num: "08", label: "Core Values" },
-  { id: "Services", num: "09", label: "Services" },
-  { id: "Celebrities", num: "10", label: "Clients We Work With" },
-  { id: "CommunityEngagement", num: "11", label: "Community Engagement" },
-  { id: "Press", num: "12", label: "Press & Media Features" },
+  { id: "whoWeAre", num: "01" },
+  { id: "OurLocations", num: "02" },
+  { id: "SocialMedia", num: "03" },
+  { id: "TheDesigner", num: "04" },
+  { id: "OurVision", num: "05" },
+  { id: "OurMission", num: "06" },
+  { id: "OurPhilosophy", num: "07" },
+  { id: "CoreValues", num: "08" },
+  { id: "Services", num: "09" },
+  { id: "Celebrities", num: "10" },
+  { id: "CommunityEngagement", num: "11" },
+  { id: "Press", num: "12" },
 ];
 
 export default function PageTwo() {
+  const t = useTranslations("PageTwo");
   const handleScroll = (sectionId) => {
     const section = document.getElementById(sectionId);
     if (section) {
@@ -36,7 +38,8 @@ export default function PageTwo() {
         transition={{ duration: 0.5 }}
       >
         <h2 className={styles.title}>
-          Table of <span className={styles.titleAccent}>Content</span>
+          {t("titleStart")}{" "}
+          <span className={styles.titleAccent}>{t("titleAccent")}</span>
         </h2>
       </motion.header>
 
@@ -58,7 +61,7 @@ export default function PageTwo() {
             whileTap={{ scale: 0.95 }}
           >
             <span className={styles.number}>{item.num}</span>
-            <span className={styles.label}>{item.label}</span>
+            <span className={styles.label}>{t(`items.${item.id}`)}</span>
           </motion.button>
         ))}
       </motion.div>

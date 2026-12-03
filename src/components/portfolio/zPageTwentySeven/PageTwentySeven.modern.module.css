@@ -21,7 +21,7 @@
 .textSection::after {
   content: "";
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 50%;
   transform: translateY(-50%);
   width: 1px;
@@ -43,7 +43,7 @@
   content: "";
   position: absolute;
   bottom: -0.75rem;
-  left: 0;
+  inset-inline-start: 0;
   width: 60px;
   height: 3px;
   background: var(--color-secondary);
@@ -101,7 +101,7 @@
 .badge {
   position: absolute;
   bottom: 2rem;
-  right: 2rem;
+  inset-inline-end: 2rem;
   background: var(--overlay-black-70);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
@@ -145,8 +145,8 @@
   }
 
   .header::after {
-    left: 50%;
-    transform: translateX(-50%);
+    inset-inline: 0;
+    margin-inline: auto;
   }
 
   .text {
@@ -186,7 +186,7 @@
 
   .badge {
     bottom: 1rem;
-    right: 1rem;
+    inset-inline-end: 1rem;
     padding: 0.5rem 1rem;
   }
 

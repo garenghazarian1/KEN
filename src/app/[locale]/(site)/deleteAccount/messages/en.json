@@ -1,0 +1,21 @@
+{
+  "DeleteAccountPage": {
+    "meta": {
+      "title": "Delete Account | {brand}",
+      "description": "Request deletion of your data from {brand}.",
+      "ogDescription": "Request removal of your personal data from {brand}.",
+      "twitterDescription": "Request removal of your personal data from {brand}."
+    },
+    "faq": {
+      "question": "How do I request deletion of my data?",
+      "answer": "Email {email} to request deletion of your submitted information (name, email, phone)."
+    },
+    "heading": "Request to Delete Your Data",
+    "intro": "At {brand}, we respect your privacy. While we do not offer account creation, we may store your booking or contact information temporarily to process your appointment.",
+    "request": "If you would like your submitted information (e.g., name, email, phone number) to be deleted from our records, please send an email to:",
+    "emailLabel": "Email:",
+    "emailSubject": "Request to Delete My Data",
+    "emailBody": "Hello, I would like to request deletion of my personal data (name, email, phone number) from your records.",
+    "timeline": "We will delete your data within 48 hours of receiving your request."
+  }
+}

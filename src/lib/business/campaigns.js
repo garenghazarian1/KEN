@@ -48,13 +48,14 @@ export function tCampaign(value, locale = "en") {
 }
 
 /**
+ * Prices read the same on English and Arabic pages: Latin digits (owner
+ * decision, 2 December 2026), so there is no locale argument.
  * @param {number} amount
  * @param {string} [currency]
- * @param {string} [locale]
  * @returns {string}
  */
-export function formatCampaignPrice(amount, currency = "AED", locale = "en") {
-  const formatted = new Intl.NumberFormat(locale === "ar" ? "ar-AE" : "en-AE", {
+export function formatCampaignPrice(amount, currency = "AED") {
+  const formatted = new Intl.NumberFormat("en-AE", {
     maximumFractionDigits: 0,
   }).format(amount);
   return `${formatted} ${currency}`;

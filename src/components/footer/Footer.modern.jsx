@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import Link from "next/link";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import {
   Mail,
   Phone,
@@ -37,6 +38,7 @@ import { useReveal } from "@/components/useReveal";
 import styles from "./Footer.modern.module.css";
 
 function AppStoreBadges() {
+  const t = useTranslations("Footer");
   const [show, setShow] = useState(false);
   useEffect(() => whenThirdParties(() => setShow(true)), []);
 
@@ -54,13 +56,13 @@ function AppStoreBadges() {
       <a
         href={APP_STORES.googlePlay}
         className={styles.appStoreButton}
-        aria-label="Download on Google Play"
+        aria-label={t("googlePlay")}
       >
         <Image
           src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-          alt="Get it on Google Play"
+          alt={t("googlePlayAlt")}
           width={180}
-          height={70}
+          height={53}
           className={styles.appStoreBadge}
           unoptimized
         />
@@ -68,11 +70,11 @@ function AppStoreBadges() {
       <a
         href={APP_STORES.appleAppStore}
         className={styles.appStoreButton}
-        aria-label="Download on the App Store"
+        aria-label={t("appStore")}
       >
         <Image
           src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&releaseDate=1289433600"
-          alt="Download on the App Store"
+          alt={t("appStoreAlt")}
           width={180}
           height={60}
           className={styles.appStoreBadge}
@@ -83,28 +85,31 @@ function AppStoreBadges() {
   );
 }
 
+const EMAIL = "info@ken-salon.com";
+
 export default function FooterModern({ year }) {
+  const t = useTranslations("Footer");
   const currentYear = year;
   const rootRef = useRef(null);
   useReveal(rootRef);
 
   const navigationLinks = [
-    { title: "Home", path: "/", icon: Home },
-    { title: "Book Appointment", path: BOOKING_URL, icon: Calendar },
-    { title: "About Us", path: "/about", icon: Info },
-    { title: "Contact", path: "/contact", icon: Phone },
-    { title: "Gallery", path: "/gallery", icon: ImageIcon },
-    { title: "Services & Prices", path: "/services", icon: Scissors },
-    { title: "Drinks Menu", path: "/drinks", icon: Coffee },
-    { title: "Ken Card", path: CARD_URL, icon: CreditCard, external: true },
-    { title: "Careers", path: CAREERS_PATH, icon: Briefcase },
+    { title: t("links.home"), path: "/", icon: Home },
+    { title: t("links.book"), path: BOOKING_URL, icon: Calendar, external: true },
+    { title: t("links.about"), path: "/about", icon: Info },
+    { title: t("links.contact"), path: "/contact", icon: Phone },
+    { title: t("links.gallery"), path: "/gallery", icon: ImageIcon },
+    { title: t("links.services"), path: "/services", icon: Scissors },
+    { title: t("links.drinks"), path: "/drinks", icon: Coffee },
+    { title: t("links.card"), path: CARD_URL, icon: CreditCard, external: true },
+    { title: t("links.careers"), path: CAREERS_PATH, icon: Briefcase },
   ];
 
   const legalLinks = [
-    { title: "Privacy Policy", path: "/privacy", icon: Shield },
-    { title: "Terms of Use", path: "/terms-of-use", icon: FileText },
-    { title: "Cookie Notice", path: "/cookie-notice", icon: Cookie },
-    { title: "Imprint", path: "/imprint", icon: Building2 },
+    { title: t("legal.privacy"), path: "/privacy", icon: Shield },
+    { title: t("legal.terms"), path: "/terms-of-use", icon: FileText },
+    { title: t("legal.cookies"), path: "/cookie-notice", icon: Cookie },
+    { title: t("legal.imprint"), path: "/imprint", icon: Building2 },
   ];
 
   return (
@@ -116,7 +121,7 @@ export default function FooterModern({ year }) {
             <div className={styles.footerSection} data-reveal="">
               <h2 className={styles.sectionTitle}>{BUSINESS.name}</h2>
               <p className={styles.sectionDescription}>
-                {BUSINESS.description}
+                {t("description")}
               </p>
               <div className={styles.contactInfo}>
                 {stores.map((store) => (
@@ -129,7 +134,7 @@ export default function FooterModern({ year }) {
                       <a
                         href={`tel:${store.phone.replace(/\s/g, "")}`}
                         className={styles.contactLink}
-                        aria-label={`Call ${store.name} landline: ${store.phone}`}
+                        aria-label={t("callLandline", { branch: store.name, phone: store.phone })}
                         onClick={() =>
                           recordOutbound(`tel:${store.phone.replace(/\s/g, "")}`, {
                             branch: branchKey(store.name),
@@ -142,14 +147,14 @@ export default function FooterModern({ year }) {
                           className={styles.contactLinkIcon}
                           aria-hidden="true"
                         />
-                        <span>Landline: {store.phone}</span>
+                        <span>{t("landline", { phone: store.phone })}</span>
                       </a>
                     )}
                     {store.mobile && (
                       <a
                         href={`tel:${store.mobile.replace(/\s/g, "")}`}
                         className={styles.contactLink}
-                        aria-label={`Call ${store.name} mobile: ${store.mobile}`}
+                        aria-label={t("callMobile", { branch: store.name, phone: store.mobile })}
                         onClick={() =>
                           recordOutbound(`tel:${store.mobile.replace(/\s/g, "")}`, {
                             branch: branchKey(store.name),
@@ -162,16 +167,16 @@ export default function FooterModern({ year }) {
                           className={styles.contactLinkIcon}
                           aria-hidden="true"
                         />
-                        <span>Mobile: {store.mobile}</span>
+                        <span>{t("mobile", { phone: store.mobile })}</span>
                       </a>
                     )}
                     {store.whatsapp && (
                       <a
                         href={`https://wa.me/${store.whatsapp.replace(/[\s+]/g, "")}?text=${encodeURIComponent(
-                          `Hello ${store.name}, I would like to know more about your services.`,
+                          t("whatsappMessage", { branch: store.name }),
                         )}`}
                         className={styles.contactLink}
-                        aria-label={`WhatsApp ${store.name}`}
+                        aria-label={t("whatsappBranch", { branch: store.name })}
                         onClick={() =>
                           recordOutbound(
                             `https://wa.me/${store.whatsapp.replace(/[\s+]/g, "")}`,
@@ -188,17 +193,19 @@ export default function FooterModern({ year }) {
                           size={18}
                           className={styles.contactLinkIcon}
                         />
-                        <span>WhatsApp</span>
+                        <span>{t("whatsapp")}</span>
                       </a>
                     )}
                   </div>
                 ))}
                 <a
-                  href={`mailto:info@ken-salon.com?subject=Inquiry about ${BUSINESS.name}&body=Hello, I would like to know more about your services.`}
+                  href={`mailto:${EMAIL}?subject=${encodeURIComponent(
+                    t("emailSubject", { brand: BUSINESS.name }),
+                  )}&body=${encodeURIComponent(t("emailBody"))}`}
                   className={styles.contactLink}
-                  aria-label="Email us at info@ken-salon.com"
+                  aria-label={t("emailUs", { email: EMAIL })}
                   onClick={() =>
-                    recordOutbound("mailto:info@ken-salon.com", {
+                    recordOutbound(`mailto:${EMAIL}`, {
                       placement: "footer",
                     })
                   }
@@ -208,14 +215,14 @@ export default function FooterModern({ year }) {
                     className={styles.contactLinkIcon}
                     aria-hidden="true"
                   />
-                  <span>info@ken-salon.com</span>
+                  <span>{EMAIL}</span>
                 </a>
               </div>
             </div>
 
             {/* Quick Links */}
             <div className={styles.footerSection} data-reveal="">
-              <h3 className={styles.sectionSubtitle}>Quick Links</h3>
+              <h3 className={styles.sectionSubtitle}>{t("quickLinks")}</h3>
               <ul className={styles.linkList}>
                 {navigationLinks.map((link) => {
                   const Icon = link.icon;
@@ -240,28 +247,28 @@ export default function FooterModern({ year }) {
 
             {/* Social Media */}
             <div className={styles.footerSection} data-reveal="">
-              <h3 className={styles.sectionSubtitle}>Follow Us</h3>
+              <h3 className={styles.sectionSubtitle}>{t("followUs")}</h3>
               <div className={styles.socialLinks}>
                 <a
                   href={SOCIAL_MEDIA.instagram.beauty}
                   className={styles.socialLink}
-                  aria-label="Follow us on Instagram - Beauty"
+                  aria-label={t("social.instagramBeauty")}
                 >
                   <Instagram size={20} className={styles.socialLinkIcon} />
-                  <span>Beauty</span>
+                  <span>{t("social.beauty")}</span>
                 </a>
                 <a
                   href={SOCIAL_MEDIA.instagram.barbershop}
                   className={styles.socialLink}
-                  aria-label="Follow us on Instagram - Barbershop"
+                  aria-label={t("social.instagramBarbershop")}
                 >
                   <Instagram size={20} className={styles.socialLinkIcon} />
-                  <span>Barbershop</span>
+                  <span>{t("social.barbershop")}</span>
                 </a>
                 <a
                   href={SOCIAL_MEDIA.tiktok.beauty}
                   className={styles.socialLink}
-                  aria-label="Follow us on TikTok - Beauty"
+                  aria-label={t("social.tiktokBeauty")}
                 >
                   <svg
                     width="20"
@@ -277,7 +284,7 @@ export default function FooterModern({ year }) {
                 <a
                   href={SOCIAL_MEDIA.youtube}
                   className={styles.socialLink}
-                  aria-label="Follow us on YouTube"
+                  aria-label={t("social.youtube")}
                 >
                   <Youtube size={20} className={styles.socialLinkIcon} />
                   <span>YouTube</span>
@@ -285,27 +292,27 @@ export default function FooterModern({ year }) {
                 <a
                   href={SOCIAL_MEDIA.facebook.beauty}
                   className={styles.socialLink}
-                  aria-label="Follow us on Facebook - Beauty"
+                  aria-label={t("social.facebookBeauty")}
                 >
                   <Facebook size={20} className={styles.socialLinkIcon} />
-                  <span>Beauty</span>
+                  <span>{t("social.beauty")}</span>
                 </a>
                 <a
                   href={SOCIAL_MEDIA.facebook.barbershop}
                   className={styles.socialLink}
-                  aria-label="Follow us on Facebook - Barbershop"
+                  aria-label={t("social.facebookBarbershop")}
                 >
                   <Facebook size={20} className={styles.socialLinkIcon} />
-                  <span>Barbershop</span>
+                  <span>{t("social.barbershop")}</span>
                 </a>
               </div>
             </div>
 
             {/* Get Our App */}
             <div className={styles.footerSection} data-reveal="">
-              <h3 className={styles.sectionSubtitle}>Get Our App</h3>
+              <h3 className={styles.sectionSubtitle}>{t("getApp")}</h3>
               <p className={styles.appDescription}>
-                Download our mobile app for a better experience
+                {t("appDescription")}
               </p>
               <AppStoreBadges />
             </div>
@@ -315,7 +322,7 @@ export default function FooterModern({ year }) {
           <div className={styles.footerBottom}>
             <div className={styles.footerBottomContent}>
               <p className={styles.copyright}>
-                © {currentYear} {BUSINESS.name}. All rights reserved.
+                {t("copyright", { year: String(currentYear), brand: BUSINESS.name })}
               </p>
               <div className={styles.legalLinks}>
                 {legalLinks.map((link) => {

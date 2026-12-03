@@ -1,18 +1,18 @@
-import Link from 'next/link';
-import styles from './NotFound.module.css';
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import NotFoundView from "./NotFoundView";
+import styles from "./NotFound.module.css";
 
 export default function NotFounded() {
+  const t = useTranslations("NotFound");
   return (
-    <div className={styles.container}>
-      <div className={styles.content}>
-        <h1 className={styles.header}>404</h1>
-        <p className={styles.subHeader}>Oops! Page not found.</p>
-        <p className={styles.description}>The page you are looking for does not exist or has been moved.</p>
-
+    <NotFoundView
+      copy={{ title: t("title"), description: t("description") }}
+      homeLink={
         <Link href="/" className={styles.linkButton}>
-          Back to Home
+          {t("home")}
         </Link>
-      </div>
-    </div>
-  )
+      }
+    />
+  );
 }

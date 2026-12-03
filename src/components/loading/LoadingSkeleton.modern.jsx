@@ -1,9 +1,11 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { NAVBAR_LOGO_DEFAULT_SRC } from "@/config/constants";
 import { imagePriorityProps } from "@/lib/ui/imagePriority";
 import styles from "./LoadingSkeleton.modern.module.css";
 
 export default function LoadingSkeletonModern() {
+  const t = useTranslations("LoadingSkeleton");
   return (
     <div
       className={styles.container}
@@ -28,10 +30,7 @@ export default function LoadingSkeletonModern() {
           />
         </div>
       </div>
-      <p className={styles.srOnly}>
-        <span lang="en">Loading</span>{" "}
-        <span lang="ar">جاري التحميل</span>
-      </p>
+      <p className={styles.srOnly}>{t("loading")}</p>
     </div>
   );
 }

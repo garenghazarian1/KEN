@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { usePathname } from "@/i18n/navigation";
 import {
   ArrowUpRight,
   Users,
@@ -29,10 +30,10 @@ import { usePressFeedback } from "./usePressFeedback";
 import { useHideNavOnScroll } from "./useHideNavOnScroll";
 
 const mobileNavLinks = [
-  { label: "About us", path: "/about", icon: Users },
-  { label: "Contact", path: "/contact", icon: Mail, opensSheet: true },
-  { label: "Gallery", path: "/gallery", icon: Images },
-  { label: "Card", path: CARD_URL, icon: CreditCard, external: true },
+  { labelKey: "about", path: "/about", icon: Users },
+  { labelKey: "contact", path: "/contact", icon: Mail, opensSheet: true },
+  { labelKey: "gallery", path: "/gallery", icon: Images },
+  { labelKey: "card", path: CARD_URL, icon: CreditCard, external: true },
 ];
 
 function branchLabel(name) {
@@ -42,6 +43,7 @@ function branchLabel(name) {
 }
 
 export default function MobileNavBottom() {
+  const t = useTranslations("MobileNavBottom");
   const pathname = usePathname();
   const panelId = useId();
   const contactButtonRef = useRef(null);
@@ -101,7 +103,7 @@ export default function MobileNavBottom() {
     <nav
       className={styles.bottomBar}
       role="navigation"
-      aria-label="Main navigation"
+      aria-label={t("mainNavigation")}
       data-hidden={hidden ? "true" : "false"}
       {...(hidden ? { inert: true } : {})}
     >
@@ -114,7 +116,8 @@ export default function MobileNavBottom() {
             }}
           />
         </li>
-        {mobileNavLinks.map(({ label, path, icon: Icon, external, opensSheet }) => {
+        {mobileNavLinks.map(({ labelKey, path, icon: Icon, external, opensSheet }) => {
+          const label = t(labelKey);
           const isActive =
             !external &&
             (pathname === path || pathname.startsWith(`${path}/`));
@@ -194,7 +197,7 @@ export default function MobileNavBottom() {
               />
               <div className={styles.sheetPhotoScrim} aria-hidden="true" />
               <h2 id={`${panelId}-title`} className={styles.sheetTitle}>
-                Call us
+                {t("callUs")}
               </h2>
             </div>
 
@@ -202,7 +205,7 @@ export default function MobileNavBottom() {
               <header className={styles.sheetHeader}>
                 <p className={styles.eyebrow}>Ken Beauty Salon</p>
                 <p className={styles.sheetLead}>
-                  Choose a branch. Numbers open your phone; WhatsApp opens a chat.
+                  {t("lead")}
                 </p>
               </header>
 
@@ -226,7 +229,7 @@ export default function MobileNavBottom() {
                       >
                         <Phone size={18} aria-hidden />
                         <span className={styles.numberMeta}>
-                          <span className={styles.numberKind}>Landline</span>
+                          <span className={styles.numberKind}>{t("landline")}</span>
                           <span className={styles.numberValue}>{store.phone}</span>
                         </span>
                       </PressLink>
@@ -243,14 +246,14 @@ export default function MobileNavBottom() {
                       >
                         <Phone size={18} aria-hidden />
                         <span className={styles.numberMeta}>
-                          <span className={styles.numberKind}>Mobile</span>
+                          <span className={styles.numberKind}>{t("mobile")}</span>
                           <span className={styles.numberValue}>{store.mobile}</span>
                         </span>
                       </PressLink>
                       <PressLink
                         href={buildWhatsAppUrl({
                           number: whatsappDigits,
-                          message: `Hello KEN Beauty Center (${label}), I would like to book a service.`,
+                          message: t("whatsappMessage", { branch: label }),
                         })}
                         external
                         blank
@@ -265,7 +268,7 @@ export default function MobileNavBottom() {
                         }}
                       >
                         <MessageCircle size={18} aria-hidden />
-                        <span>WhatsApp {label}</span>
+                        <span>{t("whatsappBranch", { branch: label })}</span>
                       </PressLink>
                     </li>
                   );
@@ -277,7 +280,7 @@ export default function MobileNavBottom() {
                 className={styles.pageLink}
                 onAction={closeSheet}
               >
-                <span>Visit contact page</span>
+                <span>{t("visitContact")}</span>
                 <ArrowUpRight size={16} aria-hidden />
               </PressLink>
             </div>

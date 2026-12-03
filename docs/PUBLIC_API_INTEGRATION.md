@@ -1,4 +1,4 @@
-Last updated: 18 November 2026
+Last updated: 3 December 2026
 Last verified against code: 18 November 2026 (working tree)
 
 # Public API Integration (Admin System)
@@ -21,7 +21,7 @@ All in `src/config/constants.js`:
 
 - No auth, cookies, or API key. The service catalog route sends `Access-Control-Allow-Origin: *`. The careers and job routes do not, so this site reads them on the server and proxies applications.
 - Admin API locales: `en`, `ar`. Pass `locale`; for `ar` the API contract says render `dir="rtl"`, `lang="ar"`.
-- This site calls `getServiceCatalog("en")` from `src/app/(navPages)/services/page.jsx` and `src/app/api/services/catalog/route.js`. `src/app/layout.jsx` sets `lang="en"`. This site does not ship an Arabic UI.
+- This site calls `getServiceCatalog(locale)` with the page language (`en` or `ar`) from `src/app/[locale]/(site)/(navPages)/services/page.jsx` and `src/app/api/services/catalog/route.js` (`?locale=`, only `en`/`ar` pass; anything else is `en`). `src/app/[locale]/layout.jsx` sets `lang` and `dir`. See [I18N.md](I18N.md).
 - Errors: `{ code, message, details?: { fieldErrors? } }`. Treat 404 `BUSINESS_NOT_FOUND` as "no catalog".
 
 ## Endpoints
@@ -29,8 +29,8 @@ All in `src/config/constants.js`:
 | Method | Path                                            | Purpose                        | Used by               |
 | ------ | ----------------------------------------------- | ------------------------------ | --------------------- |
 | GET    | `/api/public/businesses/{slug}/service-catalog` | Catalog + pricing + media      | `getServiceCatalog()` |
-| GET    | `/api/public/careers/company/{businessSlug}`    | Careers board (published jobs) | `getCareersBoard()` in `src/lib/business/careers.js`, rendered by `src/app/(navPages)/careers/page.jsx`. |
-| GET    | `/api/public/jobs/{slug}`                       | Job detail + apply form config | `getPublicJob()` for `src/app/(navPages)/careers/[slug]/page.jsx`. |
+| GET    | `/api/public/careers/company/{businessSlug}`    | Careers board (published jobs) | `getCareersBoard()` in `src/lib/business/careers.js`, rendered by `src/app/[locale]/(site)/(navPages)/careers/page.jsx`. |
+| GET    | `/api/public/jobs/{slug}`                       | Job detail + apply form config | `getPublicJob()` for `src/app/[locale]/(site)/(navPages)/careers/[slug]/page.jsx`. |
 | POST   | `/api/public/jobs/{slug}/apply`                 | Submit application (multipart) | Browser posts to `POST /api/careers/[slug]/apply`, which forwards the form. These job routes do not send CORS headers, so the browser does not call the admin host directly. |
 
 Planned/admin-side-only (do not call until published): branches, branch hours,
@@ -57,7 +57,7 @@ closures, contact.
 
 Consumed by:
 
-- `src/app/(navPages)/services/page.jsx` → `src/components/serviceMenu/ServiceMenu.jsx`.
+- `src/app/[locale]/(site)/(navPages)/services/page.jsx` → `src/components/serviceMenu/ServiceMenu.jsx`.
   The services page shows a photo only when an opened service has its own `imageUrls`.
   Subcategory rows are the name and chevron. The navbar sheet still shows thumbs.
 - `GET /api/services/catalog` (app route) → slim sections for
@@ -69,8 +69,8 @@ Consumed by:
 accordion drawer** portaled to `document.body`. The top and bottom bars use a
 solid `--color-bg-primary` fill (not iPhone glass). Categories stay on screen and expand in place; subcategories
 expand under their parent. There is no Back / drill-down level. Escape closes
-the drawer. Desktop `Navbar.modern` uses the same catalog in a **mega panel**
-(category rail + nested pane), not a full-screen sheet. Rows deep-link to
+the drawer. On desktop, `ServicesMegaMenu` uses the same catalog in a **mega panel**
+(category rail + nested pane), not a full-screen sheet. Opened with Enter or Space, the panel moves keyboard focus to the active category; Escape closes it and returns focus to the Services button. A mouse or touch open leaves focus where it was. Rows deep-link to
 `/services?category=…&sub=…`. Catalog loads on first open via `/api/services/catalog`
 (includes first image URL per node). Until that response arrives, the open menu
 keeps the loaded layout with a brand-colour skeleton; “Loading services” stays
@@ -144,6 +144,7 @@ Every node (`category` / `subcategory` / `item`) can carry:
 
 ## History
 
+- **2 December 2026** — English and Arabic. Catalog and careers text follow the page language (`/en`, `/ar`). Careers labels come from `components/careers/messages`; the apply form sends `applicationLocale` = page language.
 - **17 November 2026** — An unknown `/careers/[slug]` returns HTTP 404 before the page streams (`src/proxy.js` checks the public job API, then `notFound()`). A real job stays 200 and its `<meta name="description">` is a short summary from the job.
 - **5 November 2026** — Careers board, job page, and apply form render on this site. Board and job GETs run on the server. Apply is posted to `POST /api/careers/[slug]/apply`, which forwards multipart to the admin apply route. Page colors stay in this site's CSS. `careersPageTheme` is not applied.
 - **1 November 2026** — `connectServicesDB` is used for assistant models and lead events. `connectDB` has no caller. Careers was still an external link to the admin app.

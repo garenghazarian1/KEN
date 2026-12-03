@@ -1,0 +1,30 @@
+{
+  "ContactContent": {
+    "eyebrow": "صالون كين للتجميل",
+    "title": "يسعدنا تواصلك معنا",
+    "subtitle": "تجدنا في غاليريا وريكسوس مارينا — أو راسلنا في أي وقت للحجز أو للاستفسار أو لتخطيط زيارتك القادمة.",
+    "locations": "فروع الصالون",
+    "galleria": "غاليريا",
+    "rixos": "ريكسوس مارينا",
+    "whatsapp": "واتساب",
+    "whatsappMessage": "مرحباً، أرغب في حجز موعد.",
+    "directions": "الاتجاهات",
+    "formTitle": "أرسل رسالة",
+    "formHint": "سنرد على بريدك الإلكتروني في أقرب وقت ممكن",
+    "name": "الاسم",
+    "namePlaceholder": "اسمك",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "you@email.com",
+    "message": "الرسالة",
+    "messagePlaceholder": "كيف يمكننا مساعدتك؟",
+    "send": "إرسال الرسالة",
+    "mailSubject": "استفسار من {name}",
+    "guest": "زائر",
+    "mailBody": "الاسم: {name}\nالبريد الإلكتروني: {email}\n\nالرسالة:\n{message}",
+    "careers": "الوظائف",
+    "careersTitle": "انضم إلى فريقنا",
+    "careersText": "مصففو شعر وحلاقون ومدربون — وظائف شاغرة في أبوظبي",
+    "careersAria": "عرض الوظائف الشاغرة في صالون كين للتجميل",
+    "careersButton": "عرض الوظائف الشاغرة"
+  }
+}

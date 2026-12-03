@@ -1,0 +1,28 @@
+{
+  "CampaignFilm": {
+    "book": "Book now",
+    "watch": "Watch with sound",
+    "sound": "Tap for sound",
+    "mute": "Mute",
+    "play": "Play",
+    "pause": "Pause"
+  },
+  "CampaignPoster": {
+    "book": "Book",
+    "readMore": "Read more",
+    "readLess": "Read less"
+  },
+  "OffersContent": {
+    "badge": "Offers",
+    "emptyTitle": "No active offers right now",
+    "discover": "Discover our services",
+    "ended": "Ended",
+    "off": "OFF",
+    "packages": "Signature packages",
+    "save": "Save {amount}",
+    "bookPackage": "Book this package",
+    "weekly": "Weekly offer",
+    "bookMessage": "Hello KEN Beauty, I would like to book the {package}.",
+    "bookMessageAny": "Hello KEN Beauty, I would like to book an August offer package."
+  }
+}

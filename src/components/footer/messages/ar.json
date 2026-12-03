@@ -1,0 +1,51 @@
+{
+  "Footer": {
+    "description": "خدمات تجميل وحلاقة فاخرة في أبوظبي، تشمل الشعر والأظافر والعناية بالبشرة وجلسات السولاريوم.",
+    "callLandline": "اتصل بالهاتف الأرضي لفرع {branch}: {phone}",
+    "callMobile": "اتصل بجوال فرع {branch}: {phone}",
+    "landline": "هاتف أرضي: {phone}",
+    "mobile": "جوال: {phone}",
+    "whatsapp": "واتساب",
+    "whatsappBranch": "واتساب {branch}",
+    "whatsappMessage": "مرحباً {branch}، أرغب في معرفة المزيد عن خدماتكم.",
+    "emailSubject": "استفسار عن {brand}",
+    "emailBody": "مرحباً، أرغب في معرفة المزيد عن خدماتكم.",
+    "emailUs": "راسلنا عبر البريد الإلكتروني {email}",
+    "quickLinks": "روابط سريعة",
+    "links": {
+      "home": "الرئيسية",
+      "book": "احجز موعداً",
+      "about": "من نحن",
+      "contact": "اتصل بنا",
+      "gallery": "المعرض",
+      "services": "الخدمات والأسعار",
+      "drinks": "قائمة المشروبات",
+      "card": "بطاقة كين",
+      "careers": "الوظائف"
+    },
+    "legal": {
+      "privacy": "سياسة الخصوصية",
+      "terms": "شروط الاستخدام",
+      "cookies": "إشعار ملفات تعريف الارتباط",
+      "imprint": "بيانات الناشر"
+    },
+    "followUs": "تابعنا",
+    "social": {
+      "instagramBeauty": "تابعنا على إنستغرام - التجميل",
+      "instagramBarbershop": "تابعنا على إنستغرام - الحلاقة",
+      "tiktokBeauty": "تابعنا على تيك توك - التجميل",
+      "youtube": "تابعنا على يوتيوب",
+      "facebookBeauty": "تابعنا على فيسبوك - التجميل",
+      "facebookBarbershop": "تابعنا على فيسبوك - الحلاقة",
+      "beauty": "التجميل",
+      "barbershop": "الحلاقة"
+    },
+    "getApp": "حمّل تطبيقنا",
+    "appDescription": "حمّل تطبيقنا على الجوال لتجربة أفضل",
+    "googlePlay": "التحميل من Google Play",
+    "googlePlayAlt": "احصل عليه من Google Play",
+    "appStore": "التحميل من App Store",
+    "appStoreAlt": "التحميل من App Store",
+    "copyright": "© {year} {brand}. جميع الحقوق محفوظة."
+  }
+}

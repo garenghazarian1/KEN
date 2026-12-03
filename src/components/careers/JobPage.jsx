@@ -1,15 +1,17 @@
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ChevronLeft } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import JobApplyForm from "./JobApplyForm";
 import styles from "./JobPage.module.css";
 
 export default function JobPage({ job }) {
+  const t = useTranslations("Careers.job");
   return (
     <main className={styles.page}>
       <Link className={styles.back} href="/careers">
-        <ChevronLeft size={18} strokeWidth={1.75} aria-hidden />
-        All roles
+        <ChevronLeft size={18} strokeWidth={1.75} className={styles.chevron} aria-hidden />
+        {t("allRoles")}
       </Link>
 
       <div className={styles.layout}>
@@ -33,7 +35,7 @@ export default function JobPage({ job }) {
 
           {job.closed ? (
             <p className={styles.closed} role="status">
-              Applications are closed for this job.
+              {t("closedNote")}
             </p>
           ) : null}
 

@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { Coffee, GlassWater, Plus } from "lucide-react";
 import { drinksCategories } from "@/data/drinks";
 import styles from "./DrinksMenu.module.css";
 
 export default function DrinksMenu() {
+  const t = useTranslations("DrinksMenu");
+  // Drink names are keys in messages; an unknown one shows as it is.
+  const drinkName = (name) => (t.has(`drinks.${name}`) ? t(`drinks.${name}`) : name);
   const getCategoryIcon = (categoryId) => {
     switch (categoryId) {
       case "hot":
@@ -24,14 +28,12 @@ export default function DrinksMenu() {
     <div className={styles.container}>
       <header className={styles.header}>
         <h1 className={styles.title}>
-          <span className={styles.titleLine1}>Beverage</span>
-          <span className={styles.titleLine2}>Menu</span>
+          <span className={styles.titleLine1}>{t("titleLine1")}</span>
+          <span className={styles.titleLine2}>{t("titleLine2")}</span>
         </h1>
         <p className={styles.subtitle}>
-          Curated selection of premium drinks,{" "}
-          <span className={styles.subtitleAccent}>
-            complimentary during your visit
-          </span>
+          {t("subtitle")}{" "}
+          <span className={styles.subtitleAccent}>{t("subtitleAccent")}</span>
         </p>
       </header>
 
@@ -68,7 +70,7 @@ export default function DrinksMenu() {
                 >
                   <Icon size={32} strokeWidth={2} />
                 </motion.div>
-                <h2 className={styles.categoryTitle}>{category.title}</h2>
+                <h2 className={styles.categoryTitle}>{t(`categories.${category.id}`)}</h2>
               </motion.div>
 
               {/* Drinks Grid */}
@@ -107,7 +109,7 @@ export default function DrinksMenu() {
                         >
                           <Image
                             src={drink.image}
-                            alt={drink.name}
+                            alt={drinkName(drink.name)}
                             width={300}
                             height={300}
                             className={styles.drinkImage}
@@ -119,13 +121,13 @@ export default function DrinksMenu() {
                         <div className={styles.imagePlaceholder}>
                           <Icon size={48} className={styles.placeholderIcon} />
                           <span className={styles.placeholderText}>
-                            {drink.name}
+                            {drinkName(drink.name)}
                           </span>
                         </div>
                       )}
                     </motion.div>
                     <div className={styles.drinkInfo}>
-                      <h3 className={styles.drinkName}>{drink.name}</h3>
+                      <h3 className={styles.drinkName}>{drinkName(drink.name)}</h3>
                     </div>
                   </motion.div>
                 ))}
@@ -141,10 +143,7 @@ export default function DrinksMenu() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 1.2 }}
       >
-        <p>
-          All beverages are complimentary and available at all Ken Beauty Salon
-          locations.
-        </p>
+        <p>{t("footer")}</p>
       </motion.div>
     </div>
   );

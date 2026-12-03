@@ -1,20 +1,23 @@
 "use client";
 
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { CONTACT } from "@/config/constants";
 import { recordOutbound } from "@/lib/leads/trackLead";
 import { formatCampaignPrice, tCampaign } from "@/lib/business/campaigns";
 import styles from "./OffersContent.module.css";
 
 export default function OffersContent({ campaign, expired = false }) {
+  const t = useTranslations("OffersContent");
+  const locale = useLocale();
   if (!campaign) {
     return (
       <div className={styles.page}>
         <header className={styles.emptyHeader}>
-          <p className={styles.badge}>Offers</p>
-          <h1 className={styles.emptyTitle}>No active offers right now</h1>
+          <p className={styles.badge}>{t("badge")}</p>
+          <h1 className={styles.emptyTitle}>{t("emptyTitle")}</h1>
           <Link href="/services" className={styles.bookBtn}>
-            Discover our services
+            {t("discover")}
           </Link>
         </header>
       </div>
@@ -22,33 +25,31 @@ export default function OffersContent({ campaign, expired = false }) {
   }
 
   const discount = campaign.discountPercent ?? 50;
-  const theme = tCampaign(campaign.theme);
+  const theme = tCampaign(campaign.theme, locale);
   const weekly = campaign.weeklyOffer;
   const bookUrl = (pkgName) =>
     CONTACT.whatsapp.url(
-      pkgName
-        ? `Hello KEN Beauty, I would like to book the ${pkgName}.`
-        : "Hello KEN Beauty, I would like to book an August offer package."
+      pkgName ? t("bookMessage", { package: pkgName }) : t("bookMessageAny")
     );
 
   return (
     <div className={styles.page}>
       <header className={styles.banner}>
         <p className={styles.badge}>
-          {expired ? "Ended" : tCampaign(campaign.endsLabel)}
+          {expired ? t("ended") : tCampaign(campaign.endsLabel, locale)}
         </p>
         <p className={styles.discountLine}>
           <span className={styles.discount}>{discount}%</span>
-          <span className={styles.off}>OFF</span>
+          <span className={styles.off}>{t("off")}</span>
         </p>
         <h1 className={styles.bannerTitle}>{theme}</h1>
       </header>
 
-      <section className={styles.packages} aria-label="Signature packages">
+      <section className={styles.packages} aria-label={t("packages")}>
         {campaign.packages.map((pkg) => {
           const saving = pkg.originalPrice - pkg.promoPrice;
           const percent = Math.round((saving / pkg.originalPrice) * 100);
-          const name = tCampaign(pkg.name);
+          const name = tCampaign(pkg.name, locale);
 
           return (
             <article key={pkg.id} className={styles.card}>
@@ -65,13 +66,13 @@ export default function OffersContent({ campaign, expired = false }) {
                   {formatCampaignPrice(pkg.originalPrice, pkg.currency)}
                 </s>
                 <span className={styles.saveText}>
-                  Save {formatCampaignPrice(saving, pkg.currency)}
+                  {t("save", { amount: formatCampaignPrice(saving, pkg.currency) })}
                 </span>
               </div>
 
               <ul className={styles.inclusions}>
                 {pkg.inclusions.map((item, index) => (
-                  <li key={`${pkg.id}-${index}`}>{tCampaign(item)}</li>
+                  <li key={`${pkg.id}-${index}`}>{tCampaign(item, locale)}</li>
                 ))}
               </ul>
 
@@ -89,7 +90,7 @@ export default function OffersContent({ campaign, expired = false }) {
                   })
                 }
               >
-                Book this package
+                {t("bookPackage")}
               </a>
             </article>
           );
@@ -97,24 +98,24 @@ export default function OffersContent({ campaign, expired = false }) {
       </section>
 
       {weekly ? (
-        <section className={styles.weekly} aria-label="Weekly offer">
+        <section className={styles.weekly} aria-label={t("weekly")}>
           <span className={styles.weeklyPercent}>
             -{weekly.discountPercent}%
           </span>
           <div className={styles.weeklyBody}>
-            <h2 className={styles.weeklyTitle}>{tCampaign(weekly.title)}</h2>
-            <p className={styles.weeklyDesc}>{tCampaign(weekly.description)}</p>
+            <h2 className={styles.weeklyTitle}>{tCampaign(weekly.title, locale)}</h2>
+            <p className={styles.weeklyDesc}>{tCampaign(weekly.description, locale)}</p>
             <p className={styles.weeklyMeta}>
-              {tCampaign(weekly.constraint)} · {tCampaign(weekly.duration)}
+              {tCampaign(weekly.constraint, locale)} · {tCampaign(weekly.duration, locale)}
             </p>
           </div>
         </section>
       ) : null}
 
-      <p className={styles.footNote}>{tCampaign(campaign.heroSubtitle)}</p>
+      <p className={styles.footNote}>{tCampaign(campaign.heroSubtitle, locale)}</p>
 
       <Link href="/services" className={styles.secondaryLink}>
-        Discover our services
+        {t("discover")}
       </Link>
     </div>
   );

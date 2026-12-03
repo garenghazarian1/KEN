@@ -1,37 +1,46 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { createTranslator } from "next-intl";
 import { ADMIN_PUBLIC_BASE_URL } from "@/config/constants";
+import en from "@/components/careers/messages/en.json";
+import ar from "@/components/careers/messages/ar.json";
 import {
   absoluteAdminUrl,
   applyFields,
   careerDetailSlug,
-  englishText,
+  formatDeadline,
   isPastDeadline,
   jobFacts,
   jobMetaDescription,
   jobSections,
+  localeText,
+  locationLine,
   mapApplyErrors,
 } from "./careers";
+
+const t = createTranslator({ locale: "en", messages: en, namespace: "Careers" });
+const tAr = createTranslator({ locale: "ar", messages: ar, namespace: "Careers" });
 
 const NOW = new Date("2026-06-01T00:00:00.000Z");
 
 describe("job routes", () => {
   it("reads a single job slug and ignores the board", () => {
     expect(careerDetailSlug("/careers/master-barber")).toBe("master-barber");
+    expect(careerDetailSlug("/en/careers/master-barber")).toBe("master-barber");
+    expect(careerDetailSlug("/ar/careers/master-barber")).toBe("master-barber");
+    expect(careerDetailSlug("/fr/careers/master-barber")).toBeNull();
+    expect(careerDetailSlug("/ar/careers")).toBeNull();
     expect(careerDetailSlug("/careers")).toBeNull();
     expect(careerDetailSlug("/careers/master-barber/apply")).toBeNull();
     expect(careerDetailSlug("/services")).toBeNull();
   });
 
   it("builds a short meta description from the summary", () => {
-    expect(jobMetaDescription("Master Barber", "  Fades and beard work. ", "Ken Beauty Salon")).toBe(
-      "Fades and beard work."
-    );
-    expect(jobMetaDescription("Master Barber", "", "Ken Beauty Salon")).toBe(
-      "Apply for Master Barber at Ken Beauty Salon."
-    );
+    const fallback = t("job.metaFallback", { title: "Master Barber", brand: "Ken Beauty Salon" });
+    expect(jobMetaDescription("  Fades and beard work. ", fallback)).toBe("Fades and beard work.");
+    expect(jobMetaDescription("", fallback)).toBe("Apply for Master Barber at Ken Beauty Salon.");
     const long = "word ".repeat(80).trim();
-    const description = jobMetaDescription("Master Barber", long, "Ken Beauty Salon");
+    const description = jobMetaDescription(long, fallback);
     expect(description.length).toBeLessThanOrEqual(155);
     expect(description.endsWith("...")).toBe(true);
   });
@@ -45,10 +54,23 @@ describe("careers content helpers", () => {
     expect(isPastDeadline("not-a-date", NOW)).toBe(false);
   });
 
-  it("prefers the English translation, then the plain field", () => {
-    expect(englishText({ en: " Stylist ", ar: "أخرى" }, "Fallback")).toBe("Stylist");
-    expect(englishText({}, "  Fallback  ")).toBe("Fallback");
-    expect(englishText(null, "")).toBe("");
+  it("prefers the page language, then English, then the plain field", () => {
+    expect(localeText({ en: " Stylist ", ar: "أخرى" }, "Fallback")).toBe("Stylist");
+    expect(localeText({ en: "Stylist", ar: " مصففة " }, "Fallback", "ar")).toBe("مصففة");
+    expect(localeText({ en: "Stylist", ar: "  " }, "Fallback", "ar")).toBe("Stylist");
+    expect(localeText({}, "  Fallback  ", "ar")).toBe("Fallback");
+    expect(localeText(null, "")).toBe("");
+  });
+
+  it("writes dates and countries in the page language with Latin digits", () => {
+    const iso = "2026-07-01T12:00:00.000Z";
+    expect(formatDeadline(iso)).toBe("Jul 1, 2026");
+    const arDate = formatDeadline(iso, "ar");
+    expect(arDate).toMatch(/2026/);
+    expect(arDate).toMatch(/[\u0600-\u06FF]/);
+    expect(arDate).not.toMatch(/[\u0660-\u0669]/);
+    expect(locationLine("Abu Dhabi", "AE")).toBe("Abu Dhabi, United Arab Emirates");
+    expect(locationLine("Abu Dhabi", "AE", "ar")).toMatch(/^Abu Dhabi، .*الإمارات/);
   });
 
   it("prefixes admin media paths and leaves absolute URLs unchanged", () => {
@@ -71,7 +93,7 @@ describe("careers content helpers", () => {
       preferredQualifications: "This must not render",
       showScheduleOnPublic: false,
       scheduleSummary: "Sunday to Thursday",
-    });
+    }, t);
 
     expect(sections.map((section) => section.key)).toEqual([
       "summary",
@@ -87,7 +109,7 @@ describe("careers content helpers", () => {
     const sections = jobSections({
       showScheduleOnPublic: true,
       scheduleSummaryTranslations: { en: "Sunday to Thursday" },
-    });
+    }, t);
     expect(sections).toEqual([
       { key: "schedule", heading: "Schedule / hours", body: "Sunday to Thursday" },
     ]);
@@ -102,7 +124,8 @@ describe("careers content helpers", () => {
         salaryText: "8,000 AED",
         applicationDeadline: "2026-07-01T00:00:00.000Z",
       },
-      NOW
+      NOW,
+      t
     );
     expect(hidden.map((fact) => fact.key)).toEqual(["employment", "work", "deadline"]);
     expect(hidden[0].value).toBe("Full time, Part time");
@@ -115,9 +138,13 @@ describe("careers content helpers", () => {
         salaryTextTranslations: { en: "8,000 AED" },
         applicationDeadline: "2020-01-01T00:00:00.000Z",
       },
-      NOW
+      NOW,
+      t
     );
     expect(shown.map((fact) => fact.label)).toEqual(["Compensation", "Closed on"]);
+
+    const arFacts = jobFacts({ employmentTypes: ["full_time", "odd_value"] }, NOW, tAr, "ar");
+    expect(arFacts[0]).toMatchObject({ label: "نوع التوظيف", value: "دوام كامل, odd value" });
   });
 
   it("walks enabled fields in admin order and groups the address", () => {
@@ -133,7 +160,7 @@ describe("careers content helpers", () => {
         availability: { enabled: true, required: false },
         coverLetter: { enabled: true, required: false },
       },
-    });
+    }, t);
 
     expect(fields.map((field) => field.key)).toEqual([
       "firstName",
@@ -164,7 +191,8 @@ describe("careers content helpers", () => {
           },
         },
       },
-      [{ id: "q1", label: "Years in a salon" }]
+      [{ id: "q1", label: "Years in a salon" }],
+      t
     );
 
     expect(mapped.summary).toBe("Check the highlighted fields.");
@@ -191,7 +219,7 @@ describe("job page prerender", () => {
 
   it("loads the job page clock only after connection()", () => {
     const page = readFileSync(
-      new URL("../../app/(navPages)/careers/[slug]/page.jsx", import.meta.url),
+      new URL("../../app/[locale]/(site)/(navPages)/careers/[slug]/page.jsx", import.meta.url),
       "utf8"
     );
     const metaStart = page.indexOf("export async function generateMetadata");

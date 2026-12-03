@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import PressLink from "@/components/mobileNav/PressLink";
 import pressStyles from "@/components/mobileNav/pressFeedback.module.css";
@@ -14,7 +15,7 @@ import { buildServicesCategoryPath } from "@/utils/serviceCategoryUrl";
 import { DropPanel, dropChevronClass } from "@/components/dropPanel/DropPanel";
 import FitName from "@/components/fitName/FitName";
 import styles from "./ServicesMegaMenu.module.css";
-import { takeServicesOpen } from "./servicesMenuOpen";
+import { onServicesOpen, takeServicesOpen } from "./servicesMenuOpen";
 
 const PREVIEW_TRANSFORM = "f_auto,q_auto,w_960,h_960,c_fill,g_auto";
 const DESKTOP_SERVICE_LIMIT = 4;
@@ -116,17 +117,18 @@ function MobileLookbook({
   const columns = activeSection ? desktopColumns(activeSection) : [];
   const activeColumn =
     columns.find((column) => column.id === openSubcategoryId) ?? null;
+  const t = useTranslations("ServicesMegaMenu");
 
   if (!activeSection) {
-    return <p className={styles.status}>Choose a category</p>;
+    return <p className={styles.status}>{t("chooseCategory")}</p>;
   }
 
   return (
     <div className={styles.phoneSheet}>
-      <ul className={styles.phoneCategories} aria-label="Service categories">
+      <ul className={styles.phoneCategories} aria-label={t("categories")}>
         <li className={styles.phoneCategoryItem}>
           <PressLink href="/services" className={styles.phoneCategory} onAction={onNavigate}>
-            All services
+            {t("allServices")}
           </PressLink>
         </li>
         {sections.map((section) => {
@@ -153,11 +155,11 @@ function MobileLookbook({
         className={styles.phoneView}
         onAction={onNavigate}
       >
-        View services
+        {t("viewServices")}
       </PressLink>
 
       {columns.length ? (
-        <ul className={styles.phoneGroups} aria-label="Subcategories">
+        <ul className={styles.phoneGroups} aria-label={t("subcategories")}>
           {columns.map((column) => {
             const isOpen = activeColumn?.id === column.id;
             const href = buildServicesCategoryPath(
@@ -207,7 +209,7 @@ function MobileLookbook({
                         className={styles.phoneViewAll}
                         onAction={onNavigate}
                       >
-                        View all
+                        {t("viewAll")}
                       </PressLink>
                     </li>
                   </ul>
@@ -217,7 +219,7 @@ function MobileLookbook({
           })}
         </ul>
       ) : (
-        <p className={styles.emptyNested}>No services in this group.</p>
+        <p className={styles.emptyNested}>{t("emptyGroup")}</p>
       )}
     </div>
   );
@@ -229,6 +231,7 @@ function DesktopMegaPanel({
   onSelectCategory,
   onNavigate,
 }) {
+  const t = useTranslations("ServicesMegaMenu");
   const activeSection =
     sections.find((section) => section.id === activeCategoryId) ??
     sections[0] ??
@@ -259,10 +262,10 @@ function DesktopMegaPanel({
 
   return (
     <div className={styles.megaShell}>
-      <ul className={styles.megaCategories} aria-label="Service categories">
+      <ul className={styles.megaCategories} aria-label={t("categories")}>
         <li>
           <PressLink href="/services" className={styles.megaCategory} onAction={onNavigate}>
-            All services
+            {t("allServices")}
           </PressLink>
         </li>
         {sections.map((section) => {
@@ -322,7 +325,7 @@ function DesktopMegaPanel({
                   className={styles.megaView}
                   onAction={onNavigate}
                 >
-                  View services
+                  {t("viewServices")}
                 </PressLink>
               </div>
             </div>
@@ -400,18 +403,18 @@ function DesktopMegaPanel({
                       className={styles.megaViewAll}
                       onAction={onNavigate}
                     >
-                      View all
+                      {t("viewAll")}
                     </PressLink>
                   </div>
                 );
               })}
             </div>
           ) : (
-            <p className={styles.emptyNested}>No services in this group.</p>
+            <p className={styles.emptyNested}>{t("emptyGroup")}</p>
           )}
         </div>
       ) : (
-        <p className={styles.status}>Choose a category</p>
+        <p className={styles.status}>{t("chooseCategory")}</p>
       )}
     </div>
   );
@@ -546,27 +549,29 @@ function PhoneCatalogSkeleton() {
 }
 
 function CatalogSkeleton({ editorial }) {
+  const t = useTranslations("ServicesMegaMenu");
   return (
     <div className={styles.skeletonStatus} role="status" aria-busy="true">
-      <p className={styles.skeletonLabel}>Loading services</p>
+      <p className={styles.skeletonLabel}>{t("loading")}</p>
       {editorial ? <DesktopCatalogSkeleton /> : <PhoneCatalogSkeleton />}
     </div>
   );
 }
 
-function CatalogStatus({ loadState, errorMessage, isEmpty, editorial }) {
+function CatalogStatus({ loadState, isEmpty, editorial }) {
+  const t = useTranslations("ServicesMegaMenu");
   if (loadState === "idle" || loadState === "loading") {
     return <CatalogSkeleton editorial={editorial} />;
   }
   if (loadState === "error") {
     return (
       <p className={styles.status} role="alert">
-        {errorMessage}
+        {t("loadError")}
       </p>
     );
   }
   if (isEmpty) {
-    return <p className={styles.status}>No services available.</p>;
+    return <p className={styles.status}>{t("empty")}</p>;
   }
   return null;
 }
@@ -580,6 +585,8 @@ export default function ServicesMegaMenu({
   onNavigate,
   isActive = false,
 }) {
+  const t = useTranslations("ServicesMegaMenu");
+  const locale = useLocale();
   const panelId = useId();
   const loadRef = useRef("idle");
   const triggerRef = useRef(null);
@@ -588,7 +595,6 @@ export default function ServicesMegaMenu({
   const [open, setOpen] = useState(false);
   const [sections, setSections] = useState([]);
   const [loadState, setLoadState] = useState("idle");
-  const [errorMessage, setErrorMessage] = useState(null);
   const [activeCategoryId, setActiveCategoryId] = useState(null);
   const [activeSubcategoryId, setActiveSubcategoryId] = useState(null);
   const [panelCoords, setPanelCoords] = useState(null);
@@ -638,9 +644,9 @@ export default function ServicesMegaMenu({
     if (loadRef.current === "ready" || loadRef.current === "loading") return;
     loadRef.current = "loading";
     setLoadState("loading");
-    setErrorMessage(null);
     try {
-      const res = await fetch("/api/services/catalog");
+      // Service names come from the admin API in the page language.
+      const res = await fetch(`/api/services/catalog?locale=${locale}`);
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || "Failed to load services.");
@@ -648,13 +654,12 @@ export default function ServicesMegaMenu({
       setSections(data.sections ?? []);
       loadRef.current = "ready";
       setLoadState("ready");
-    } catch (err) {
+    } catch {
       setSections([]);
       loadRef.current = "error";
       setLoadState("error");
-      setErrorMessage(err?.message || "Failed to load services.");
     }
-  }, []);
+  }, [locale]);
 
   const pathname = usePathname();
   const pathRef = useRef(pathname);
@@ -666,9 +671,12 @@ export default function ServicesMegaMenu({
   }, [pathname, resetTree]);
 
   useEffect(() => {
-    if (!takeServicesOpen()) return;
-    setOpen(true);
-    void ensureCatalog();
+    const openNow = () => {
+      setOpen(true);
+      void ensureCatalog();
+    };
+    if (takeServicesOpen()) openNow();
+    return onServicesOpen(openNow);
   }, [ensureCatalog]);
 
   const toggle = useCallback(() => {
@@ -725,7 +733,10 @@ export default function ServicesMegaMenu({
     if (!open) return undefined;
 
     const onKeyDown = (event) => {
-      if (event.key === "Escape") close();
+      if (event.key !== "Escape") return;
+      // Focus inside the desktop panel would be lost when it closes: give it back to the trigger.
+      if (panelRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+      close();
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -788,6 +799,21 @@ export default function ServicesMegaMenu({
     };
   }, [open, useEditorial]);
 
+  // Opened with the keyboard (Enter/Space): move focus to the active category once the panel shows.
+  // A mouse or touch open leaves focus where it is.
+  const keyboardOpen = useRef(false);
+  useEffect(() => {
+    if (!open) {
+      keyboardOpen.current = false;
+      return;
+    }
+    if (!keyboardOpen.current || !useEditorial || !ready || !panelCoords) return;
+    const target = panelRef.current?.querySelector('button[aria-current="true"]');
+    if (!target) return;
+    keyboardOpen.current = false;
+    target.focus({ preventScroll: true });
+  }, [open, useEditorial, ready, panelCoords, activeCategoryId]);
+
   const handleNavigate = useCallback(() => {
     close();
     onNavigate?.();
@@ -809,7 +835,6 @@ export default function ServicesMegaMenu({
     <>
       <CatalogStatus
         loadState={loadState}
-        errorMessage={errorMessage}
         isEmpty={loadState === "ready" && sections.length === 0}
         editorial={useEditorial}
       />
@@ -842,7 +867,7 @@ export default function ServicesMegaMenu({
               <button
                 type="button"
                 className={`${styles.backdrop} ${pressStyles.press} ${pressStyles.flat}`}
-                aria-label="Close services menu"
+                aria-label={t("closeMenu")}
                 aria-busy={closing || undefined}
                 onClick={(event) => pressClose(event, close, { release: true })}
               />
@@ -851,16 +876,16 @@ export default function ServicesMegaMenu({
                 className={styles.drawer}
                 role="dialog"
                 aria-modal="true"
-                aria-label="Browse services"
+                aria-label={t("browse")}
               >
                 <header className={styles.drawerHeader}>
-                  <h2 className={styles.drawerTitle}>Services</h2>
+                  <h2 className={styles.drawerTitle}>{t("services")}</h2>
                   <button
                     type="button"
                     className={`${styles.iconButton} ${pressStyles.press}`}
                     onClick={(event) => pressClose(event, close, { release: true })}
                     aria-busy={closing || undefined}
-                    aria-label="Close"
+                    aria-label={t("close")}
                   >
                     <X size={20} aria-hidden />
                   </button>
@@ -874,7 +899,7 @@ export default function ServicesMegaMenu({
               id={panelId}
               className={styles.desktopPanel}
               role="dialog"
-              aria-label="Browse services"
+              aria-label={t("browse")}
               style={
                 panelCoords
                   ? {
@@ -905,17 +930,21 @@ export default function ServicesMegaMenu({
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-haspopup={isDrawer ? "dialog" : "true"}
-        aria-label="Services"
+        aria-label={t("services")}
         aria-current={isActive ? "page" : undefined}
         aria-busy={busy || undefined}
-        onClick={(event) => press(event, toggle, { release: true })}
+        onClick={(event) => {
+          // detail is 0 when Enter or Space made the click.
+          keyboardOpen.current = !open && event.detail === 0;
+          press(event, toggle, { release: true });
+        }}
       >
         {variant === "desktop" || variant === "mobile" ? (
-          <span>Services</span>
+          <span>{t("services")}</span>
         ) : (
           <>
             <Scissors size={22} strokeWidth={1} className={styles.topbarIcon} aria-hidden />
-            <span className={styles.topbarLabel}>Services</span>
+            <span className={styles.topbarLabel}>{t("services")}</span>
           </>
         )}
       </button>

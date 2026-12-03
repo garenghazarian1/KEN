@@ -1,0 +1,60 @@
+{
+  "AssistantWidget": {
+    "loadingPanel": "Loading assistant…",
+    "openChat": "Chat with Ani",
+    "closeChat": "Close Ani",
+    "buttonTitle": "Ani — Ken Beauty Assistant",
+    "dialogLabel": "Ani, Ken Beauty Assistant",
+    "title": "Ani",
+    "greeting": "Hi, I'm Ani from Ken Beauty Salon! I can help with services, prices, complimentary drinks, our story, and locations.",
+    "greetingNamed": "Hi {name}! {greeting}",
+    "namePrompt": "Your name (optional)",
+    "nameLabel": "Your name (optional)",
+    "nameSave": "Save",
+    "nameDismiss": "Dismiss name prompt",
+    "endChat": "End chat",
+    "close": "Close",
+    "closeAssistant": "Close assistant",
+    "chips": {
+      "services": "What services do you offer?",
+      "drinks": "What drinks do you have?",
+      "location": "Where are you located?",
+      "book": "How do I book?"
+    },
+    "offerChip": "Tell me about {offer}",
+    "offerChipFallback": "What offers do you have?",
+    "talkToSalon": "Talk to the salon",
+    "opensNewTab": "{label} (opens in a new tab)",
+    "voiceUnsupportedApp": "Voice isn’t available in the app yet (microphone permission). You can keep typing your question here.",
+    "voiceUnsupportedBrowser": "Voice isn’t supported in this browser. You can keep typing your question here.",
+    "voiceStatus": {
+      "connecting": "Connecting…",
+      "listening": "Listening",
+      "muted": "Muted",
+      "thinking": "Thinking…",
+      "speaking": "Speaking",
+      "ending": "Ending…"
+    },
+    "mute": "Mute microphone",
+    "unmute": "Unmute microphone",
+    "startVoice": "Start voice conversation",
+    "endVoice": "End voice conversation",
+    "talk": "Talk",
+    "end": "End",
+    "placeholder": "Ask about services, drinks, locations…",
+    "placeholderVoice": "Speak, or type here…",
+    "messageLabel": "Message",
+    "send": "Send",
+    "sendMessage": "Send message",
+    "errors": {
+      "generic": "Something went wrong.",
+      "genericRetry": "Something went wrong. Please try again.",
+      "streaming": "Streaming is not supported in this browser.",
+      "startChat": "Could not start the chat.",
+      "startChatRetry": "Could not start the chat. Please try again.",
+      "saveName": "Could not save your name.",
+      "saveNameRetry": "Could not save your name. Please try again.",
+      "contactSalon": "Could not contact the salon."
+    }
+  }
+}

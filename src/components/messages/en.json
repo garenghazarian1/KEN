@@ -1,0 +1,9 @@
+{
+  "ErrorBoundary": {
+    "title": "Something went wrong",
+    "message": "We apologize for the inconvenience. An unexpected error has occurred.",
+    "details": "Error Details (Development Only)",
+    "retry": "Try Again",
+    "home": "Go to Home"
+  }
+}

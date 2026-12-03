@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Page top spacing
 
-The layout already clears the fixed top bar. `src/app/Layout.module.css` `.childrenContainer` sets:
+The layout already clears the fixed top bar. `src/app/[locale]/Layout.module.css` `.childrenContainer` sets:
 
 ```css
 padding-top: calc(3.5rem + var(--spacing-2) + env(safe-area-inset-top, 0px));

@@ -70,10 +70,8 @@ describe("pictureTap", () => {
 
 describe("soundButtonLabel", () => {
   it("matches the visible sound label", () => {
-    expect(soundButtonLabel("Tap for sound", "اضغطي للصوت")).toBe(
-      "TAP FOR SOUND\nاضغطي للصوت"
-    );
-    expect(soundButtonLabel("Mute", "كتمي الصوت")).toBe("MUTE\nكتمي الصوت");
-    expect(soundButtonLabel("Tap for sound", "Tap for sound")).toBe("TAP FOR SOUND");
+    expect(soundButtonLabel("Tap for sound", "en")).toBe("TAP FOR SOUND");
+    expect(soundButtonLabel("Mute")).toBe("MUTE");
+    expect(soundButtonLabel("اضغطي للصوت", "ar")).toBe("اضغطي للصوت");
   });
 });

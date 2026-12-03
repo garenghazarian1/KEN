@@ -1,0 +1,17 @@
+{
+  "TestErrorPage": {
+    "heading": "صفحة اختبار ErrorBoundary",
+    "intro": "تتيح لك هذه الصفحة التحقق مما إذا كان مكوّن ErrorBoundary يعمل بشكل صحيح.",
+    "button": "إطلاق خطأ (اختبار ErrorBoundary)",
+    "instructionsTitle": "التعليمات:",
+    "steps": {
+      "click": "انقر على الزر أعلاه لإطلاق خطأ",
+      "devOverlay": "<strong>وضع التطوير:</strong> سيعرض Next.js أولًا طبقة خطأ حمراء.",
+      "devDismiss": "<strong>لمشاهدة ErrorBoundary:</strong> اضغط <kbd>ESC</kbd> أو انقر على X لإغلاق الطبقة، وبعدها ستظهر لك واجهة ErrorBoundary البديلة",
+      "production": "<strong>وضع الإنتاج:</strong> شغّل <code>npm run build && npm start</code> لمشاهدة ErrorBoundary مباشرةً (دون طبقة Next.js)",
+      "retry": "بعد ظهور واجهة ErrorBoundary، جرّب زر \"حاول مرة أخرى\" لإعادة الضبط",
+      "home": "جرّب رابط \"العودة إلى الرئيسية\" للانتقال إلى صفحة أخرى"
+    },
+    "tip": "<strong>💡 نصيحة:</strong> مكوّن ErrorBoundary يعمل بشكل صحيح! طبقة التطوير في Next.js تظهر أولًا فقط. وفي وضع الإنتاج، لن يرى المستخدمون سوى واجهة ErrorBoundary."
+  }
+}

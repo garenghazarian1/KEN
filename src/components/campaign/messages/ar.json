@@ -1,0 +1,28 @@
+{
+  "CampaignFilm": {
+    "book": "احجز الآن",
+    "watch": "شاهد مع الصوت",
+    "sound": "اضغط للصوت",
+    "mute": "كتم الصوت",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت"
+  },
+  "CampaignPoster": {
+    "book": "احجز",
+    "readMore": "اقرأ المزيد",
+    "readLess": "عرض أقل"
+  },
+  "OffersContent": {
+    "badge": "العروض",
+    "emptyTitle": "لا توجد عروض حالياً",
+    "discover": "اكتشف خدماتنا",
+    "ended": "انتهى العرض",
+    "off": "خصم",
+    "packages": "الباقات المميزة",
+    "save": "وفّر {amount}",
+    "bookPackage": "احجز هذه الباقة",
+    "weekly": "عرض الأسبوع",
+    "bookMessage": "مرحباً KEN Beauty، أرغب في حجز {package}.",
+    "bookMessageAny": "مرحباً KEN Beauty، أرغب في حجز إحدى باقات عروض أغسطس."
+  }
+}

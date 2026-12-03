@@ -1,4 +1,5 @@
 import { ADMIN_PUBLIC_BASE_URL, BUSINESS_SLUG } from "@/config/constants";
+import { LOCALES } from "@/i18n/routing";
 
 /** Admin apply route rejects files larger than this. */
 export const MAX_APPLY_FILE_BYTES = 5 * 1024 * 1024;
@@ -38,47 +39,11 @@ const FIELD_KEYS = [
   "coverLetter",
 ];
 
-const FIELD_LABELS = {
-  firstName: "First name",
-  lastName: "Last name",
-  email: "Email",
-  phone: "Phone / mobile",
-  addressCountry: "Country",
-  addressCity: "City",
-  addressArea: "Area / district",
-  addressStreet: "Street",
-  addressBuilding: "Building",
-  addressVilla: "Villa / unit",
-  addressZip: "ZIP / postal code",
-  linkedIn: "LinkedIn",
-  website: "Website / portfolio",
-  github: "GitHub",
-  twitter: "X (Twitter)",
-  otherSocial: "Other social link",
-  yearsExperience: "Years of experience",
-  currentTitle: "Current job title",
-  salaryExpectation: "Salary expectation",
-  noticePeriod: "Notice period",
-  relocation: "Relocation",
-  workAuthorization: "Work authorization",
-  availability: "Availability / start date",
-  coverLetter: "Cover letter",
-};
-
-const EMPLOYMENT_LABELS = {
-  full_time: "Full time",
-  part_time: "Part time",
-  contract: "Contract",
-  temporary: "Temporary",
-  internship: "Internship",
-  freelance: "Freelance",
-};
-
-const WORK_MODEL_LABELS = {
-  onsite: "On-site",
-  remote: "Remote",
-  hybrid: "Hybrid",
-};
+/*
+ * Labels live in components/careers/messages (namespace "Careers").
+ * Functions that need words take `t`, a translator for that namespace
+ * (getTranslations on the server, useTranslations in the form, createTranslator in tests).
+ */
 
 const ADDRESS_SET = new Set(ADDRESS_KEYS);
 
@@ -86,10 +51,15 @@ export function isPublicJobSlug(slug) {
   return typeof slug === "string" && slug.length <= 200 && PUBLIC_JOB_SLUG_RE.test(slug);
 }
 
-/** One job path, such as /careers/master-barber. The board itself returns null. */
+const CAREER_DETAIL_RE = new RegExp(`^(?:/(?:${LOCALES.join("|")}))?/careers/([^/]+)$`);
+
+/**
+ * One job path, such as /en/careers/master-barber (or the old /careers/master-barber).
+ * The board itself returns null.
+ */
 export function careerDetailSlug(pathname) {
   if (typeof pathname !== "string") return null;
-  const match = pathname.match(/^\/careers\/([^/]+)$/);
+  const match = pathname.match(CAREER_DETAIL_RE);
   if (!match) return null;
   try {
     return decodeURIComponent(match[1]);
@@ -100,10 +70,10 @@ export function careerDetailSlug(pathname) {
 
 const META_DESCRIPTION_MAX = 155;
 
-/** Short search blurb from the job summary. Falls back to the title. */
-export function jobMetaDescription(title, summary, businessName) {
+/** Short search blurb from the job summary, else `fallback` (already in the page language). */
+export function jobMetaDescription(summary, fallback) {
   const clean = String(summary || "").replace(/\s+/g, " ").trim();
-  const text = clean || `Apply for ${title || "this role"} at ${businessName}.`;
+  const text = clean || String(fallback || "");
   if (text.length <= META_DESCRIPTION_MAX) return text;
   const cut = text.slice(0, META_DESCRIPTION_MAX - 3);
   const space = cut.lastIndexOf(" ");
@@ -111,19 +81,30 @@ export function jobMetaDescription(title, summary, businessName) {
   return `${base}...`;
 }
 
-export function englishText(translations, fallback) {
-  const en =
-    translations && typeof translations.en === "string" ? translations.en.trim() : "";
-  if (en) return en;
-  return typeof fallback === "string" ? fallback.trim() : "";
+function trimmed(value) {
+  return typeof value === "string" ? value.trim() : "";
 }
 
-export function countryLabel(raw) {
+/** Admin text in the page language, then English, then the plain field. */
+export function localeText(translations, fallback, locale = "en") {
+  return (
+    trimmed(translations?.[locale]) || trimmed(translations?.en) || trimmed(fallback)
+  );
+}
+
+/** Dates and names in the page language, with Latin digits. */
+function intlLocale(locale) {
+  return locale === "ar" ? "ar-u-nu-latn" : "en";
+}
+
+export function countryLabel(raw, locale = "en") {
   if (typeof raw !== "string" || !raw.trim()) return "";
   const value = raw.trim();
   if (/^[a-z]{2}$/i.test(value)) {
     try {
-      const name = new Intl.DisplayNames(["en"], { type: "region" }).of(value.toUpperCase());
+      const name = new Intl.DisplayNames([intlLocale(locale)], { type: "region" }).of(
+        value.toUpperCase()
+      );
       if (name && name.toUpperCase() !== value.toUpperCase()) return name;
     } catch {
       return value;
@@ -132,10 +113,10 @@ export function countryLabel(raw) {
   return value;
 }
 
-export function locationLine(city, country) {
-  return [typeof city === "string" ? city.trim() : "", countryLabel(country)]
+export function locationLine(city, country, locale = "en") {
+  return [typeof city === "string" ? city.trim() : "", countryLabel(country, locale)]
     .filter(Boolean)
-    .join(", ");
+    .join(locale === "ar" ? "، " : ", ");
 }
 
 export function isPastDeadline(iso, now = new Date()) {
@@ -145,11 +126,11 @@ export function isPastDeadline(iso, now = new Date()) {
   return now > deadline;
 }
 
-export function formatDeadline(iso) {
+export function formatDeadline(iso, locale = "en") {
   if (!iso) return "";
   const deadline = new Date(iso);
   if (Number.isNaN(deadline.getTime())) return "";
-  return deadline.toLocaleDateString("en", {
+  return deadline.toLocaleDateString(intlLocale(locale), {
     year: "numeric",
     month: "short",
     day: "numeric",
@@ -165,16 +146,21 @@ export function absoluteAdminUrl(path) {
   return `${ADMIN_PUBLIC_BASE_URL}${value}`;
 }
 
-function optionLabel(map, value) {
+function optionLabel(t, group, value) {
   if (typeof value !== "string" || !value) return "";
-  return map[value] || value.replaceAll("_", " ");
+  const key = `${group}.${value}`;
+  return t.has(key) ? t(key) : value.replaceAll("_", " ");
 }
 
-function rule(fields, key) {
+function fieldLabel(t, key) {
+  return t.has(`fields.${key}`) ? t(`fields.${key}`) : key;
+}
+
+function rule(fields, key, t) {
   const spec = fields?.[key];
   return {
     key,
-    label: FIELD_LABELS[key] || key,
+    label: fieldLabel(t, key),
     required: Boolean(spec?.required),
     kind:
       key === "email"
@@ -211,7 +197,7 @@ function rule(fields, key) {
  * Address keys collapse into one group. Disabled keys are omitted.
  * @param {{ fields?: Record<string, { enabled?: boolean, required?: boolean }> } | null | undefined} formConfig
  */
-export function applyFields(formConfig) {
+export function applyFields(formConfig, t) {
   const fields = formConfig?.fields ?? {};
   const enabled = (key) => Boolean(fields[key]?.enabled);
   const list = [];
@@ -220,44 +206,48 @@ export function applyFields(formConfig) {
     if (ADDRESS_SET.has(key)) {
       if (key !== "addressCountry") continue;
       const addressFields = ADDRESS_KEYS.filter(enabled).map((addressKey) =>
-        rule(fields, addressKey)
+        rule(fields, addressKey, t)
       );
       if (addressFields.length > 0) {
-        list.push({ key: "address", kind: "address", label: "Address", fields: addressFields });
+        list.push({ key: "address", kind: "address", label: t("fields.address"), fields: addressFields });
       }
       continue;
     }
     if (!enabled(key)) continue;
-    list.push(rule(fields, key));
+    list.push(rule(fields, key, t));
   }
 
   return list;
 }
 
-function labeledList(values, labels) {
+function labeledList(values, t, group) {
   if (!Array.isArray(values) || values.length === 0) return "";
-  return values.map((value) => optionLabel(labels, value)).filter(Boolean).join(", ");
+  return values.map((value) => optionLabel(t, group, value)).filter(Boolean).join(", ");
 }
 
 /** Facts in the admin public page order. Salary only when the job says to show it. */
-export function jobFacts(job, now = new Date()) {
+export function jobFacts(job, now = new Date(), t, locale = "en") {
   const facts = [];
-  const employment = labeledList(job?.employmentTypes, EMPLOYMENT_LABELS);
-  if (employment) facts.push({ key: "employment", label: "Employment type", value: employment });
-
-  const work = labeledList(job?.workModels, WORK_MODEL_LABELS);
-  if (work) facts.push({ key: "work", label: "Work model", value: work });
-
-  const salary = englishText(job?.salaryTextTranslations, job?.salaryText);
-  if (job?.showSalary && salary) {
-    facts.push({ key: "salary", label: "Compensation", value: salary });
+  const employment = labeledList(job?.employmentTypes, t, "employment");
+  if (employment) {
+    facts.push({ key: "employment", label: t("facts.employment"), value: employment });
   }
 
-  const deadline = formatDeadline(job?.applicationDeadline);
+  const work = labeledList(job?.workModels, t, "workModel");
+  if (work) facts.push({ key: "work", label: t("facts.work"), value: work });
+
+  const salary = localeText(job?.salaryTextTranslations, job?.salaryText, locale);
+  if (job?.showSalary && salary) {
+    facts.push({ key: "salary", label: t("facts.salary"), value: salary });
+  }
+
+  const deadline = formatDeadline(job?.applicationDeadline, locale);
   if (deadline) {
     facts.push({
       key: "deadline",
-      label: isPastDeadline(job.applicationDeadline, now) ? "Closed on" : "Applies until",
+      label: isPastDeadline(job.applicationDeadline, now)
+        ? t("facts.closedOn")
+        : t("facts.appliesUntil"),
       value: deadline,
     });
   }
@@ -265,77 +255,70 @@ export function jobFacts(job, now = new Date()) {
   return facts;
 }
 
+const SECTION_FIELDS = [
+  ["about", "description"],
+  ["responsibilities", "responsibilities"],
+  ["requirements", "requirements"],
+  ["benefits", "benefits"],
+];
+
 /** Reading sections in the admin public page order. Empty copy is skipped. */
-export function jobSections(job) {
+export function jobSections(job, t, locale = "en") {
   const sections = [];
-  const summary = englishText(job?.summaryTranslations, job?.summary);
+  const summary = localeText(job?.summaryTranslations, job?.summary, locale);
   if (summary) sections.push({ key: "summary", body: summary });
 
-  const description = englishText(job?.descriptionTranslations, job?.description);
-  if (description) sections.push({ key: "about", heading: "About the role", body: description });
-
-  const responsibilities = englishText(
-    job?.responsibilitiesTranslations,
-    job?.responsibilities
-  );
-  if (responsibilities) {
-    sections.push({ key: "responsibilities", heading: "Responsibilities", body: responsibilities });
+  for (const [key, field] of SECTION_FIELDS) {
+    const body = localeText(job?.[`${field}Translations`], job?.[field], locale);
+    if (body) sections.push({ key, heading: t(`sections.${key}`), body });
   }
-
-  const requirements = englishText(job?.requirementsTranslations, job?.requirements);
-  if (requirements) {
-    sections.push({ key: "requirements", heading: "Requirements", body: requirements });
-  }
-
-  const benefits = englishText(job?.benefitsTranslations, job?.benefits);
-  if (benefits) sections.push({ key: "benefits", heading: "Benefits", body: benefits });
 
   if (job?.showScheduleOnPublic) {
-    const schedule = englishText(job?.scheduleSummaryTranslations, job?.scheduleSummary);
-    if (schedule) sections.push({ key: "schedule", heading: "Schedule / hours", body: schedule });
+    const schedule = localeText(
+      job?.scheduleSummaryTranslations,
+      job?.scheduleSummary,
+      locale
+    );
+    if (schedule) {
+      sections.push({ key: "schedule", heading: t("sections.schedule"), body: schedule });
+    }
   }
 
   return sections;
 }
 
-function friendlyFieldError(key, message, screeningQuestions) {
-  if (key === "consent") {
-    return "You must confirm the consent statement before submitting.";
-  }
+function friendlyFieldError(key, message, screeningQuestions, t) {
+  const size = MAX_APPLY_FILE_LABEL;
+  if (key === "consent") return t("errors.consent");
   if (key === "resume" || key === "extraPdf") {
-    if (/too large/i.test(message)) {
-      return `File is too large. Maximum size is ${MAX_APPLY_FILE_LABEL}.`;
-    }
-    if (/pdf/i.test(message)) {
-      return `Please choose a PDF file (max ${MAX_APPLY_FILE_LABEL}).`;
-    }
+    if (/too large/i.test(message)) return t("errors.tooLarge", { size });
+    if (/pdf/i.test(message)) return t("errors.notPdf", { size });
   }
   if (key.startsWith("screening_")) {
     const question = screeningQuestions.find((item) => `screening_${item.id}` === key);
-    return `${question?.label || "This question"} is required.`;
+    return t("errors.required", { field: question?.label || t("errors.thisQuestion") });
   }
-  if (FIELD_LABELS[key]) return `${FIELD_LABELS[key]} is required.`;
-  return message || "Check this field and try again.";
+  if (t.has(`fields.${key}`)) return t("errors.required", { field: t(`fields.${key}`) });
+  return message || t("errors.checkField");
 }
 
 /**
  * @param {object | null | undefined} body
- * @param {Array<{ id: string, label: string }>} [screeningQuestions]
+ * @param {Array<{ id: string, label: string }>} screeningQuestions
+ * @param {*} t "Careers" translator
  */
-export function mapApplyErrors(body, screeningQuestions = []) {
+export function mapApplyErrors(body, screeningQuestions, t) {
   const raw = body?.details?.fieldErrors;
   const fields = {};
   if (raw && typeof raw === "object") {
     for (const [key, value] of Object.entries(raw)) {
       const message = Array.isArray(value) ? String(value[0] ?? "") : String(value ?? "");
-      fields[key] = friendlyFieldError(key, message, screeningQuestions);
+      fields[key] = friendlyFieldError(key, message, screeningQuestions ?? [], t);
     }
   }
   const summary =
     (typeof body?.message === "string" && body.message.trim()) ||
-    (Object.keys(fields).length > 0
-      ? "Check the form and try again."
-      : "Could not submit your application. Check the form and try again.");
+    (Object.keys(fields).length > 0 ? t("errors.checkForm") : t("errors.submitFailed"));
   return { summary, fields };
 }
 
@@ -352,20 +335,22 @@ async function errorFromResponse(res, fallback) {
   return error;
 }
 
-function mapCard(job, now) {
+function mapCard(job, now, t, locale) {
   return {
     id: job.id,
     publicSlug: job.publicSlug,
-    title: englishText(job.publicTitleTranslations, job.publicTitle) || "Open role",
-    location: locationLine(job.locationCity, job.locationCountry),
+    title:
+      localeText(job.publicTitleTranslations, job.publicTitle, locale) || t("job.openRole"),
+    location: locationLine(job.locationCity, job.locationCountry, locale),
     applicationDeadline: job.applicationDeadline ?? null,
-    deadlineLabel: formatDeadline(job.applicationDeadline),
+    deadlineLabel: formatDeadline(job.applicationDeadline, locale),
     professionImageUrl: absoluteAdminUrl(job.professionImageUrl),
     closed: isPastDeadline(job.applicationDeadline, now),
   };
 }
 
-export async function getCareersBoard(now = new Date()) {
+/** @param {{ t: *, locale?: string, now?: Date }} options */
+export async function getCareersBoard({ t, locale = "en", now = new Date() }) {
   const res = await fetch(
     `${ADMIN_PUBLIC_BASE_URL}/api/public/careers/company/${encodeURIComponent(BUSINESS_SLUG)}`,
     { cache: "no-store" }
@@ -376,7 +361,7 @@ export async function getCareersBoard(now = new Date()) {
   const data = await res.json();
   return {
     businessName: typeof data.businessName === "string" ? data.businessName : "",
-    jobs: Array.isArray(data.jobs) ? data.jobs.map((job) => mapCard(job, now)) : [],
+    jobs: Array.isArray(data.jobs) ? data.jobs.map((job) => mapCard(job, now, t, locale)) : [],
   };
 }
 
@@ -406,18 +391,18 @@ async function fetchPublicJobBody(slug) {
 }
 
 /** Title and summary only. No clock, so job metadata can prerender. */
-export async function getPublicJobMeta(slug) {
+export async function getPublicJobMeta(slug, t, locale = "en") {
   const job = await fetchPublicJobBody(slug);
   if (!job) return null;
-  const sections = jobSections(job);
   return {
-    title: englishText(job.publicTitleTranslations, job.publicTitle) || "Open role",
+    title:
+      localeText(job.publicTitleTranslations, job.publicTitle, locale) || t("job.openRole"),
     publicSlug: job.publicSlug || slug,
-    summary: sections.find((section) => section.key === "summary")?.body || "",
+    summary: localeText(job.summaryTranslations, job.summary, locale),
   };
 }
 
-export async function getPublicJob(slug) {
+export async function getPublicJob(slug, t, locale = "en") {
   const job = await fetchPublicJobBody(slug);
   if (!job) return null;
   // After the job request. The page awaits connection() before calling this.
@@ -426,15 +411,16 @@ export async function getPublicJob(slug) {
   return {
     id: job.id,
     publicSlug: job.publicSlug || slug,
-    title: englishText(job.publicTitleTranslations, job.publicTitle) || "Open role",
+    title:
+      localeText(job.publicTitleTranslations, job.publicTitle, locale) || t("job.openRole"),
     businessName: typeof job.businessName === "string" ? job.businessName : "",
-    location: locationLine(job.locationCity, job.locationCountry),
+    location: locationLine(job.locationCity, job.locationCountry, locale),
     professionImageUrl: absoluteAdminUrl(job.professionImageUrl),
     closed: isPastDeadline(job.applicationDeadline, now),
-    facts: jobFacts(job, now),
-    sections: jobSections(job),
+    facts: jobFacts(job, now, t, locale),
+    sections: jobSections(job, t, locale),
     apply: {
-      fields: applyFields(formConfig),
+      fields: applyFields(formConfig, t),
       screeningQuestions: screeningQuestions(formConfig),
       requireResume: formConfig.requireResume === true,
       allowExtraPdf: formConfig.allowExtraPdf === true,

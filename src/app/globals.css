@@ -762,3 +762,16 @@ body.app-banner-visible {
     transform: none;
   }
 }
+
+/* Arabic pages (lang="ar"): the Arabic face leads; Inter and Lora stay for
+   Latin words such as the brand name and prices. */
+html[lang="ar"] {
+  --font-primary: var(--font-arabic, "Noto Naskh Arabic"), var(--font-inter, "Inter"), sans-serif;
+  --font-secondary: var(--font-arabic, "Noto Naskh Arabic"), var(--font-lora, "Lora"), serif;
+}
+
+/* Arabic letters join; Latin letter-spacing and capitals break them. */
+html[lang="ar"] body * {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}

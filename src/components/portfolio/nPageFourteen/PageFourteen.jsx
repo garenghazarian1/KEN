@@ -1,9 +1,11 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import Image from "next/image";
 import styles from "./PageFourteen.modern.module.css";
 
 export default function PageFourteen() {
+  const t = useTranslations("PageFourteen");
   return (
     <section className={styles.container}>
       <motion.div
@@ -15,9 +17,9 @@ export default function PageFourteen() {
       >
         <Image
           src="/portfolio/mission01.webp"
-          alt="Our Mission"
+          alt={t("imageAlt")}
           width={300}
-          height={400}
+          height={375}
           className={styles.image}
         />
       </motion.div>
@@ -31,13 +33,7 @@ export default function PageFourteen() {
       >
         <div className={styles.textCard}>
           <p className={styles.paragraph}>
-            At Ken Salon, we are devoted to creating an unparalleled sanctuary
-            where women and men alike can experience the transformative magic of
-            beauty. Our mission is to deliver bespoke experiences that elevate
-            hairstyling, skincare, and grooming to extraordinary levels. With
-            meticulous attention to detail, cutting-edge techniques, and
-            luxurious products, we aim to nurture your confidence and empower
-            you to shine as your most beautiful self.
+            {t("paragraph")}
           </p>
         </div>
       </motion.div>
@@ -51,8 +47,8 @@ export default function PageFourteen() {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <span className={styles.number}>06</span>
-        <span className={styles.titleTop}>Our</span>
-        <span className={styles.titleBottom}>Mission</span>
+        <span className={styles.titleTop}>{t("titleTop")}</span>
+        <span className={styles.titleBottom}>{t("titleBottom")}</span>
       </motion.div>
     </section>
   );

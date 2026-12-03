@@ -1,16 +1,13 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import LazyVideo from "@/components/portfolio/LazyVideo.modern";
 import styles from "./PageTwelve.modern.module.css";
 
-const paragraphs = [
-  "At the heart of Ken Salon's inception lies the talent and vision of its founder.",
-  "A maestro in hair artistry, his journey is one of relentless passion and pursuit of perfection. His hands, almost magical in their deftness, transform tresses into masterpieces, earning him legendary status and the prestigious role of Schwarzkopf Academy ambassador in the GCC.",
-  "Vicken's magic extends beyond technical prowess; he sees the beauty within every soul. Ken Salon was born from his burning desire to create a sanctuary where this inner radiance could be celebrated.",
-  "Every detail, from impeccable service to cutting-edge techniques and premium products, echoes Vicken's dedication and vision. Under Vicken's passionate guidance, Ken Salon has become a beacon of excellence in the UAE's beauty industry. Each visit is more than an appointment; it's a transformation journey where personalized service and unparalleled artistry reveal the extraordinary within.",
-];
+const paragraphs = ["p1", "p2", "p3", "p4"];
 
 export default function PageTwelve() {
+  const t = useTranslations("PageTwelve");
   return (
     <section className={styles.container}>
       <motion.header
@@ -21,7 +18,8 @@ export default function PageTwelve() {
         transition={{ duration: 0.5 }}
       >
         <h2 className={styles.name}>
-          Vicken <span className={styles.nameAccent}>Ghazarian</span>
+          {t("nameFirst")}{" "}
+          <span className={styles.nameAccent}>{t("nameLast")}</span>
         </h2>
       </motion.header>
 
@@ -43,9 +41,9 @@ export default function PageTwelve() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {paragraphs.map((text, index) => (
-            <p key={index} className={styles.paragraph}>
-              {text}
+          {paragraphs.map((key) => (
+            <p key={key} className={styles.paragraph}>
+              {t(key)}
             </p>
           ))}
         </motion.div>

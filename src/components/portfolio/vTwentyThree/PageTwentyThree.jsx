@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import styles from "./PageTwentyThree.modern.module.css";
@@ -28,6 +29,7 @@ const celebImages = [
 ];
 
 export default function PageTwentyThree() {
+  const t = useTranslations("PageTwentyThree");
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
@@ -48,15 +50,11 @@ export default function PageTwentyThree() {
         transition={{ duration: 0.6 }}
       >
         <h2 className={styles.header}>
-          Celebrities
-          <span className={styles.headerAccent}>We Work With</span>
+          {t("title")}
+          <span className={styles.headerAccent}>{t("titleAccent")}</span>
         </h2>
         <p className={styles.text}>
-          We&apos;ve etched our name as the pinnacle of service and artistry
-          in the hair and beauty domain, where every moment is infused with
-          passion and dedication. Our unyielding commitment to excellence has
-          forged bonds of trust with cherished celebrities, who turn to us for
-          their most intimate beauty journeys.
+          {t("text")}
         </p>
       </motion.div>
 
@@ -75,7 +73,7 @@ export default function PageTwentyThree() {
               >
                 <Image
                   src={celebImages[currentIndex]}
-                  alt={`Celebrity ${currentIndex + 1}`}
+                  alt={t("imageAlt", { n: String(currentIndex + 1) })}
                   fill
                   sizes="(max-width: 600px) 300px, (max-width: 1024px) 400px, 450px"
                   className={styles.carouselImage}
@@ -91,7 +89,7 @@ export default function PageTwentyThree() {
                 key={index}
                 className={`${styles.dot} ${index === currentIndex ? styles.dotActive : ""}`}
                 onClick={() => setCurrentIndex(index)}
-                aria-label={`View celebrity ${index + 1}`}
+                aria-label={t("viewCelebrity", { n: String(index + 1) })}
               />
             ))}
           </div>

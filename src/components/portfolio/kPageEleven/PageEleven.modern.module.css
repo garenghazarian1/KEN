@@ -13,7 +13,7 @@
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  padding-left: 3rem;
+  padding-inline-start: 3rem;
 }
 
 .logo {
@@ -59,7 +59,7 @@
 @media (max-width: 768px) {
   .logoPane {
     width: 40%;
-    padding-left: 1.5rem;
+    padding-inline-start: 1.5rem;
   }
 
   .logo {

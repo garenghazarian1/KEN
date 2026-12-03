@@ -99,15 +99,11 @@ None. The layout className bug is in Resolved.
 **Location**: Multiple locations
 
 **Files with no importer** (checked 1 Nov 2026):
-- `src/components/hero/Hero.jsx`
-- `src/components/hero/hero-old.jsx`
-- `src/components/hero/Hero.module-old.css`
 - `src/components/footer/Footer.jsx` and `src/components/footer/Footer.module.css` (live footer is `Footer.modern`)
 - `src/components/loading/LoadingSkeleton.jsx` and `LoadingSkeleton.module.css` (live loader is `LoadingSkeleton.modern`)
 - `src/components/loading/navbar/Navbar.jsx` and `src/components/loading/navbar/links/Links.jsx` (not `src/components/navbar/`)
-- `src/components/loading/navbar/Navbar.modern.jsx` (also has no importer; live nav is `MobileNavTop` / `MobileNavBottom`)
 
-`src/components/hero/Hero.module.css` is imported only by `Hero.jsx` and `hero-old.jsx`. Those two files have no importer.
+Deleted 3 Dec 2026: `hero/Hero.jsx`, `hero/hero-old.jsx`, `hero/Hero.module.css`, `hero/Hero.module-old.css`, `loading/navbar/Navbar.modern.jsx`, `loading/navbar/Navbar.modern.module.css`.
 
 **Action**: These files are not imported. Removing them is still a separate change.
 
@@ -256,8 +252,6 @@ The component is implemented and used. The open item is the old CSS module, not 
 
 **Status**: `react-icons` remains in:
 - `src/components/DraggableWhatsAppButton/DraggableWhatsAppButton.jsx` (live; imported by `src/app/page.jsx`)
-- `src/components/hero/Hero.jsx` (no importer)
-- `src/components/hero/hero-old.jsx` (no importer)
 
 **Priority**: 🟡 MEDIUM
 

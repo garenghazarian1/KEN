@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { NextResponse } from "next/server";
+import { toLocale } from "@/i18n/routing";
 import {
   buildServiceSections,
   getServiceCatalog,
@@ -39,10 +40,12 @@ function slimSections(sections) {
   }));
 }
 
-export async function GET() {
+export async function GET(request) {
   await connection();
+  // Only en or ar reach the admin API; anything else is English.
+  const locale = toLocale(new URL(request.url).searchParams.get("locale"));
   try {
-    const data = await getServiceCatalog("en");
+    const data = await getServiceCatalog(locale);
     const sections = slimSections(buildServiceSections(data.services));
     return NextResponse.json({ sections });
   } catch (err) {

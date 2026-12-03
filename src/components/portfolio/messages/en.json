@@ -1,0 +1,284 @@
+{
+  "PageOne": {
+    "logoAlt": "Ken Salon Logo",
+    "title": "Portfolio",
+    "founderAlt": "Ken Ghazarian - Founder"
+  },
+  "PageTwo": {
+    "titleStart": "Table of",
+    "titleAccent": "Content",
+    "items": {
+      "whoWeAre": "Who We Are",
+      "OurLocations": "Our Locations",
+      "SocialMedia": "Social Media",
+      "TheDesigner": "The Designer Behind Ken Salon",
+      "OurVision": "Vision",
+      "OurMission": "Mission",
+      "OurPhilosophy": "Philosophy",
+      "CoreValues": "Core Values",
+      "Services": "Services",
+      "Celebrities": "Clients We Work With",
+      "CommunityEngagement": "Community Engagement",
+      "Press": "Press & Media Features"
+    }
+  },
+  "PageThree": {
+    "line1": "Where Beauty Blossoms",
+    "line2": "and Confidence Reigns"
+  },
+  "PageFour": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Who",
+    "titleBottom": "we are"
+  },
+  "PageFive": {
+    "imageAlt": "Ken Salon showcase {n}",
+    "sections": {
+      "oasis": "Nestled within the vibrant heart of the UAE, Ken Salon stands as an ethereal oasis where beauty is elevated to an art form.",
+      "luxury": "As you step through the doors, a world of luxury and tranquility unfolds, enveloping you in an atmosphere that whispers of indulgence and rejuvenation.",
+      "founder": "Founded by the visionary Vicken Ghazarian, whose passion for hair and beauty transcends mere expertise, this sanctuary beckons those who seek to embrace their inner radiance and outer allure.",
+      "locations": "With two premier locations in Abu Dhabi, Ken Salon offers an exclusive VIP experience where every moment is tailored to your unique desires."
+    }
+  },
+  "PageSix": {
+    "imageAlt": "Ken Salon experience {n}",
+    "sections": {
+      "ritual": "Here, the art of hair styling, cutting, coloring, and skincare transcends mere services, becoming a sacred ritual that unveils the beauty within. Each visit is a journey of self-discovery guided by a team of artisans whose skills are matched only by their unwavering dedication to your satisfaction.",
+      "celebration": "At Ken Salon, beauty is not merely a pursuit, it is a celebration of life's most exquisite moments. Every strand of hair, every brushstroke of color, and every delicate touch is a testament to the salon's unwavering commitment to highlighting the inherent beauty in every individual. Step into this sanctuary of magnificence, where dreams of confidence and allure take flight, and allow Ken Salon to unveil the most beautiful version of yourself."
+    }
+  },
+  "PageSeven": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Our",
+    "titleBottom": "Locations"
+  },
+  "PageNine": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Social",
+    "titleBottom": "Media"
+  },
+  "PageTen": {
+    "followAria": "Follow @{username} on Instagram",
+    "profiles": {
+      "barbershop": {
+        "alt": "Ken Barbershop Instagram"
+      },
+      "beauty": {
+        "alt": "Ken Beauty Instagram"
+      },
+      "ghazarian": {
+        "alt": "Ken Ghazarian Instagram"
+      }
+    },
+    "follow": "Follow Ken Salon on Instagram for the latest updates, beauty inspiration, and exclusive promotions!",
+    "community": "Join our vibrant community, stay connected, and let us be your muse on your journey to radiant confidence and timeless allure."
+  },
+  "PageEleven": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "The Designer",
+    "titleBottom": "Behind Ken Salon"
+  },
+  "PageTwelve": {
+    "nameFirst": "Vicken",
+    "nameLast": "Ghazarian",
+    "p1": "At the heart of Ken Salon's inception lies the talent and vision of its founder.",
+    "p2": "A maestro in hair artistry, his journey is one of relentless passion and pursuit of perfection. His hands, almost magical in their deftness, transform tresses into masterpieces, earning him legendary status and the prestigious role of Schwarzkopf Academy ambassador in the GCC.",
+    "p3": "Vicken's magic extends beyond technical prowess; he sees the beauty within every soul. Ken Salon was born from his burning desire to create a sanctuary where this inner radiance could be celebrated.",
+    "p4": "Every detail, from impeccable service to cutting-edge techniques and premium products, echoes Vicken's dedication and vision. Under Vicken's passionate guidance, Ken Salon has become a beacon of excellence in the UAE's beauty industry. Each visit is more than an appointment; it's a transformation journey where personalized service and unparalleled artistry reveal the extraordinary within."
+  },
+  "PageThirteen": {
+    "imageAlt": "Our Vision",
+    "paragraph": "To reign supreme in the UAE's luxury hair and beauty scene, redefining the art of pampering and self-care. We aspire to craft transformative experiences that celebrate your unique beauty, boost your confidence, and pursue aesthetic perfection with relentless passion. At Ken Salon, every visit is a voyage into unmatched excellence, where your individuality becomes our masterpiece.",
+    "titleTop": "Our",
+    "titleBottom": "Vision"
+  },
+  "PageFourteen": {
+    "imageAlt": "Our Mission",
+    "paragraph": "At Ken Salon, we are devoted to creating an unparalleled sanctuary where women and men alike can experience the transformative magic of beauty. Our mission is to deliver bespoke experiences that elevate hairstyling, skincare, and grooming to extraordinary levels. With meticulous attention to detail, cutting-edge techniques, and luxurious products, we aim to nurture your confidence and empower you to shine as your most beautiful self.",
+    "titleTop": "Our",
+    "titleBottom": "Mission"
+  },
+  "PageFifteen": {
+    "imageAlt": "Our Philosophy",
+    "paragraph": "We believe beauty is a deeply emotional journey and a reflection of your true self. With every touch and every stroke, we unveil the innate allure that lies within you. Our hearts beat with yours as we celebrate your individuality, weaving your personal story into timeless looks that honor your unique essence and cultural heritage. Come and immerse yourself in our sanctuary of luxury and rejuvenation, where every moment is a heartfelt embrace of your beauty and inner strength.",
+    "titleTop": "Our",
+    "titleBottom": "Philosophy"
+  },
+  "PageSixteen": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Core",
+    "titleBottom": "Values"
+  },
+  "PageSeventeen": {
+    "values": {
+      "professionalism": {
+        "title": "Professionalism",
+        "text": "We maintain the highest standards of professionalism, ensuring integrity and reliability in all interactions."
+      },
+      "friendliness": {
+        "title": "Friendliness",
+        "text": "Our team fosters a warm and welcoming atmosphere, making every client feel valued and appreciated."
+      },
+      "creativity": {
+        "title": "Creativity",
+        "text": "Innovation and originality drive our approach to hairstyling and beauty, resulting in unique and stunning looks tailored to each client."
+      },
+      "cleanliness": {
+        "title": "Cleanliness",
+        "text": "Our salon prioritizes proper sanitation, maintaining a pristine environment to ensure the health and safety of our clients."
+      },
+      "excellence": {
+        "title": "Commitment to Excellence",
+        "text": "We are dedicated to exceeding expectations and continuously striving for excellence in every aspect of our service delivery."
+      },
+      "improvement": {
+        "title": "Continuous Improvement",
+        "text": "We are committed to ongoing learning and development, constantly seeking opportunities to enhance our skills, services, and overall salon experience."
+      },
+      "satisfaction": {
+        "title": "Customer Satisfaction",
+        "text": "Our primary focus is on ensuring that every client leaves our salon completely satisfied with their experience, from the moment they walk in to the moment they leave."
+      }
+    }
+  },
+  "PageEighteen": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Services",
+    "titleBottom": "For Her"
+  },
+  "PageNineteen": {
+    "titleStart": "Our",
+    "titleAccent": "Services",
+    "viewService": "View service {n}",
+    "services": {
+      "hairStyling": {
+        "title": "Hair Styling",
+        "text": "Let our expert stylists craft timeless blowouts and intricate updos. Signature haircuts tailored to your unique style and personality."
+      },
+      "hairColoring": {
+        "title": "Hair Coloring",
+        "text": "Masters in creating natural-looking highlights and breathtaking balayage. Bespoke color solutions that embrace your individuality."
+      },
+      "hairTreatments": {
+        "title": "Hair Treatments",
+        "text": "Indulgent treatments to replenish and rejuvenate your locks. Deep conditioning and keratin treatments for healthy hair growth."
+      },
+      "hairExtensions": {
+        "title": "Hair Extensions",
+        "text": "Premium extensions with seamless blend and natural finish. Length or volume to take your look to celebrity status."
+      },
+      "bridal": {
+        "title": "Bridal Hairstyles",
+        "text": "Unforgettable bridal hairstyles that enhance your natural beauty. Sophisticated updos to romantic waves."
+      },
+      "curling": {
+        "title": "Hair Curling & Straightening",
+        "text": "Perfect balance of sleekness or bounce. Expert techniques guarantee lasting results."
+      },
+      "makeup": {
+        "title": "Makeup Services",
+        "text": "Camera-ready looks with natural and glamorous styles. Flawless finish for any occasion."
+      },
+      "nails": {
+        "title": "Nail Care",
+        "text": "Luxurious nail care with impeccable finishes. Classic manicures to trendy nail art."
+      },
+      "solarium": {
+        "title": "Solarium",
+        "text": "Sun-kissed glow without harmful UV exposure. Safe way to achieve a bronzed complexion."
+      },
+      "eyebrows": {
+        "title": "Eyebrows Styling",
+        "text": "Perfectly groomed eyebrows tailored to your features. Natural shapes to bold arches."
+      },
+      "facials": {
+        "title": "Facials",
+        "text": "Customized facials for your skincare needs. Glowing, refreshed, and revitalized skin."
+      },
+      "vipRoom": {
+        "title": "VIP Room",
+        "text": "Exclusive VIP room with personalized service. Luxury surroundings for a premium experience."
+      }
+    }
+  },
+  "PageTwenty": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Services",
+    "titleBottom": "For Him"
+  },
+  "PageTwentyOne": {
+    "titleStart": "Men's",
+    "titleAccent": "Grooming",
+    "viewService": "View service {n}",
+    "services": {
+      "regularCut": {
+        "title": "Regular Cut",
+        "text": "Fresh and polished look with expertly executed haircuts. Tailored to your style, leaving you sharp and confident."
+      },
+      "shaving": {
+        "title": "Shaving",
+        "text": "Ultimate grooming with classic shaving. Precise techniques and high-quality products for smooth, refreshed skin."
+      },
+      "beardTrim": {
+        "title": "Beard Trim Line-Up",
+        "text": "Professional beard trimming and lining. Sculpted to perfection, enhancing your facial features."
+      },
+      "beardDye": {
+        "title": "Beard Dyeing",
+        "text": "Enhanced color and definition for your beard. Natural-looking results that complement your style."
+      },
+      "maniPedi": {
+        "title": "Manicure & Pedicure",
+        "text": "Pampering session designed for men. Groomed and buffed nails for hands and feet."
+      },
+      "facials": {
+        "title": "Facials",
+        "text": "Rejuvenating treatments for men's skincare. Refreshed, hydrated, and glowing skin."
+      }
+    }
+  },
+  "PageTwentyTwo": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Celebrities",
+    "titleBottom": "We work with"
+  },
+  "PageTwentyThree": {
+    "title": "Celebrities",
+    "titleAccent": "We Work With",
+    "text": "We've etched our name as the pinnacle of service and artistry in the hair and beauty domain, where every moment is infused with passion and dedication. Our unyielding commitment to excellence has forged bonds of trust with cherished celebrities, who turn to us for their most intimate beauty journeys.",
+    "imageAlt": "Celebrity {n}",
+    "viewCelebrity": "View celebrity {n}"
+  },
+  "PageTwentyFour": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Community",
+    "titleBottom": "Engagement"
+  },
+  "PageTwentyFive": {
+    "items": {
+      "intro": {
+        "title": "At Ken Salon",
+        "text": "We are profoundly grounded in the understanding that true beauty extends far beyond mere appearances; it's about leaving a lasting, positive imprint on the lives we touch. As a brand deeply embraced by our local community, we hold a steadfast commitment to giving back."
+      },
+      "education": {
+        "title": "Educational Empowerment",
+        "text": "We offer complimentary hair and beauty workshops to budding stylists and beauticians, empowering them with invaluable skills and wisdom to flourish in their craft."
+      },
+      "events": {
+        "title": "Community Events",
+        "text": "Engaging actively in, and sponsoring, community events allows us to strengthen bonds, celebrate our rich local culture, and foster a sense of togetherness."
+      }
+    }
+  },
+  "PageTwentySix": {
+    "logoAlt": "Ken Salon",
+    "titleTop": "Press &",
+    "titleBottom": "Media Features"
+  },
+  "PageTwentySeven": {
+    "title": "Press",
+    "text": "Discover how Ken has reshaped the landscape of hair fashion and trends. Explore the groundbreaking approaches and visionary insights that have propelled Ken to the forefront of the beauty industry. Witness the impact of Ken's creative vision on the world of hairstyling.",
+    "imageAlt": "Ken Salon press coverage and media features",
+    "badge": "Featured"
+  }
+}

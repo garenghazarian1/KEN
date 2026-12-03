@@ -1,0 +1,18 @@
+{
+  "ServicesPage": {
+    "heading": "Beauty Services at KEN Beauty Salon Abu Dhabi",
+    "meta": {
+      "title": "Services & Prices | {brand} Abu Dhabi",
+      "description": "Browse services and prices at {brand} in Abu Dhabi — hair, nails, facials, solarium, and more.",
+      "ogDescription": "View our full service menu with live pricing and durations at {brand}.",
+      "twitterDescription": "Browse services and prices at {brand}."
+    }
+  },
+  "HowToBookPage": {
+    "meta": {
+      "title": "Book on WhatsApp | {brand} Abu Dhabi",
+      "description": "Add services on the menu, then send them to Galleria or Rixos on WhatsApp. No account. One message.",
+      "ogDescription": "Add the services you want, then send one WhatsApp message."
+    }
+  }
+}

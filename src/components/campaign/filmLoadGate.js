@@ -22,10 +22,8 @@ export function pictureTap({ failed, fetchAllowed, muted }) {
 }
 
 /** Matches the sound button. Two lines stay two lines, with no slash between them. */
-export function soundButtonLabel(soundText, soundTextAr) {
-  const soundVisible = String(soundText || "").toLocaleUpperCase("en");
-  if (soundTextAr && soundTextAr !== soundText) {
-    return `${soundVisible}\n${soundTextAr}`;
-  }
-  return soundVisible;
+export function soundButtonLabel(soundText, locale = "en") {
+  const text = String(soundText || "");
+  // English shows in capitals (CSS), so the name matches. Arabic has no capitals.
+  return locale === "ar" ? text : text.toLocaleUpperCase("en");
 }

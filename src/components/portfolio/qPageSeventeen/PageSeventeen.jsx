@@ -1,46 +1,20 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { motion } from "motion/react";
 import styles from "./PageSeventeen.modern.module.css";
 
 const coreValues = [
-  {
-    num: "01",
-    title: "Professionalism",
-    text: "We maintain the highest standards of professionalism, ensuring integrity and reliability in all interactions.",
-  },
-  {
-    num: "02",
-    title: "Friendliness",
-    text: "Our team fosters a warm and welcoming atmosphere, making every client feel valued and appreciated.",
-  },
-  {
-    num: "03",
-    title: "Creativity",
-    text: "Innovation and originality drive our approach to hairstyling and beauty, resulting in unique and stunning looks tailored to each client.",
-  },
-  {
-    num: "04",
-    title: "Cleanliness",
-    text: "Our salon prioritizes proper sanitation, maintaining a pristine environment to ensure the health and safety of our clients.",
-  },
-  {
-    num: "05",
-    title: "Commitment to Excellence",
-    text: "We are dedicated to exceeding expectations and continuously striving for excellence in every aspect of our service delivery.",
-  },
-  {
-    num: "06",
-    title: "Continuous Improvement",
-    text: "We are committed to ongoing learning and development, constantly seeking opportunities to enhance our skills, services, and overall salon experience.",
-  },
-  {
-    num: "07",
-    title: "Customer Satisfaction",
-    text: "Our primary focus is on ensuring that every client leaves our salon completely satisfied with their experience, from the moment they walk in to the moment they leave.",
-  },
+  { num: "01", id: "professionalism" },
+  { num: "02", id: "friendliness" },
+  { num: "03", id: "creativity" },
+  { num: "04", id: "cleanliness" },
+  { num: "05", id: "excellence" },
+  { num: "06", id: "improvement" },
+  { num: "07", id: "satisfaction" },
 ];
 
 export default function PageSeventeen() {
+  const t = useTranslations("PageSeventeen");
   return (
     <section className={styles.container}>
       {coreValues.map((value, index) => (
@@ -54,8 +28,8 @@ export default function PageSeventeen() {
         >
           <span className={styles.number}>{value.num}</span>
           <div className={styles.accent} />
-          <h3 className={styles.header}>{value.title}</h3>
-          <p className={styles.text}>{value.text}</p>
+          <h3 className={styles.header}>{t(`values.${value.id}.title`)}</h3>
+          <p className={styles.text}>{t(`values.${value.id}.text`)}</p>
         </motion.article>
       ))}
     </section>

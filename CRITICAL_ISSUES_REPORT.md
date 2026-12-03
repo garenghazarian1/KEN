@@ -31,7 +31,7 @@ Still open:
 - Unused `src/app/(navPages)/contact/Contact.module.css` and `src/components/contact/contactOldtest.jsx`.
 - Dead files with no importer: `src/components/hero/Hero.jsx`, `src/components/hero/hero-old.jsx`, `src/components/hero/Hero.module-old.css`, `src/components/footer/Footer.jsx` and `Footer.module.css`, `src/components/loading/LoadingSkeleton.jsx` and `LoadingSkeleton.module.css`, `src/components/loading/navbar/Navbar.jsx` and `src/components/loading/navbar/links/Links.jsx`. The correct navbar path is `src/components/loading/navbar/`, not `src/components/navbar/`. `Navbar.modern.jsx` also has no importer. Live nav is `MobileNavTop` and `MobileNavBottom`.
 - Test pages: `src/app/test-loading` and `src/app/test-error`. Both `page.jsx` files are client components. They are the only client pages.
-- `react-icons` remains in live `src/components/DraggableWhatsAppButton/DraggableWhatsAppButton.jsx` (imported by `src/app/page.jsx`) and in the dead `Hero.jsx` and `hero-old.jsx`.
+- `react-icons` remains in live `src/components/DraggableWhatsAppButton/DraggableWhatsAppButton.jsx` (imported by `src/app/page.jsx`).
 - 117 hardcoded hex colours in `src` CSS (`#[0-9A-Fa-f]{3,8}` on 1 Nov 2026).
 
 `AppInstallBanner` uses modern CSS and is commented out in `src/app/layout.jsx` lines 5 and 84. That comment-out is uncommitted and intended by Garen.

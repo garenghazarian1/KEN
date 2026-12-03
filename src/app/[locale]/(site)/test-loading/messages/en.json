@@ -1,0 +1,8 @@
+{
+  "TestLoadingPage": {
+    "heading": "Loading Spinner Test",
+    "lead": "Click the button below to see the loading spinner in action:",
+    "button": "Show Loading Spinner",
+    "loading": "Loading..."
+  }
+}

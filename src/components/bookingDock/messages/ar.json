@@ -1,0 +1,16 @@
+{
+  "BookingDock": {
+    "title": "حجزك",
+    "close": "إغلاق",
+    "lead": "نرسل أسماء هذه الخدمات عبر واتساب، ويرد الصالون بالموعد.",
+    "chosenServices": "الخدمات المختارة",
+    "remove": "إزالة {service} من الحجز",
+    "continueAdding": "متابعة الإضافة",
+    "bookAtAria": "احجز في {branch} عبر واتساب",
+    "bookAt": "احجز في {branch}",
+    "count": "{count, plural, one {خدمة واحدة} two {خدمتان} few {{n} خدمات} many {{n} خدمة} other {{n} خدمة}}",
+    "bar": "حجزك · {count}",
+    "messageGreeting": "مرحباً KEN Beauty Center ({branch})",
+    "messageIntro": "أرغب في حجز:"
+  }
+}
